@@ -64,11 +64,11 @@ const projects: ProjectDetail[] = [
   },
   {
     id: 'portfolio',
-    title: 'Portfolio 3D — Bom',
+    title: 'Portfolio 3D — Deki',
     category: 'Dự án cá nhân · Web 3D',
     role: 'Thiết kế & Lập trình',
     year: '2026',
-    summary: 'Trang web bạn đang xem, với nhân vật Bom trong căn phòng 3D chuyển cảnh theo nhịp cuộn.',
+    summary: 'Trang web bạn đang xem, với nhân vật Deki trong căn phòng 3D chuyển cảnh theo nhịp cuộn.',
     results: [
       'Tự dựng cảnh và hoạt hình trong Blender.',
       'Hiệu ứng thắp đèn viết bằng GLSL, chạy theo vị trí cuộn.',

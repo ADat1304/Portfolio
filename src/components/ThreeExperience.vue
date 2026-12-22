@@ -15,8 +15,8 @@ const modelStatus = reactive<Record<string, number>>({
 });
 
 const modelRows = computed(() => [
-  { key: 'workspace', label: 'bom-workspace.glb', desc: 'Không gian làm việc Hero', percent: modelStatus.workspace ?? 0 },
-  { key: 'bom', label: 'bom.glb', desc: 'Nhân vật ở phần giới thiệu', percent: modelStatus.bom ?? 0 },
+  { key: 'workspace', label: 'deki-workspace.glb', desc: 'Không gian làm việc Hero', percent: modelStatus.workspace ?? 0 },
+  { key: 'bom', label: 'deki.glb', desc: 'Nhân vật ở phần giới thiệu', percent: modelStatus.bom ?? 0 },
   { key: 'pedestal', label: 'pedestal.glb', desc: 'Bệ sơn mài', percent: modelStatus.pedestal ?? 0 },
 ]);
 
