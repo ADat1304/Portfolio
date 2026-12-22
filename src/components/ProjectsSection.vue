@@ -87,7 +87,7 @@ const projects: ProjectDetail[] = [
     ],
     tags: ['Vue 3', 'Three.js', 'Blender', 'GLSL', 'GSAP'],
     githubUrl: 'https://github.com/ADat1304/Portfolio',
-    featuredImg: 'url(/images/portfolio.webp) center / cover'
+    featuredImg: `url(${import.meta.env.BASE_URL}images/portfolio.webp) center / cover`
   }
 ];
 
