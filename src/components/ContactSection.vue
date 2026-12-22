@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { Mail, Send, Check, Copy, Github } from 'lucide-vue-next';
 import { sound } from '../utils/sound';
 import SlantedBanner from './SlantedBanner.vue';
 
 const email = 'datvit2k5@gmail.com';
 const copied = ref(false);
-const form = ref({ name: '', subject: '', message: '' });
+const emptyForm = () => ({ name: '', email: '', subject: '', message: '', _honey: '' });
+const form = ref(emptyForm());
+const status = ref<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
 const copyEmail = async () => {
   await navigator.clipboard.writeText(email);
@@ -15,11 +17,30 @@ const copyEmail = async () => {
   setTimeout(() => { copied.value = false; }, 2500);
 };
 
-// There is no mail server: the visitor's own mail app sends the message.
-const submitForm = () => {
-  sound.playWhoosh();
-  const { name, subject, message } = form.value;
-  location.href = `mailto:${email}?subject=${encodeURIComponent(subject || `Liên hệ từ ${name}`)}&body=${encodeURIComponent(`${message}\n\n${name}`)}`;
+const mailSubject = computed(() => form.value.subject || `Liên hệ từ ${form.value.name}`);
+const mailto = computed(() => `mailto:${email}?subject=${encodeURIComponent(mailSubject.value)}&body=${encodeURIComponent(`${form.value.message}\n\n${form.value.name}`)}`);
+
+// FormSubmit forwards the message to the inbox above. Its first message only triggers an activation email.
+const submitForm = async () => {
+  if (status.value === 'sending') return;
+  status.value = 'sending';
+  try {
+    const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...form.value, _subject: `[Portfolio] ${mailSubject.value}`, _template: 'table' }),
+      signal: AbortSignal.timeout(20000),
+    });
+    // A refused message can still answer 200, with success: "false".
+    const result = await response.json();
+    if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
+    sound.playWhoosh();
+    form.value = emptyForm();
+    status.value = 'sent';
+  } catch (error) {
+    console.warn('Contact form was not sent:', error);
+    status.value = 'error';
+  }
 };
 
 // x / y in %, size in px
@@ -95,11 +116,22 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
           <h3 class="text-xl font-bold text-white">Gửi lời nhắn</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <label>Họ và tên *<input v-model="form.name" type="text" required autocomplete="name" placeholder="Nguyễn Văn A" /></label>
-            <label>Chủ đề<input v-model="form.subject" type="text" placeholder="Cơ hội việc làm, hợp tác..." /></label>
+            <label>Email của bạn *<input v-model="form.email" type="email" required autocomplete="email" placeholder="email@domain.com" /></label>
           </div>
+          <label>Chủ đề<input v-model="form.subject" type="text" placeholder="Cơ hội việc làm, hợp tác..." /></label>
+          <!-- Spam trap: people never see it, bots fill it in. -->
+          <input v-model="form._honey" type="text" name="_honey" class="hidden!" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <label>Nội dung *<textarea v-model="form.message" required rows="5" placeholder="Điều bạn muốn trao đổi cùng Đạt..." /></label>
-          <button type="submit" class="contact-send"><Send class="w-4 h-4" aria-hidden="true" />Soạn email gửi Đạt</button>
-          <p class="text-xs text-portfolio-muted">Nút này mở ứng dụng email của bạn với nội dung đã điền sẵn.</p>
+          <button type="submit" class="contact-send" :disabled="status === 'sending'">
+            <Send class="w-4 h-4" aria-hidden="true" />{{ status === 'sending' ? 'Đang gửi...' : 'Gửi lời nhắn' }}
+          </button>
+          <p class="text-sm" role="status">
+            <span v-if="status === 'sent'" class="text-[#ffc870]">Đã gửi! Cảm ơn bạn, Đạt sẽ trả lời qua email.</span>
+            <template v-else-if="status === 'error'">
+              Chưa gửi được lời nhắn. Bạn thử lại, hoặc <a :href="mailto" class="text-[#ffc870] underline">gửi bằng ứng dụng email</a>.
+            </template>
+            <span v-else class="text-xs text-portfolio-muted">Lời nhắn được chuyển tới email của Đạt qua dịch vụ FormSubmit.</span>
+          </p>
         </form>
       </div>
 
@@ -132,6 +164,7 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
 .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid #ffc870; outline-offset: 1px; }
 .contact-send { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; border-radius: 99px; background: var(--color-portfolio-action); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
 .contact-send:hover { opacity: .92; }
+.contact-send:disabled { opacity: .6; cursor: wait; }
 
 .contact-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 380px; padding: 20px 0 28px; border-top: 1px solid #ffffff14; color: var(--color-portfolio-muted); font: 12px var(--font-mono); }
 </style>
