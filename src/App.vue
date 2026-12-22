@@ -4,7 +4,6 @@ import Lenis from 'lenis';
 import Navbar from './components/Navbar.vue';
 import ScrollIntro from './components/ScrollIntro.vue';
 import TimelineSection from './components/TimelineSection.vue';
-import SkillsEducationSection from './components/SkillsEducationSection.vue';
 import ProjectsSection from './components/ProjectsSection.vue';
 import ContactSection from './components/ContactSection.vue';
 import ThreeExperience from './components/ThreeExperience.vue';
@@ -55,13 +54,10 @@ onUnmounted(() => {
       <!-- Scene 2: The 3 Lifelines / Standing Up (Hà Tĩnh - Cấp 3 - Hiện Tại) -->
       <TimelineSection />
 
-      <!-- Scene 3: Academic Excellence, GPA, Skills & Certifications -->
-      <SkillsEducationSection class="hidden target:block" />
-
-      <!-- Scene 4: Featured University Case Studies & Projects -->
+      <!-- Scene 3: Featured University Case Studies & Projects -->
       <ProjectsSection />
 
-      <!-- Scene 5: Contact, Social, CV Download & Direct Message Form -->
+      <!-- Scene 4: Contact, Social, CV Download & Direct Message Form -->
       <ContactSection />
     </main>
   </div>

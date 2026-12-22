@@ -12,7 +12,6 @@ const navItems = [
   { id: 'hero', name: 'Khởi đầu', href: '#hero' },
   { id: 'about', name: 'Gặp Deki', href: '#about' },
   { id: 'timeline', name: 'Hành trình', href: '#timeline' },
-  { id: 'skills', name: 'Kỹ năng', href: '#skills' },
   { id: 'projects', name: 'Dự án', href: '#projects' },
   { id: 'contact', name: 'Liên hệ', href: '#contact' },
 ];
@@ -49,13 +48,7 @@ const handleScroll = () => {
 const scrollToSection = (e: MouseEvent, href: string) => {
   sound.playClick();
   mobileMenuOpen.value = false;
-  if (href === '#skills') return;
   e.preventDefault();
-  if (location.hash === '#skills') {
-    // Use a real fragment navigation so the on-demand section collapses.
-    location.hash = href;
-    return;
-  }
   const target = document.querySelector(href);
   if (target) {
     target.scrollIntoView({
