@@ -4,8 +4,8 @@ defineProps<{ revealProgress: number }>();
 const profile = [
   { key: 'name', label: 'Họ và tên', value: 'Nguyễn Anh Đạt' },
   { key: 'age', label: 'Tuổi', value: '22 Tuổi' },
-  { key: 'hometown', label: 'Quê quán', value: 'Hà Tĩnh, Việt Nam' },
   { key: 'education', label: 'Hiện tại', value: 'Sinh viên', detail: 'Đại học Công nghiệp Hà Nội' },
+  { key: 'skills', label: 'Kỹ năng', value: 'React, Node.js, Spring\u00a0Boot', detail: 'Java, SQL, Docker, Three.js' },
 ];
 
 // x / y in %, size in px, seconds per drift
@@ -93,11 +93,11 @@ const lanterns = [
 }
 .about-fact::after { content: ''; position: absolute; top: -3px; width: 5px; height: 5px; background: #ffc870; border-radius: 50%; box-shadow: 0 0 12px #ffb052; }
 .about-fact-name, .about-fact-age { left: clamp(32px, 5vw, 110px); }
-.about-fact-hometown, .about-fact-education { right: clamp(32px, 5vw, 110px); }
-.about-fact-name, .about-fact-hometown { top: 43%; }
-.about-fact-age, .about-fact-education { top: 65%; }
+.about-fact-education, .about-fact-skills { right: clamp(32px, 5vw, 110px); }
+.about-fact-name, .about-fact-education { top: 43%; }
+.about-fact-age, .about-fact-skills { top: 65%; }
 .about-fact-name::after, .about-fact-age::after { right: 0; }
-.about-fact-hometown::after, .about-fact-education::after { left: 0; }
+.about-fact-education::after, .about-fact-skills::after { left: 0; }
 .about-fact dt { display: flex; align-items: center; gap: 12px; color: var(--color-portfolio-muted); font: 10px var(--font-mono); text-transform: uppercase; letter-spacing: .15em; }
 .about-fact-number { color: #ffc870; font-size: 9px; }
 .about-fact dd { margin: 13px 0 0; font-size: clamp(19px, 2vw, 29px); line-height: 1.4; font-weight: 500; letter-spacing: -.035em; }
@@ -113,8 +113,8 @@ const lanterns = [
   .about-fact { position: relative; top: auto; left: auto; right: auto; width: auto; min-width: 0; padding-top: 12px; }
   .about-fact-name { order: 0; }
   .about-fact-age { order: 1; }
-  .about-fact-hometown { order: 2; }
-  .about-fact-education { order: 3; }
+  .about-fact-education { order: 2; }
+  .about-fact-skills { order: 3; }
   .about-fact::after { left: 0; right: auto; }
   .about-fact dt { font-size: 8px; letter-spacing: .1em; gap: 7px; }
   .about-fact dd, .about-fact-age dd { margin-top: 9px; font-size: 17px; }
