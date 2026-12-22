@@ -1,6 +1,6 @@
 # Animation trong dat-portfolio
 
-Cảnh workspace hiện tải `public/models/bom-workspace.glb`, dựng bằng `scripts/build_bom_workspace.py`, giữ cùng tên clip, xương và mốc thời gian mô tả bên dưới. Phần còn lại nói về phòng cũ `public/models/workspace-animated.glb` (Draco), xuất từ `src/model/clay_workspace_animated.blend`. Giữ nguyên rig, skin weights và hai clip độc lập: `wave` 6,5 giây; `typing` 16,5 giây. Balo đã bỏ.
+Cảnh workspace tải `public/models/bom-workspace.glb` (Draco), dựng bằng `scripts/build_bom_workspace.py`, có hai clip độc lập: `wave` 6,5 giây; `typing` 16,5 giây.
 
 `src/three/workspace-animation.ts` quản lý một AnimationMixer cho toàn bộ cảnh:
 
@@ -21,11 +21,11 @@ window.dispatchEvent(new CustomEvent('deki:animation', { detail: 'typing' }));
 
 Sau mỗi lần cập nhật mixer, MouseFollower đọc điểm giữa lòng bàn tay trên xương `mixamorigRightHand` (local offset `0, 0.065, 0`) và điều khiển `PROP_Mouse`. Vùng thao tác lấy từ mesh `Mouse_mat`, theo tọa độ local của toàn cảnh (glTF dùng +Y làm trục đứng). Chỉ bắt đầu bám khi tay gần chuột, thấp gần mặt bàn và nằm trong vùng lót chuột. Giữ độ cao cố định, giới hạn X/Z trong lót chuột, giữ offset lúc tiếp xúc để tránh nhảy vị trí. Khi tay rời vùng hoặc đang vẫy, chuột không đi theo.
 
-Clip `typing` có thao tác chuột ở đầu clip (khoảng frame 1–60), khoảng frame 225–295 và cuối clip trước khi lặp. Các đoạn giữa là gõ phím. Chuột, lót chuột và bàn phím đã được căn lại theo quỹ đạo gốc; nguyên nhân chuột trước đây đứng yên là vị trí đặt quá xa tay. Dùng `scripts/calibrate_mouse_contact.py` một lần cho scene chưa căn; không chạy lặp trên scene đã có cờ `mouse_contact_calibrated`.
+Clip `typing` có thao tác chuột ở đầu clip (khoảng frame 1–60), khoảng frame 225–295 và cuối clip trước khi lặp. Các đoạn giữa là gõ phím. Chuột, lót chuột và bàn phím đã được căn lại theo quỹ đạo gốc; nguyên nhân chuột trước đây đứng yên là vị trí đặt quá xa tay.
 
 ## Xuất lại model
 
-Mở `clay_workspace_animated.blend` trong Blender, chạy `scripts/export_animated_workspace.py`. Script giữ nguyên animation và phục hồi action/frame/selection sau khi xuất. Sau đó chạy `python scripts/finalize_workspace_glb.py` để loại các clip backup khỏi GLB và cập nhật manifest. Không dùng exporter tĩnh `export_models.py` cho file này vì exporter đó làm mất rig và animation.
+`blender -b src/model/clay_workspace_animated.blend --python scripts/build_bom_workspace.py` (dùng đường dẫn tuyệt đối với bản Flatpak). Script ghi đè `bom_workspace.blend` và `bom-workspace.glb`.
 
 ## Kiểm tra
 

@@ -5,15 +5,17 @@ blender -b --factory-startup --python scripts/export_timeline_models.py
 from pathlib import Path
 import bpy
 
-MODELS = Path(__file__).resolve().parents[1] / "public" / "models"
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = ROOT / "src" / "model"
+MODELS = ROOT / "public" / "models"
 JOBS = [
-    ("ha-huy-tap-gate/Ha-Huy-Tap-Gate.blend", "ha-huy-tap-gate.glb"),
-    ("haui-a1/HaUI-A1.blend", "haui-a1.glb"),
-    ("../../src/model/technosoft.blend", "technosoft.glb"),
+    ("Ha-Huy-Tap-Gate.blend", "ha-huy-tap-gate.glb"),
+    ("HaUI-A1.blend", "haui-a1.glb"),
+    ("technosoft.blend", "technosoft.glb"),
 ]
 
 for source, target in JOBS:
-    bpy.ops.wm.open_mainfile(filepath=str((MODELS / source).resolve()))
+    bpy.ops.wm.open_mainfile(filepath=str(SOURCES / source))
     chosen = [
         o for o in bpy.context.scene.objects
         # The two trees alone are 1.5M triangles: far too heavy for the web.
