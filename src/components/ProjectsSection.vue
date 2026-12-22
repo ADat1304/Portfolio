@@ -108,13 +108,13 @@ const closeModal = () => {
 
 <template>
   <section id="projects" class="projects-night relative pt-20 md:pt-28 pb-48 overflow-hidden">
-    <div class="projects-stars" aria-hidden="true" />
+    <div class="night-stars" aria-hidden="true" />
     <svg class="projects-hills" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
       <defs><linearGradient id="projects-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#141b44" /><stop offset="1" stop-color="#101012" /></linearGradient></defs>
       <path fill="#27346f" d="M0 50C270 0 480 10 660 50S1140 90 1300 40 1500 10 1600 60V420H0Z" />
       <path fill="url(#projects-ground)" d="M0 150c160-34 340-60 520-14s380 20 560-10 360-34 520 14V420H0Z" />
     </svg>
-    <div class="projects-lanterns" aria-hidden="true">
+    <div class="night-lanterns" aria-hidden="true">
       <i v-for="([x, y, size], index) in lanterns" :key="index" :style="{ left: `${x}%`, top: `${y}%`, width: `${size}px`, animationDelay: `${-index * 2.3}s` }" />
     </div>
 
@@ -137,7 +137,7 @@ const closeModal = () => {
           </p>
         </div>
 
-        <SlantedBanner copy="Selected Works" variant="red" rotation="-5deg" size="md" />
+        <SlantedBanner copy="Selected Works" variant="red" rotation="-5deg" size="md" class="self-start sm:self-auto" />
       </div>
 
       <!-- Projects Grid (Preview Cards with Signature Pocket Notch Button) -->
@@ -251,18 +251,7 @@ const closeModal = () => {
 <style scoped>
 /* Continues the night scene of TimelineSection; ends on the contact section's colour. */
 .projects-night { background: linear-gradient(#0b0b0d, #0b1030 320px, #1b2560 calc(100% - 160px)); }
-.projects-stars { position: absolute; inset: 0 0 160px; opacity: .6; background-image: radial-gradient(1.5px 1.5px at 22px 34px, #fff, transparent), radial-gradient(1px 1px at 128px 92px, #ffe6b8, transparent), radial-gradient(1.5px 1.5px at 206px 160px, #cfd8ff, transparent); background-size: 250px 220px; }
 .projects-hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: 200px; }
-.projects-lanterns { position: absolute; inset: 0 0 auto; height: 200px; pointer-events: none; }
-.projects-lanterns i { position: absolute; aspect-ratio: 4 / 5; border-radius: 46% 46% 30% 30% / 40% 40% 18% 18%; background: radial-gradient(ellipse at 50% 88%, #fff0b8, #ffab45 45%, #d9481f); box-shadow: 0 0 26px 6px #ff9a3c66; }
-@media (prefers-reduced-motion: no-preference) {
-  .projects-lanterns i { animation: projects-drift 10s ease-in-out infinite alternate; }
-  @keyframes projects-drift { from { transform: translate(-6px, 14px) rotate(-3deg); } to { transform: translate(8px, -18px) rotate(3deg); } }
-}
-@media (max-width: 800px) {
-  .projects-lanterns { height: 80px; }
-  .projects-lanterns i { scale: .6; }
-}
 .pocket-notch-left {
   transform: rotate(90deg) scaleY(-1);
 }

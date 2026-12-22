@@ -304,3 +304,16 @@ html, body, #app { width: 100%; overflow-x: clip; }
     opacity: 0.8;
   }
 }
+
+/* Night sky shared by the projects and contact sections. */
+.night-stars { position: absolute; inset: 0 0 160px; opacity: .6; background-image: radial-gradient(1.5px 1.5px at 22px 34px, #fff, transparent), radial-gradient(1px 1px at 128px 92px, #ffe6b8, transparent), radial-gradient(1.5px 1.5px at 206px 160px, #cfd8ff, transparent); background-size: 250px 220px; }
+.night-lanterns { position: absolute; inset: 0 0 auto; height: 200px; pointer-events: none; }
+.night-lanterns i { position: absolute; aspect-ratio: 4 / 5; border-radius: 46% 46% 30% 30% / 40% 40% 18% 18%; background: radial-gradient(ellipse at 50% 88%, #fff0b8, #ffab45 45%, #d9481f); box-shadow: 0 0 26px 6px #ff9a3c66; }
+@media (prefers-reduced-motion: no-preference) {
+  .night-lanterns i { animation: night-drift 10s ease-in-out infinite alternate; }
+  @keyframes night-drift { from { transform: translate(-6px, 14px) rotate(-3deg); } to { transform: translate(8px, -18px) rotate(3deg); } }
+}
+@media (max-width: 800px) {
+  .night-lanterns { height: 80px; }
+  .night-lanterns i { scale: .6; }
+}
