@@ -16,14 +16,11 @@ const projects: ProjectDetail[] = [
     category: 'Dự án cá nhân · Đang chạy',
     role: 'Full-stack Developer',
     year: '2026',
-    summary: 'Ứng dụng web đọc PDF tiếng Anh, đánh dấu từ vựng ngay trên trang, dùng AI chuyển thành flashcard rồi ôn tập mỗi ngày theo lộ trình lặp lại ngắt quãng.',
-    problem: 'Khi đọc tài liệu tiếng Anh, từ mới thường bị ghi rời rạc ở nhiều nơi và không có lịch ôn lại, nên học xong rất nhanh quên.',
-    solution: 'Gộp cả quy trình vào một chỗ: trình đọc PDF có highlight, ghi chú và vẽ tay; Gemini hoặc OpenAI chuẩn hóa từ đã đánh dấu thành thẻ; thuật toán SM-2 xếp lịch ôn.',
+    summary: 'Đọc PDF tiếng Anh, đánh dấu từ mới và để AI biến chúng thành flashcard ôn tập mỗi ngày.',
     results: [
-      'Đã triển khai thật: frontend trên Vercel, API FastAPI trên Render.',
-      'Tự OCR file PDF scan, nhập file từ Google Drive, xuất thẻ ra Anki, Quizlet, CSV và Excel.',
-      'Lộ trình ôn 1 → 3 → 7 → 14 → 30 → 60 ngày, tự dời lịch khi bỏ lỡ và nhắc học qua Web Push.',
-      'Backend có 77 test tự động, giới hạn tần suất gọi API và migration bằng Alembic.'
+      'AI tạo flashcard từ những từ đã đánh dấu trên PDF.',
+      'Lịch ôn lặp lại ngắt quãng theo SM-2, có thông báo nhắc học.',
+      'Đọc được PDF scan, xuất thẻ ra Anki, Quizlet và Excel.'
     ],
     tags: ['React', 'TypeScript', 'FastAPI', 'MySQL', 'Gemini / OpenAI', 'Docker'],
     demoUrl: 'https://deki-pdf.vercel.app',
@@ -37,14 +34,11 @@ const projects: ProjectDetail[] = [
     category: 'Dự án thực tập · Nhóm',
     role: 'Full-stack, thiên về Frontend',
     year: '2026',
-    summary: 'Hệ thống nội bộ để giao việc, xếp lịch, chấm công, duyệt đơn và báo cáo hằng ngày cho thực tập sinh, chạy trên web và ứng dụng Android.',
-    problem: 'Giao việc, đăng ký lịch làm, xin nghỉ và báo cáo hằng ngày cần nằm chung một nơi để người quản lý theo dõi và duyệt được ngay.',
-    solution: 'Nhóm xây giao diện React với FullCalendar, API Express và SQL Server. Tôi phụ trách phần lớn giao diện, thông báo đẩy, bản Android và chức năng sao lưu dữ liệu.',
+    summary: 'Hệ thống nội bộ giao việc, xếp lịch, chấm công và duyệt đơn cho thực tập sinh, trên web và Android.',
     results: [
-      'Thông báo đẩy trên web và Android bằng OneSignal, xếp hàng và gửi lại khi lỗi bằng BullMQ và Redis.',
-      'Đóng gói ứng dụng Android từ cùng mã nguồn React bằng Capacitor.',
-      'Lịch làm việc, công việc kéo thả, đăng ký ca và nghỉ phép, giao diện tiếng Việt và tiếng Anh.',
-      'Sao lưu và khôi phục dữ liệu từ trang quản trị; nhóm tích hợp thêm Gemini để phân tích báo cáo và hiệu suất.'
+      'Tôi phụ trách phần lớn giao diện, thông báo đẩy và bản Android.',
+      'Thông báo gửi qua hàng đợi, tự gửi lại khi lỗi.',
+      'Sao lưu và khôi phục dữ liệu ngay trên trang quản trị.'
     ],
     tags: ['React', 'Node.js', 'SQL Server', 'Redis / BullMQ', 'Capacitor', 'OneSignal', 'Gemini', 'Docker', 'AWS S3', 'Jenkins'],
     githubUrl: 'https://github.com/tunak7up/Calendar',
@@ -57,14 +51,11 @@ const projects: ProjectDetail[] = [
     category: 'Dự án nhóm',
     role: 'Backend chính',
     year: '2025 – 2026',
-    summary: 'Hệ thống quản lý quán café gồm bán hàng tại bàn, sản phẩm, nhân viên và báo cáo doanh thu, với backend tách thành các microservice.',
-    problem: 'Bán hàng, kho sản phẩm và nhân viên là các nghiệp vụ khác nhau nhưng phải dùng chung dữ liệu và phân quyền rõ giữa quản lý với nhân viên.',
-    solution: 'Tách backend thành ba dịch vụ người dùng, sản phẩm và đơn hàng, đứng sau một API Gateway; giao diện React gọi qua một cổng duy nhất.',
+    summary: 'Quản lý bán hàng, sản phẩm, nhân viên và doanh thu của quán café.',
     results: [
-      'Ba microservice Quarkus và một API Gateway có giới hạn tần suất truy cập.',
-      'Đăng nhập bằng JWT, phân quyền ADMIN và USER trên từng API.',
-      'Tự thu thập dữ liệu sản phẩm mẫu bằng Jsoup, chạy theo lịch hằng ngày.',
-      'Giao diện có tổng quan, bán hàng, sản phẩm, nhân viên và báo cáo doanh thu.'
+      'Ba microservice Quarkus đứng sau một API Gateway.',
+      'Đăng nhập JWT, phân quyền quản lý và nhân viên.',
+      'Tự động cập nhật dữ liệu sản phẩm mẫu mỗi ngày.'
     ],
     tags: ['Java', 'Quarkus', 'React', 'MySQL', 'JWT', 'Microservices'],
     githubUrl: 'https://github.com/ADat1304/Project_cafe',
@@ -77,13 +68,11 @@ const projects: ProjectDetail[] = [
     category: 'Dự án cá nhân · Web 3D',
     role: 'Thiết kế & Lập trình',
     year: '2026',
-    summary: 'Chính trang web bạn đang xem: nhân vật Bom gõ phím, vẫy tay trong căn phòng 3D và chuyển cảnh theo nhịp cuộn chuột.',
-    problem: 'Portfolio dạng văn bản khó để lại ấn tượng, còn trang 3D thì dễ nặng và khó dùng trên điện thoại.',
-    solution: 'Dựng cảnh và hoạt hình trong Blender, nén mô hình bằng Draco, tự viết shader và nối toàn bộ chuyển cảnh vào thanh cuộn bằng GSAP.',
+    summary: 'Trang web bạn đang xem, với nhân vật Bom trong căn phòng 3D chuyển cảnh theo nhịp cuộn.',
     results: [
-      'Căn phòng cùng hai hoạt hình gõ phím và vẫy tay gói trong khoảng 2 MB.',
-      'Hiệu ứng thắp đèn và chuyển cảnh viết bằng GLSL, chạy theo vị trí cuộn.',
-      'Có bố cục riêng cho điện thoại và chế độ giảm chuyển động.'
+      'Tự dựng cảnh và hoạt hình trong Blender.',
+      'Hiệu ứng thắp đèn viết bằng GLSL, chạy theo vị trí cuộn.',
+      'Căn phòng 3D và hai hoạt hình chỉ nặng khoảng 2 MB.'
     ],
     tags: ['Vue 3', 'Three.js', 'Blender', 'GLSL', 'GSAP'],
     githubUrl: 'https://github.com/ADat1304/Portfolio',

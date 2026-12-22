@@ -10,8 +10,6 @@ export interface ProjectDetail {
   role: string;
   year: string;
   summary: string;
-  problem: string;
-  solution: string;
   results: string[];
   tags: string[];
   demoUrl?: string;
@@ -39,11 +37,11 @@ const close = () => {
   <Teleport to="body">
     <div
       v-if="isOpen && project"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/80 backdrop-blur-md transition-all animate-in fade-in"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-[#070a1f]/80 backdrop-blur-md transition-all animate-in fade-in"
       @click.self="close"
     >
       <div 
-        class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-portfolio-panel border border-white/10 shadow-2xl p-6 sm:p-8 space-y-6"
+        class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#10173a] border border-[#8e9be0]/20 shadow-2xl p-6 sm:p-8 space-y-6"
       >
         <!-- Close button -->
         <button
@@ -59,7 +57,7 @@ const close = () => {
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-portfolio-glow/15 border border-portfolio-glow/30 text-portfolio-accent">
               {{ project.category }}
             </span>
-            <span class="text-xs text-portfolio-subtle font-mono">{{ project.year }} &bull; Vai trò: {{ project.role }}</span>
+            <span class="text-xs text-portfolio-muted font-mono">{{ project.year }} &bull; Vai trò: {{ project.role }}</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
             {{ project.title }}
@@ -69,45 +67,27 @@ const close = () => {
           </p>
         </div>
 
-        <!-- Problem & Solution -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
-            <div class="text-xs font-mono font-bold text-portfolio-accent uppercase tracking-wider">Bài toán thực tế</div>
-            <p class="text-xs text-portfolio-muted leading-relaxed">{{ project.problem }}</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
-            <div class="text-xs font-mono font-bold text-portfolio-accent uppercase tracking-wider">Giải pháp thực hiện</div>
-            <p class="text-xs text-portfolio-muted leading-relaxed">{{ project.solution }}</p>
-          </div>
-        </div>
-
         <!-- Key Results -->
-        <div class="space-y-3">
-          <h4 class="text-xs font-mono font-bold text-portfolio-muted uppercase tracking-wider">Điểm nổi bật:</h4>
-          <ul class="space-y-2">
-            <li
-              v-for="res in project.results"
-              :key="res"
-              class="flex items-start gap-2.5 text-xs text-portfolio-muted"
-            >
-              <CheckCircle class="w-4 h-4 text-portfolio-accent shrink-0 mt-0.5" />
-              <span>{{ res }}</span>
-            </li>
-          </ul>
-        </div>
+        <ul class="space-y-2.5">
+          <li
+            v-for="res in project.results"
+            :key="res"
+            class="flex items-start gap-2.5 text-sm text-portfolio-ink"
+          >
+            <CheckCircle class="w-4 h-4 text-portfolio-accent shrink-0 mt-0.5" />
+            <span>{{ res }}</span>
+          </li>
+        </ul>
 
         <!-- Tech Tags -->
-        <div class="space-y-2 pt-2 border-t border-white/5">
-          <div class="text-[11px] font-mono text-portfolio-subtle">Công nghệ áp dụng:</div>
-          <div class="flex flex-wrap gap-2">
-            <span
-              v-for="tag in project.tags"
-              :key="tag"
-              class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 text-portfolio-muted border border-white/5"
-            >
-              {{ tag }}
-            </span>
-          </div>
+        <div class="flex flex-wrap gap-2">
+          <span
+            v-for="tag in project.tags"
+            :key="tag"
+            class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 text-portfolio-muted border border-white/5"
+          >
+            {{ tag }}
+          </span>
         </div>
 
         <!-- Links -->
