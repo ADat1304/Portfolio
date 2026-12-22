@@ -4,8 +4,10 @@
 varying vec3 vNormal;
 varying vec3 vView;
 varying vec3 vWorld;
+varying vec2 vBaseUv;
 
 void main() {
+  vBaseUv = uv;
   #include <beginnormal_vertex>
   #include <skinbase_vertex>
   #include <skinnormal_vertex>

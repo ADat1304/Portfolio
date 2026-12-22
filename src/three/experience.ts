@@ -1,5 +1,5 @@
 import {
-  AnimationMixer, CanvasTexture, DirectionalLight, HemisphereLight, MeshStandardMaterial, PCFSoftShadowMap, Box3, Color, Group, Material, Mesh, MeshBasicMaterial, Object3D, OrthographicCamera,
+  AnimationMixer, CanvasTexture, DirectionalLight, HemisphereLight, type MeshMatcapMaterial, PCFSoftShadowMap, Box3, Color, Group, Material, Mesh, MeshBasicMaterial, Object3D, OrthographicCamera,
   PerspectiveCamera, PlaneGeometry, Raycaster, Scene, SkinnedMesh, Vector2, Vector3, WebGLRenderer,
   WebGLRenderTarget, SRGBColorSpace, NoToneMapping, ShaderMaterial,
 } from 'three';
@@ -8,7 +8,7 @@ import { WorkspaceAnimation, type WorkspaceClip } from './workspace-animation';
 import { Resources } from './resources';
 import { WorkspaceScreens } from './workspace-screens';
 import { introScroll, introTransition, scanProgress, smooth } from './scroll-story';
-import { clay, createMatcap, grid, hologram, woodFloor, grayWall } from './materials';
+import { clay, createMatcap, grid, reveal, woodFloor, grayWall } from './materials';
 import { precompile } from './compile';
 
 type Kind = 'workspace' | 'about' | 'contact';
@@ -25,7 +25,7 @@ export class Experience {
   private stages: Stage[] = [];
   private matcap = createMatcap();
   private shadowLights: DirectionalLight[] = [];
-  private holoMaterials: ShaderMaterial[] = [];
+  private revealMaterials: ShaderMaterial[] = [];
   private grids: ShaderMaterial[] = [];
   private screenCanvas?: HTMLCanvasElement;
   private screenTexture?: CanvasTexture;
@@ -86,8 +86,8 @@ export class Experience {
           const isWall = matName.includes('wall') || objName.includes('wall');
           const isFloor = matName.includes('floor');
           const next = resource === loaded.workspace
-            ? isFloor || objName.includes('plinth') ? woodFloor(color) : isWall ? grayWall(color) : new MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, side: original.side })
-            : clay(color, this.matcap);
+            ? isFloor || objName.includes('plinth') ? woodFloor(color) : isWall ? grayWall(color) : original.clone()
+            : clay(color, this.matcap, (original as MeshMatcapMaterial).map);
           materialCache.set(original, next);
           this.materials.add(next);
           original.dispose();
@@ -99,14 +99,12 @@ export class Experience {
     for (const kind of ['workspace', 'about', 'contact'] as Kind[]) {
       const element = document.querySelector<HTMLElement>(`[data-scene="${kind}"]`);
       if (!element) continue;
-      const source = kind === 'workspace' ? loaded.workspace.scene : loaded.deki.scene;
-      const model = cloneSkeleton(source) as Group;
+      const source = kind === 'workspace' ? loaded.workspace : loaded.bom;
+      const model = cloneSkeleton(source.scene) as Group;
       if (kind !== 'workspace') {
-        const armature = model.getObjectByName('Armature');
-        if (armature) armature.rotateZ(Math.PI);
-        if (loaded.deki.animations.length > 0) {
+        if (source.animations.length > 0) {
           const mixer = new AnimationMixer(model);
-          mixer.clipAction(loaded.deki.animations[0]!).play();
+          mixer.clipAction(source.animations[0]!).play();
           mixer.update(0);
           stage_mixers.set(model, mixer);
         }
@@ -141,7 +139,7 @@ export class Experience {
       if (kind === 'workspace') {
         const deskBox = new Box3();
         model.traverse(obj => {
-          if (obj instanceof Mesh && !obj.name.toLowerCase().includes('wall') && !obj.name.toLowerCase().includes('plinth')) {
+          if (obj instanceof Mesh && !/wall|plinth|decor/i.test(obj.name)) {
             deskBox.expandByObject(obj);
           }
         });
@@ -162,9 +160,9 @@ export class Experience {
           const convert = (original: Material) => {
             if (!cache.has(original)) {
               const color = 'color' in original ? original.color as Color : new Color('#d8b98e');
-              const material = hologram(color, this.matcap, size.y);
+              const material = reveal(color, this.matcap, size.y, (original as MeshMatcapMaterial).map);
               cache.set(original, material);
-              this.holoMaterials.push(material);
+              this.revealMaterials.push(material);
               this.materials.add(material);
             }
             return cache.get(original)!;
@@ -304,33 +302,33 @@ export class Experience {
     const h = this.screenCanvas.height;
 
     const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, '#071b29');
-    grad.addColorStop(1, '#040e17');
+    grad.addColorStop(0, '#3a0f12');
+    grad.addColorStop(1, '#1c0709');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    ctx.fillStyle = 'rgba(103, 217, 235, 0.06)';
+    ctx.fillStyle = 'rgba(255, 196, 110, 0.05)';
     for (let y = 0; y < h; y += 6) ctx.fillRect(0, y, w, 2);
 
-    ctx.strokeStyle = 'rgba(103, 217, 235, 0.45)';
+    ctx.strokeStyle = 'rgba(255, 190, 96, 0.5)';
     ctx.lineWidth = 4;
     ctx.strokeRect(10, 10, w - 20, h - 20);
 
     const unlocked = Math.min(4, Math.floor(percent / 25));
     ctx.font = '700 18px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
-    ctx.fillStyle = percent >= 100 ? '#4ade80' : percent > 0 ? '#7dd3fc' : '#efab72';
+    ctx.fillStyle = percent > 0 ? '#ffd27a' : '#c98f63';
     ctx.fillText(
-      percent >= 100 ? '● INFO UNLOCKED [4/4]' : percent > 0 ? `● SCANNING DATA [${unlocked}/4]` : '● CLAY STANDBY [0/4]',
+      percent >= 100 ? '● ĐÈN ĐÃ SÁNG [4/4]' : percent > 0 ? `● ĐANG THẮP ĐÈN [${unlocked}/4]` : '● CHỜ THẮP ĐÈN [0/4]',
       w / 2,
       44
     );
 
     const digits = `${String(percent).padStart(3, '0')}%`;
     ctx.font = '800 104px "JetBrains Mono", monospace';
-    ctx.shadowColor = 'rgba(103, 217, 235, 0.75)';
+    ctx.shadowColor = 'rgba(255, 160, 60, 0.75)';
     ctx.shadowBlur = 18;
-    ctx.fillStyle = '#e6fcff';
+    ctx.fillStyle = '#fff1d2';
     ctx.fillText(digits, w / 2, 154);
     ctx.shadowBlur = 0;
 
@@ -343,12 +341,12 @@ export class Experience {
 
     for (let i = 0; i < 4; i++) {
       const sx = barX + i * (segW + gap);
-      ctx.fillStyle = 'rgba(103, 217, 235, 0.16)';
+      ctx.fillStyle = 'rgba(255, 196, 110, 0.16)';
       ctx.fillRect(sx, barY, segW, barH);
 
       const segRatio = Math.max(0, Math.min(1, (percent - i * 25) / 25));
       if (segRatio > 0) {
-        ctx.fillStyle = segRatio >= 1 ? '#4ade80' : '#38bdf8';
+        ctx.fillStyle = segRatio >= 1 ? '#ffc65c' : '#e8792f';
         ctx.fillRect(sx, barY, Math.round(segW * segRatio), barH);
       }
     }
@@ -370,13 +368,13 @@ export class Experience {
     const time = this.reduced.matches ? 0 : performance.now() / 1000;
     const story = introScroll.active && !this.reduced.matches;
     const transition = introTransition(introScroll.progress);
-    const holoRatio = story ? transition.hologram : 1;
-    const nextPercent = Math.round(holoRatio * 100);
+    const revealRatio = story ? transition.reveal : 1;
+    const nextPercent = Math.round(revealRatio * 100);
     if (scanProgress.percent !== nextPercent) scanProgress.percent = nextPercent;
     this.drawPedestalScreen(nextPercent);
-    for (const material of this.holoMaterials) {
+    for (const material of this.revealMaterials) {
       material.uniforms.uTime!.value = time;
-      material.uniforms.uProgress!.value = holoRatio;
+      material.uniforms.uProgress!.value = revealRatio;
     }
     for (const material of this.grids) material.uniforms.uTime!.value = time;
     this.renderer.setScissorTest(false);
@@ -421,6 +419,7 @@ export class Experience {
         // Scale around the centered model, rather than its exported origin.
         model.position.copy(stage.origin).multiplyScalar(model.scale.x);
         model.position.y -= (1 - transition.portrait) * stage.height * 0.08;
+        model.rotation.y = (transition.reveal - 1) * 0.7;
       }
       if (!this.reduced.matches && kind === 'contact') {
         const entrance = smooth((innerHeight - rect.top) / (innerHeight * 0.7));

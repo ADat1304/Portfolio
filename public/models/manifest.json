@@ -31,13 +31,43 @@
   {
     "source": "pedestal.blend",
     "output": "pedestal.glb",
-    "bytes": 32068,
+    "bytes": 32164,
     "groups": [
       "SM_Pedestal_Core",
       "SM_Pedestal_Struts",
       "SM_Pedestal_Display",
       "SM_Pedestal_Screen"
     ],
+    "compression": "KHR_draco_mesh_compression"
+  },
+  {
+    "source": "bom_workspace.blend",
+    "output": "bom-workspace.glb",
+    "bytes": 2090392,
+    "animations": [
+      {
+        "name": "typing",
+        "duration": 16.5
+      },
+      {
+        "name": "wave",
+        "duration": 6.5
+      }
+    ],
+    "skinned": true,
+    "compression": "KHR_draco_mesh_compression"
+  },
+  {
+    "source": "bom_character.blend",
+    "output": "bom.glb",
+    "bytes": 931220,
+    "animations": [
+      {
+        "name": "breathing-idle",
+        "duration": 6.0
+      }
+    ],
+    "skinned": true,
     "compression": "KHR_draco_mesh_compression"
   }
 ]

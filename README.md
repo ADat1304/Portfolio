@@ -10,8 +10,10 @@ npm run build
 
 ## Tài nguyên đang dùng
 
-- `public/models/workspace-animated.glb`: phòng làm việc và nhân vật, hai animation `wave` / `typing`.
-- `public/models/deki.glb`: nhân vật ở phần giới thiệu và liên hệ.
+- `public/models/bom-workspace.glb`: phòng làm việc của Bom ở hero, hai animation `wave` / `typing`. Dựng lại bằng `blender -b src/model/clay_workspace_animated.blend --python scripts/build_bom_workspace.py` (nhân vật lấy từ `src/model/bom_character.blend`).
+- `public/models/workspace-animated.glb`: phòng cũ, web không còn tải; đổi lại trong `src/three/sources.ts` nếu cần.
+- `public/models/bom.glb`: Bom đứng thở ở phần giới thiệu, xuất bằng `scripts/export_bom_about.py`.
+- `public/models/deki.glb`: nhân vật cũ, web không còn tải.
 - `public/draco/`: bộ giải mã model, cần giữ khi build/deploy.
 - `src/model/`: file Blender, FBX và OBJ nguồn để tiếp tục chỉnh sửa; không phải tài nguyên tải trên web.
 

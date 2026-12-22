@@ -1,6 +1,6 @@
 # Animation trong dat-portfolio
 
-Cảnh workspace tải `public/models/workspace-animated.glb` (Draco), xuất từ `src/model/clay_workspace_animated.blend`. Giữ nguyên rig, skin weights và hai clip độc lập: `wave` 6,5 giây; `typing` 16,5 giây. Balo đã bỏ.
+Cảnh workspace hiện tải `public/models/bom-workspace.glb`, dựng bằng `scripts/build_bom_workspace.py`, giữ cùng tên clip, xương và mốc thời gian mô tả bên dưới. Phần còn lại nói về phòng cũ `public/models/workspace-animated.glb` (Draco), xuất từ `src/model/clay_workspace_animated.blend`. Giữ nguyên rig, skin weights và hai clip độc lập: `wave` 6,5 giây; `typing` 16,5 giây. Balo đã bỏ.
 
 `src/three/workspace-animation.ts` quản lý một AnimationMixer cho toàn bộ cảnh:
 

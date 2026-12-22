@@ -10,14 +10,14 @@ const message = ref('');
 
 const modelStatus = reactive<Record<string, number>>({
   workspace: 0,
-  deki: 0,
+  bom: 0,
   pedestal: 0,
 });
 
 const modelRows = computed(() => [
-  { key: 'workspace', label: 'workspace-animated.glb', desc: 'Không gian làm việc Hero', percent: modelStatus.workspace ?? 0 },
-  { key: 'deki', label: 'deki.glb', desc: 'Nhân vật Deki 3D', percent: modelStatus.deki ?? 0 },
-  { key: 'pedestal', label: 'pedestal.glb', desc: 'Bệ phóng Hologram', percent: modelStatus.pedestal ?? 0 },
+  { key: 'workspace', label: 'bom-workspace.glb', desc: 'Không gian làm việc Hero', percent: modelStatus.workspace ?? 0 },
+  { key: 'bom', label: 'bom.glb', desc: 'Nhân vật ở phần giới thiệu', percent: modelStatus.bom ?? 0 },
+  { key: 'pedestal', label: 'pedestal.glb', desc: 'Bệ sơn mài', percent: modelStatus.pedestal ?? 0 },
 ]);
 
 const formattedTotal = computed(() => String(progress.value).padStart(3, '0'));
@@ -44,7 +44,7 @@ onMounted(async () => {
         for (const [k, v] of Object.entries(items)) modelStatus[k] = v;
       } else if (value >= 80) {
         modelStatus.workspace = 100;
-        modelStatus.deki = 100;
+        modelStatus.bom = 100;
         modelStatus.pedestal = 100;
       }
     });

@@ -1,6 +1,6 @@
-import { CanvasTexture, Color, MeshStandardMaterial, MeshMatcapMaterial, SRGBColorSpace, ShaderMaterial, DoubleSide } from 'three';
-import hologramVertex from './shaders/hologram.vert.glsl?raw';
-import hologramFragment from './shaders/hologram.frag.glsl?raw';
+import { CanvasTexture, Color, MeshStandardMaterial, MeshMatcapMaterial, SRGBColorSpace, ShaderMaterial, DoubleSide, type Texture } from 'three';
+import revealVertex from './shaders/reveal.vert.glsl?raw';
+import revealFragment from './shaders/reveal.frag.glsl?raw';
 import gridVertex from './shaders/grid.vert.glsl?raw';
 import gridFragment from './shaders/grid.frag.glsl?raw';
 
@@ -29,19 +29,21 @@ export function createMatcap(softFill = false) {
   return texture;
 }
 
-export function clay(color: Color, matcap: CanvasTexture) {
-  return new MeshMatcapMaterial({ color, matcap });
+export function clay(color: Color, matcap: CanvasTexture, map: Texture | null = null) {
+  return new MeshMatcapMaterial({ color, matcap, map });
 }
 
-export function hologram(color: Color, matcap: CanvasTexture, height: number) {
+export function reveal(color: Color, matcap: CanvasTexture, height: number, map: Texture | null = null) {
   return new ShaderMaterial({
-    vertexShader: hologramVertex, fragmentShader: hologramFragment,
+    vertexShader: revealVertex, fragmentShader: revealFragment,
+    defines: map ? { USE_BASE_MAP: '' } : {},
     uniforms: {
+      uMap: { value: map },
       uTime: { value: 0 }, uProgress: { value: 0 },
       uMinY: { value: -height / 2 }, uHeight: { value: height },
       uBaseColor: { value: color.clone() }, uMatcap: { value: matcap },
     },
-    transparent: true, side: DoubleSide,
+    side: DoubleSide,
   });
 }
 

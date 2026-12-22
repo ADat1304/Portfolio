@@ -1,6 +1,6 @@
 const base = import.meta.env.BASE_URL;
 export const sources = {
-  workspace: `${base}models/workspace-animated.glb?v=seat-fit-2`,
-  deki: `${base}models/deki.glb?v=breathing-idle-1`,
-  pedestal: `${base}models/pedestal.glb?v=flush-display-2`,
+  workspace: `${base}models/bom-workspace.glb?v=3`,
+  bom: `${base}models/bom.glb?v=1`,
+  pedestal: `${base}models/pedestal.glb?v=lacquer-1`,
 } as const;
