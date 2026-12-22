@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { FolderGit2, ArrowUpRight, Sparkles } from 'lucide-vue-next';
+import { FolderGit2, ArrowUpRight, Sparkles, BookOpenText, CalendarDays, Coffee } from 'lucide-vue-next';
 import ProjectModal, { type ProjectDetail } from './ProjectModal.vue';
 import { sound } from '../utils/sound';
-import NotchSection from './NotchSection.vue';
 import Notch from './Notch.vue';
 import SlantedBanner from './SlantedBanner.vue';
 
@@ -12,82 +11,88 @@ const isModalOpen = ref(false);
 
 const projects: ProjectDetail[] = [
   {
-    id: 'aura-verse',
-    title: 'AuraVerse 3D Workstation',
-    category: 'Đồ Án Xuất Sắc & Web 3D',
-    role: 'Lead Developer',
-    year: '2024',
-    summary: 'Mô phỏng không gian làm việc số 3D chân thực trên nền web với Three.js, tối ưu chạy mượt mà 60 FPS trên cả thiết bị di động.',
-    problem: 'Các trang portfolio 3D thường nặng nề, load lâu và gây giật lag trên máy cấu hình yếu.',
-    solution: 'Áp dụng kỹ thuật nướng texture (Bake lighting) trong Blender và dùng Matcap shaders, nén toàn bộ mô hình GLB xuống dưới 1MB.',
+    id: 'dekipdf',
+    title: 'DekiPdf — Học tiếng Anh từ PDF',
+    category: 'Dự án cá nhân · Đang chạy',
+    role: 'Full-stack Developer',
+    year: '2026',
+    summary: 'Ứng dụng web đọc PDF tiếng Anh, đánh dấu từ vựng ngay trên trang, dùng AI chuyển thành flashcard rồi ôn tập mỗi ngày theo lộ trình lặp lại ngắt quãng.',
+    problem: 'Khi đọc tài liệu tiếng Anh, từ mới thường bị ghi rời rạc ở nhiều nơi và không có lịch ôn lại, nên học xong rất nhanh quên.',
+    solution: 'Gộp cả quy trình vào một chỗ: trình đọc PDF có highlight, ghi chú và vẽ tay; Gemini hoặc OpenAI chuẩn hóa từ đã đánh dấu thành thẻ; thuật toán SM-2 xếp lịch ôn.',
     results: [
-      'Đạt điểm 10/10 môn Kỹ thuật Đồ họa và Hoạt hình Máy tính.',
-      'Thời gian nạp trang dưới 1.5 giây, duy trì 60 FPS ổn định.',
-      'Tích hợp điều khiển camera xoay mượt mà theo nhịp cuộn trang.'
+      'Đã triển khai thật: frontend trên Vercel, API FastAPI trên Render.',
+      'Tự OCR file PDF scan, nhập file từ Google Drive, xuất thẻ ra Anki, Quizlet, CSV và Excel.',
+      'Lộ trình ôn 1 → 3 → 7 → 14 → 30 → 60 ngày, tự dời lịch khi bỏ lỡ và nhắc học qua Web Push.',
+      'Backend có 77 test tự động, giới hạn tần suất gọi API và migration bằng Alembic.'
     ],
-    tags: ['Vue 3', 'Three.js', 'Blender', 'GLSL Shader', 'GSAP'],
-    demoUrl: '#',
-    githubUrl: 'https://github.com/example/aura-verse',
-    featuredImg: '#35151d'
+    tags: ['React', 'TypeScript', 'FastAPI', 'MySQL', 'Gemini / OpenAI', 'Docker'],
+    demoUrl: 'https://deki-pdf.vercel.app',
+    githubUrl: 'https://github.com/ADat1304/DekiPdf',
+    featuredImg: 'linear-gradient(135deg, #232428 45%, #8a6a12 80%, #ffc93c 120%)',
+    icon: BookOpenText
   },
   {
-    id: 'edutrack-ai',
-    title: 'EduTrack AI — Quản Lý & Dự Đoán Học Tập',
-    category: 'Đồ Án Tốt Nghiệp Môn Học',
-    role: 'Full-stack Engineer',
-    year: '2024',
-    summary: 'Nền tảng hỗ trợ sinh viên lập kế hoạch học phần, quản lý GPA thời gian thực và cảnh báo rủi ro học vụ bằng Machine Learning.',
-    problem: 'Sinh viên thường gặp khó khăn trong việc tính toán điều kiện tốt nghiệp và phân bổ tín chỉ hợp lý.',
-    solution: 'Xây dựng giao diện Vue 3 trực quan với biểu đồ tương tác, backend FastAPI xử lý thuật toán phân tích điểm và đưa ra lộ trình tối ưu.',
+    id: 'intern-calendar',
+    title: 'Intern Calendar — Quản lý thực tập sinh',
+    category: 'Dự án thực tập · Nhóm',
+    role: 'Full-stack, thiên về Frontend',
+    year: '2026',
+    summary: 'Hệ thống nội bộ để giao việc, xếp lịch, chấm công, duyệt đơn và báo cáo hằng ngày cho thực tập sinh, chạy trên web và ứng dụng Android.',
+    problem: 'Giao việc, đăng ký lịch làm, xin nghỉ và báo cáo hằng ngày cần nằm chung một nơi để người quản lý theo dõi và duyệt được ngay.',
+    solution: 'Nhóm xây giao diện React với FullCalendar, API Express và SQL Server. Tôi phụ trách phần lớn giao diện, thông báo đẩy, bản Android và chức năng sao lưu dữ liệu.',
     results: [
-      'Thử nghiệm thực tế với hơn 800+ sinh viên trong trường Đại học.',
-      'Giảm 40% thời gian lên kế hoạch đăng ký môn học của sinh viên.',
-      'Điểm A+ Đồ án Hệ thống Thông tin Quản lý.'
+      'Thông báo đẩy trên web và Android bằng OneSignal, xếp hàng và gửi lại khi lỗi bằng BullMQ và Redis.',
+      'Đóng gói ứng dụng Android từ cùng mã nguồn React bằng Capacitor.',
+      'Lịch làm việc, công việc kéo thả, đăng ký ca và nghỉ phép, giao diện tiếng Việt và tiếng Anh.',
+      'Sao lưu và khôi phục dữ liệu từ trang quản trị; nhóm tích hợp thêm Gemini để phân tích báo cáo và hiệu suất.'
     ],
-    tags: ['Vue 3', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Chart.js'],
-    demoUrl: '#',
-    githubUrl: 'https://github.com/example/edutrack-ai',
-    featuredImg: 'linear-gradient(159.84deg, #35151d 50%, #f04458 100%)'
+    tags: ['React', 'Node.js', 'SQL Server', 'Redis / BullMQ', 'Capacitor', 'OneSignal', 'Gemini', 'Docker', 'AWS S3', 'Jenkins'],
+    githubUrl: 'https://github.com/tunak7up/Calendar',
+    featuredImg: 'linear-gradient(135deg, #101b3d 40%, #3b82f6 130%)',
+    icon: CalendarDays
   },
   {
-    id: 'viet-heritage',
-    title: 'VietHeritage WebXR — Bảo Tàng Di Sản 3D',
-    category: 'Giải Nhì Hackathon Sinh Viên',
-    role: 'Frontend & 3D Specialist',
-    year: '2023',
-    summary: 'Ứng dụng số hóa các di tích lịch sử và hiện vật văn hóa Việt Nam (Trống đồng Đông Sơn, Khuê Văn Các) dưới dạng không gian ảo 3D.',
-    problem: 'Thế hệ trẻ ít có cơ hội tiếp cận trực quan với các bảo vật cổ ở xa bảo tàng.',
-    solution: 'Dựng lại mô hình 3D tỉ mỉ bằng photogrammetry, nhúng vào Web với công nghệ WebXR hỗ trợ cả máy tính và kính thực tế ảo.',
+    id: 'cafe-manager',
+    title: 'Café Manager — Quản lý quán café',
+    category: 'Dự án nhóm',
+    role: 'Backend chính',
+    year: '2025 – 2026',
+    summary: 'Hệ thống quản lý quán café gồm bán hàng tại bàn, sản phẩm, nhân viên và báo cáo doanh thu, với backend tách thành các microservice.',
+    problem: 'Bán hàng, kho sản phẩm và nhân viên là các nghiệp vụ khác nhau nhưng phải dùng chung dữ liệu và phân quyền rõ giữa quản lý với nhân viên.',
+    solution: 'Tách backend thành ba dịch vụ người dùng, sản phẩm và đơn hàng, đứng sau một API Gateway; giao diện React gọi qua một cổng duy nhất.',
     results: [
-      'Giải Nhì Chung cuộc Cuộc thi Sáng tạo Công nghệ Sinh viên Toàn quốc.',
-      'Thu hút hơn 5,000 lượt tham quan trực tuyến trong tuần đầu ra mắt.',
-      'Được vinh danh trên bản tin khoa học công nghệ của trường.'
+      'Ba microservice Quarkus và một API Gateway có giới hạn tần suất truy cập.',
+      'Đăng nhập bằng JWT, phân quyền ADMIN và USER trên từng API.',
+      'Tự thu thập dữ liệu sản phẩm mẫu bằng Jsoup, chạy theo lịch hằng ngày.',
+      'Giao diện có tổng quan, bán hàng, sản phẩm, nhân viên và báo cáo doanh thu.'
     ],
-    tags: ['WebXR', 'Three.js', 'Photogrammetry', 'TypeScript', 'Tailwind'],
-    demoUrl: '#',
-    githubUrl: 'https://github.com/example/viet-heritage',
-    featuredImg: 'linear-gradient(159.84deg, #35151d, #ff5263, #35151d)'
+    tags: ['Java', 'Quarkus', 'React', 'MySQL', 'JWT', 'Microservices'],
+    githubUrl: 'https://github.com/ADat1304/Project_cafe',
+    featuredImg: 'linear-gradient(135deg, #0d2a22 40%, #10b981 130%)',
+    icon: Coffee
   },
   {
-    id: 'dev-pulse',
-    title: 'DevPulse — Realtime Performance Monitor',
-    category: 'Dự Án Mã Nguồn Mở Cá Nhân',
-    role: 'Solo Developer',
-    year: '2023',
-    summary: 'Công cụ giám sát tài nguyên server, latency và tình trạng vi dịch vụ (Microservices) thời gian thực thông qua kết nối WebSocket.',
-    problem: 'Các công cụ monitoring hiện nay thường cồng kềnh, cấu hình phức tạp và ngốn tài nguyên máy chủ.',
-    solution: 'Viết agent thu thập số liệu siêu nhẹ bằng Go và bảng điều khiển trực quan bằng Vue 3 với độ trễ truyền dữ liệu dưới 50ms.',
+    id: 'portfolio',
+    title: 'Portfolio 3D — Bom',
+    category: 'Dự án cá nhân · Web 3D',
+    role: 'Thiết kế & Lập trình',
+    year: '2026',
+    summary: 'Chính trang web bạn đang xem: nhân vật Bom gõ phím, vẫy tay trong căn phòng 3D và chuyển cảnh theo nhịp cuộn chuột.',
+    problem: 'Portfolio dạng văn bản khó để lại ấn tượng, còn trang 3D thì dễ nặng và khó dùng trên điện thoại.',
+    solution: 'Dựng cảnh và hoạt hình trong Blender, nén mô hình bằng Draco, tự viết shader và nối toàn bộ chuyển cảnh vào thanh cuộn bằng GSAP.',
     results: [
-      'Hơn 600+ Stars trên GitHub cộng đồng mã nguồn mở.',
-      'Sử dụng ít hơn 15MB RAM trên server, khởi chạy bằng 1 lệnh Docker.',
-      'Áp dụng làm hệ thống giám sát đồ án môn Mạng máy tính.'
+      'Căn phòng cùng hai hoạt hình gõ phím và vẫy tay gói trong khoảng 2 MB.',
+      'Hiệu ứng thắp đèn và chuyển cảnh viết bằng GLSL, chạy theo vị trí cuộn.',
+      'Có bố cục riêng cho điện thoại và chế độ giảm chuyển động.'
     ],
-    tags: ['Vue 3', 'Golang', 'WebSocket', 'Docker', 'Redis'],
-    demoUrl: '#',
-    githubUrl: 'https://github.com/example/dev-pulse',
-    featuredImg: '#35151d'
+    tags: ['Vue 3', 'Three.js', 'Blender', 'GLSL', 'GSAP'],
+    githubUrl: 'https://github.com/ADat1304/Portfolio',
+    featuredImg: 'url(/images/portfolio.webp) center / cover'
   }
 ];
+
+// x / y in %, size in px
+const lanterns = [[56, 34, 22], [68, 62, 30], [80, 22, 18], [93, 48, 36]] as const;
 
 const openProject = (proj: ProjectDetail) => {
   sound.playPop();
@@ -102,13 +107,18 @@ const closeModal = () => {
 </script>
 
 <template>
-  <section id="projects" class="relative bg-portfolio-base py-20 md:py-28 overflow-hidden">
-    <!-- Top Notch Section Transition -->
-    <div class="absolute top-0 left-0 right-0">
-      <NotchSection color="var(--color-portfolio-base)" size="32px" />
+  <section id="projects" class="projects-night relative pt-20 md:pt-28 pb-48 overflow-hidden">
+    <div class="projects-stars" aria-hidden="true" />
+    <svg class="projects-hills" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="projects-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#141b44" /><stop offset="1" stop-color="#101012" /></linearGradient></defs>
+      <path fill="#27346f" d="M0 50C270 0 480 10 660 50S1140 90 1300 40 1500 10 1600 60V420H0Z" />
+      <path fill="url(#projects-ground)" d="M0 150c160-34 340-60 520-14s380 20 560-10 360-34 520 14V420H0Z" />
+    </svg>
+    <div class="projects-lanterns" aria-hidden="true">
+      <i v-for="([x, y, size], index) in lanterns" :key="index" :style="{ left: `${x}%`, top: `${y}%`, width: `${size}px`, animationDelay: `${-index * 2.3}s` }" />
     </div>
 
-    <div class="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-16 pb-6 border-b border-white/5">
@@ -137,7 +147,7 @@ const closeModal = () => {
           v-for="item in projects"
           :key="item.id"
           @click="openProject(item)"
-          class="project-card group rounded-3xl p-6 sm:p-7 bg-[#111113] hover:bg-[#171719] border border-white/5 hover:border-portfolio-glow/40 transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-portfolio-glow/5 flex flex-col justify-between cursor-pointer relative"
+          class="project-card group rounded-3xl p-6 sm:p-7 bg-[#10173a] hover:bg-[#161f4c] border border-[#8e9be0]/20 hover:border-[#ffc870]/50 transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-[#ff9a3c]/10 flex flex-col justify-between cursor-pointer relative"
         >
           <div class="space-y-5">
             
@@ -147,6 +157,7 @@ const closeModal = () => {
               :style="{ background: item.featuredImg }"
             >
               <div class="absolute inset-0 bg-black/25"></div>
+              <component :is="item.icon" v-if="item.icon" class="hidden sm:block absolute right-[12%] top-1/2 h-28 w-28 -translate-y-1/2 text-white/25" :stroke-width="1" aria-hidden="true" />
               
               <!-- Badges -->
               <div class="relative z-10 flex items-center justify-between">
@@ -166,15 +177,15 @@ const closeModal = () => {
               <!-- Corner Pocket with Notch & Circular Arrow Button -->
               <div class="pocket-container absolute bottom-0 right-0 z-20">
                 <!-- Notch curves surrounding pocket -->
-                <div class="pocket-notch-left absolute bottom-0 right-[46px] text-[#111113] group-hover:text-[#171719] transition-colors">
+                <div class="pocket-notch-left absolute bottom-0 right-[46px] text-[#10173a] group-hover:text-[#161f4c] transition-colors">
                   <Notch size="14px" />
                 </div>
-                <div class="pocket-notch-top absolute bottom-[46px] right-0 text-[#111113] group-hover:text-[#171719] transition-colors">
+                <div class="pocket-notch-top absolute bottom-[46px] right-0 text-[#10173a] group-hover:text-[#161f4c] transition-colors">
                   <Notch size="14px" />
                 </div>
 
                 <!-- Pocket corner base -->
-                <div class="pocket-base bg-[#111113] group-hover:bg-[#171719] pl-2.5 pt-2.5 rounded-tl-2xl transition-colors">
+                <div class="pocket-base bg-[#10173a] group-hover:bg-[#161f4c] pl-2.5 pt-2.5 rounded-tl-2xl transition-colors">
                   <div class="w-10 h-10 rounded-full bg-portfolio-glow text-portfolio-base flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
                     <ArrowUpRight :size="18" class="group-hover:rotate-45 transition-transform duration-200" />
                   </div>
@@ -227,10 +238,6 @@ const closeModal = () => {
 
     </div>
 
-    <!-- Bottom Notch Section Transition -->
-    <div class="absolute bottom-0 left-0 right-0">
-      <NotchSection color="var(--color-portfolio-section)" size="32px" :inverted="true" />
-    </div>
 
     <!-- Case study detail modal -->
     <ProjectModal
@@ -242,6 +249,20 @@ const closeModal = () => {
 </template>
 
 <style scoped>
+/* Continues the night scene of TimelineSection; ends on the contact section's colour. */
+.projects-night { background: linear-gradient(#0b0b0d, #0b1030 320px, #1b2560 calc(100% - 160px)); }
+.projects-stars { position: absolute; inset: 0 0 160px; opacity: .6; background-image: radial-gradient(1.5px 1.5px at 22px 34px, #fff, transparent), radial-gradient(1px 1px at 128px 92px, #ffe6b8, transparent), radial-gradient(1.5px 1.5px at 206px 160px, #cfd8ff, transparent); background-size: 250px 220px; }
+.projects-hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: 200px; }
+.projects-lanterns { position: absolute; inset: 0 0 auto; height: 200px; pointer-events: none; }
+.projects-lanterns i { position: absolute; aspect-ratio: 4 / 5; border-radius: 46% 46% 30% 30% / 40% 40% 18% 18%; background: radial-gradient(ellipse at 50% 88%, #fff0b8, #ffab45 45%, #d9481f); box-shadow: 0 0 26px 6px #ff9a3c66; }
+@media (prefers-reduced-motion: no-preference) {
+  .projects-lanterns i { animation: projects-drift 10s ease-in-out infinite alternate; }
+  @keyframes projects-drift { from { transform: translate(-6px, 14px) rotate(-3deg); } to { transform: translate(8px, -18px) rotate(3deg); } }
+}
+@media (max-width: 800px) {
+  .projects-lanterns { height: 80px; }
+  .projects-lanterns i { scale: .6; }
+}
 .pocket-notch-left {
   transform: rotate(90deg) scaleY(-1);
 }

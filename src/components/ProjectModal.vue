@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Component } from 'vue';
 import { X, ExternalLink, Github, CheckCircle } from 'lucide-vue-next';
 import { sound } from '../utils/sound';
 
@@ -16,6 +17,7 @@ export interface ProjectDetail {
   demoUrl?: string;
   githubUrl?: string;
   featuredImg: string;
+  icon?: Component;
 }
 
 const props = defineProps<{
@@ -53,7 +55,7 @@ const close = () => {
 
         <!-- Header -->
         <div class="space-y-2">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2 pr-10">
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-portfolio-glow/15 border border-portfolio-glow/30 text-portfolio-accent">
               {{ project.category }}
             </span>
@@ -81,7 +83,7 @@ const close = () => {
 
         <!-- Key Results -->
         <div class="space-y-3">
-          <h4 class="text-xs font-mono font-bold text-portfolio-muted uppercase tracking-wider">Kết quả & Thành tựu nổi bật:</h4>
+          <h4 class="text-xs font-mono font-bold text-portfolio-muted uppercase tracking-wider">Điểm nổi bật:</h4>
           <ul class="space-y-2">
             <li
               v-for="res in project.results"
@@ -109,7 +111,7 @@ const close = () => {
         </div>
 
         <!-- Links -->
-        <div class="flex items-center gap-3 pt-3 border-t border-white/5">
+        <div v-if="project.demoUrl || project.githubUrl" class="flex items-center gap-3 pt-3 border-t border-white/5">
           <a
             v-if="project.demoUrl"
             :href="project.demoUrl"
