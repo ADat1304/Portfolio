@@ -38,9 +38,10 @@ const handleScroll = () => {
       }
     }
   }
-  const intro = document.querySelector('.scroll-intro');
   const about = document.getElementById('about');
-  if (intro && about && scrollPosition < intro.getBoundingClientRect().bottom + window.scrollY) {
+  // The timeline overlaps the end of the intro, so its top is where the intro stops.
+  const timeline = document.getElementById('timeline');
+  if (timeline && about && scrollPosition < timeline.getBoundingClientRect().top + window.scrollY) {
     activeSection.value = scrollPosition >= about.getBoundingClientRect().top + window.scrollY ? 'about' : 'hero';
   }
 };

@@ -59,7 +59,7 @@ const lanterns = [
         v-for="(item, index) in profile"
         :key="item.key"
         class="about-fact"
-        :class="['about-fact-' + item.key, { 'about-fact-hidden': revealProgress < (index + 1) / profile.length }]"
+        :class="['about-fact-' + item.key, { 'about-fact-hidden': revealProgress < 0.8 * (index + 1) / profile.length }]"
       >
         <dt><span class="about-fact-number">0{{ index + 1 }}</span>{{ item.label }}</dt>
         <dd>{{ item.value }}<span v-if="item.detail" class="about-fact-detail">{{ item.detail }}</span></dd>

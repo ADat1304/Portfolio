@@ -374,7 +374,8 @@ export class Experience {
     this.drawPedestalScreen(nextPercent);
     for (const material of this.revealMaterials) {
       material.uniforms.uTime!.value = time;
-      material.uniforms.uProgress!.value = revealRatio;
+      // The light sinks back to the feet on the way out; the board keeps its 100%.
+      material.uniforms.uProgress!.value = story ? revealRatio - transition.dusk : revealRatio;
     }
     for (const material of this.grids) material.uniforms.uTime!.value = time;
     this.renderer.setScissorTest(false);
@@ -387,7 +388,9 @@ export class Experience {
       if (!this.reduced.matches) stage.mixer?.update(delta);
       const { camera, model, kind } = stage;
       if (story && kind === 'workspace' && transition.room >= 1) continue;
-      if (story && kind === 'about' && transition.portrait <= 0) continue;
+      if (story && kind === 'about' && (transition.portrait <= 0 || transition.exit >= 1)) continue;
+      // Only the portrait is on screen while it fades, so the whole canvas can fade at full resolution.
+      this.renderer.domElement.style.opacity = String(story && kind === 'about' ? 1 - transition.exit : 1);
       model.position.copy(stage.origin);
       model.scale.setScalar(kind === 'about' ? 0.9 : 1);
       if (kind === 'about') model.position.multiplyScalar(0.9);
@@ -419,7 +422,7 @@ export class Experience {
         // Scale around the centered model, rather than its exported origin.
         model.position.copy(stage.origin).multiplyScalar(model.scale.x);
         model.position.y -= (1 - transition.portrait) * stage.height * 0.08;
-        model.rotation.y = (transition.reveal - 1) * 0.7;
+        model.rotation.y = (transition.reveal - 1) * 0.7 + transition.turn * 1.6;
       }
       if (!this.reduced.matches && kind === 'contact') {
         const entrance = smooth((innerHeight - rect.top) / (innerHeight * 0.7));

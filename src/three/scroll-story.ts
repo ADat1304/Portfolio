@@ -17,5 +17,8 @@ export function introTransition(progress: number) {
     room: smooth((progress - 0.04) / 0.24),
     portrait: smooth((progress - 0.22) / 0.14),
     reveal: smooth((progress - 0.46) / 0.25),
+    turn: smooth((progress - 0.74) / 0.32),
+    dusk: smooth((progress - 0.75) / 0.14),
+    exit: smooth((progress - 0.85) / 0.12),
   };
 }

@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import HeroSection from './HeroSection.vue';
 import AboutDeki from './AboutDeki.vue';
-import { introScroll, introTransition } from '../three/scroll-story';
+import { introScroll, introTransition, smooth } from '../three/scroll-story';
 
 gsap.registerPlugin(ScrollTrigger);
 const root = ref<HTMLElement>();
@@ -37,6 +37,9 @@ onMounted(() => {
     timeline.fromTo('.about-moon', { yPercent: 45 }, { yPercent: 0, duration: 0.3 }, 0.2);
     timeline.fromTo('.about-hills', { yPercent: 25 }, { yPercent: 0, duration: 0.24 }, 0.2);
     timeline.fromTo('.about-lanterns, .about-orbit', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.46);
+    // Same window and curve as introTransition().exit, which fades the model.
+    timeline.to('.story-about, .intro-progress', { autoAlpha: 0, duration: 0.12, ease: smooth }, 0.85);
+    timeline.to('.intro-sticky-frame', { backgroundColor: '#0b0b0d', duration: 0.12, ease: smooth }, 0.85);
     timeline.to('.intro-progress-fill', { scaleX: 1, duration: 1 }, 0);
     return () => {
       introScroll.active = false;
@@ -62,7 +65,8 @@ onUnmounted(() => media?.revert());
 </template>
 
 <style>
-.scroll-intro { position: relative; height: 480svh; }
+/* The next section rises over the pinned scene while it fades. */
+.scroll-intro { position: relative; height: 480svh; margin-bottom: -40svh; }
 .intro-sticky-frame { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #19171a; }
 .intro-sticky-frame .intro-workspace { position: absolute; inset: 0; height: 100%; }
 .intro-sticky-frame .story-about { position: absolute; inset: 0; width: auto; visibility: hidden; }
@@ -74,7 +78,7 @@ onUnmounted(() => media?.revert());
   .intro-about-anchor { top: 180svh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scroll-intro { height: auto; }
+  .scroll-intro { height: auto; margin-bottom: 0; }
   .intro-sticky-frame { position: relative; height: auto; overflow: visible; background: var(--color-portfolio-base); }
   .intro-sticky-frame .intro-workspace { position: relative; height: 100svh; background: #19171a; }
   .intro-sticky-frame .story-about { position: relative; inset: auto; width: auto; height: 100svh; visibility: visible; }
