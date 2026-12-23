@@ -34,9 +34,9 @@ const lanterns = [
         <use href="#about-cloud" transform="translate(1270 130) scale(.8)" />
       </svg>
       <svg class="about-hills" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice">
-        <defs><linearGradient id="about-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0e1330" /><stop offset="1" stop-color="#0b0b0d" /></linearGradient></defs>
-        <path fill="#27346f" d="M0 190C120 150 190 60 290 90S430 200 540 150 700 40 820 80s170 110 290 70 170-120 280-70 150 80 210 60V420H0Z" />
-        <path fill="#1a2351" d="M0 250c110-60 220-70 330-20s190 60 310 10 230-50 350 0 220 40 330-10 190-40 280 0V420H0Z" />
+        <defs><linearGradient id="about-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--hill-near)" /><stop offset="1" stop-color="var(--color-portfolio-base)" /></linearGradient></defs>
+        <path fill="var(--hill-far)" d="M0 190C120 150 190 60 290 90S430 200 540 150 700 40 820 80s170 110 290 70 170-120 280-70 150 80 210 60V420H0Z" />
+        <path fill="var(--hill-mid)" d="M0 250c110-60 220-70 330-20s190 60 310 10 230-50 350 0 220 40 330-10 190-40 280 0V420H0Z" />
         <path fill="url(#about-ground)" d="M0 320c180-50 340-40 520-14s380 20 560-10 360-34 520 14V420H0Z" />
       </svg>
       <div class="about-lanterns">
@@ -71,22 +71,22 @@ const lanterns = [
 
 <style scoped>
 .deki-about { position: relative; width: 100%; max-width: none; height: 100%; min-height: 560px; color: var(--color-portfolio-ink); overflow: hidden; }
-.about-sky { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#0b1030, #1b2560 58%, #3a3a78 82%); pointer-events: none; }
+.about-sky { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(var(--sky), var(--sky-low) 58%, var(--horizon) 82%); pointer-events: none; }
 .about-sky > * { position: absolute; }
 .about-stars { inset: 0 0 40%; opacity: .7; background-image: radial-gradient(1.5px 1.5px at 22px 34px, #fff, transparent), radial-gradient(1px 1px at 128px 92px, #ffe6b8, transparent), radial-gradient(1.5px 1.5px at 206px 160px, #cfd8ff, transparent), radial-gradient(1px 1px at 78px 190px, #fff, transparent); background-size: 250px 220px; }
-.about-moon { top: 7%; left: 50%; width: min(66vh, 78vw); aspect-ratio: 1; margin-left: calc(min(66vh, 78vw) / -2); border-radius: 50%; background: radial-gradient(circle at 42% 38%, #fff6dd, #f8dfa8 62%, #eec27c); box-shadow: 0 0 90px 20px #f6cf8a55, 0 0 240px 80px #f0b8662e; }
-.about-clouds { inset: 0; width: 100%; height: 100%; color: #8e9be0; opacity: .5; }
+.about-moon { top: 7%; left: 50%; width: min(66vh, 78vw); aspect-ratio: 1; margin-left: calc(min(66vh, 78vw) / -2); border-radius: 50%; background: var(--orb); box-shadow: 0 0 90px 20px #f6cf8a55, 0 0 240px 80px #f0b8662e; }
+.about-clouds { inset: 0; width: 100%; height: 100%; color: var(--swirl); opacity: .5; }
 .about-hills { left: 0; bottom: -1px; width: 100%; height: 44%; overflow: visible; }
 .about-lanterns { inset: 0; }
 .about-model { position: absolute; top: 3%; left: 0; width: 100%; height: 91%; cursor: default; }
 .about-orbit { position: absolute; top: 80%; left: 50%; width: min(60vw, 760px); height: 130px; transform: translateX(-50%); background: radial-gradient(closest-side, #ffb0525e, transparent); pointer-events: none; }
 .about-facts { position: absolute; z-index: 13; inset: 0; pointer-events: none; }
-.about-fact { position: absolute; width: min(22vw, 340px); padding-top: 16px; border-top: 1px solid #ffc87066; }
+.about-fact { position: absolute; width: min(22vw, 340px); padding-top: 16px; border-top: 1px solid var(--gold-line); }
 @media (prefers-reduced-motion: no-preference) {
   .about-fact { transition: opacity 180ms ease-out, transform 180ms ease-out; }
   .about-fact-hidden { visibility: hidden; opacity: 0; transform: translateY(12px); }
 }
-.about-fact::after { content: ''; position: absolute; top: -3px; width: 5px; height: 5px; background: #ffc870; border-radius: 50%; box-shadow: 0 0 12px #ffb052; }
+.about-fact::after { content: ''; position: absolute; top: -3px; width: 5px; height: 5px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 12px #ffb052; }
 .about-fact-name, .about-fact-age { left: clamp(32px, 5vw, 110px); }
 .about-fact-education, .about-fact-skills { right: clamp(32px, 5vw, 110px); }
 .about-fact-name, .about-fact-education { top: 43%; }
@@ -94,7 +94,7 @@ const lanterns = [
 .about-fact-name::after, .about-fact-age::after { right: 0; }
 .about-fact-education::after, .about-fact-skills::after { left: 0; }
 .about-fact dt { display: flex; align-items: center; gap: 12px; color: var(--color-portfolio-muted); font: 10px var(--font-mono); text-transform: uppercase; letter-spacing: .15em; }
-.about-fact-number { color: #ffc870; font-size: 9px; }
+.about-fact-number { color: var(--gold); font-size: 9px; }
 .about-fact dd { margin: 13px 0 0; font-size: clamp(19px, 2vw, 29px); line-height: 1.4; font-weight: 500; letter-spacing: -.035em; }
 .about-fact-age dd { color: var(--color-portfolio-muted); font-size: clamp(18px, 1.7vw, 24px); }
 .about-fact-detail { display: block; max-width: 290px; margin-top: 7px; font-size: clamp(15px, 1.5vw, 21px); line-height: 1.5; font-weight: 400; letter-spacing: -.02em; color: var(--color-portfolio-muted); }

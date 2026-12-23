@@ -79,8 +79,8 @@ const stepProject = (offset: 1 | -1) => {
   <section id="projects" class="projects-night relative pt-20 md:pt-28 pb-48 overflow-hidden">
     <div class="night-stars" aria-hidden="true" />
     <svg class="projects-hills" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="projects-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#141b44" /><stop offset="1" stop-color="#101012" /></linearGradient></defs>
-      <path fill="#27346f" d="M0 50C270 0 480 10 660 50S1140 90 1300 40 1500 10 1600 60V420H0Z" />
+      <defs><linearGradient id="projects-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--hill-near)" /><stop offset="1" stop-color="var(--color-portfolio-base)" /></linearGradient></defs>
+      <path fill="var(--hill-far)" d="M0 50C270 0 480 10 660 50S1140 90 1300 40 1500 10 1600 60V420H0Z" />
       <path fill="url(#projects-ground)" d="M0 150c160-34 340-60 520-14s380 20 560-10 360-34 520 14V420H0Z" />
     </svg>
     <div class="night-lanterns" aria-hidden="true">
@@ -90,14 +90,14 @@ const stepProject = (offset: 1 | -1) => {
     <div class="relative max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-16 pb-6 border-b border-white/5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-16 pb-6 border-b border-portfolio-contrast/5">
         <div class="space-y-3 max-w-2xl text-left">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-portfolio-glow/10 border border-portfolio-glow/20 text-portfolio-accent text-xs font-mono">
             <FolderGit2 class="w-3.5 h-3.5" />
             <span>Sản phẩm thực tế & Đồ án học phần</span>
           </div>
 
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-portfolio-contrast tracking-tight">
             Dự Án <span class="text-portfolio-accent">Tiêu Biểu</span>
           </h2>
 
@@ -148,30 +148,32 @@ const stepProject = (offset: 1 | -1) => {
 
 <style scoped>
 /* Continues the night scene of TimelineSection; ends on the contact section's colour. */
-.projects-night { background: linear-gradient(#0b0b0d, #0b1030 320px, #1b2560 calc(100% - 160px)); }
+.projects-night { background: linear-gradient(var(--color-portfolio-base), var(--sky) 320px, var(--sky-low) calc(100% - 160px)); }
 .projects-hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: 200px; }
 
 .scene { position: relative; display: grid; align-items: center; }
 .scene-art { border-radius: 20px; box-shadow: 0 30px 80px #0009, 0 0 0 1px #8e9be033; rotate: var(--tilt, 0deg); filter: brightness(.82); }
 .scene:is(:hover, :focus-within) .scene-art { rotate: 0deg; scale: 1.015; filter: none; }
+:root[data-theme='light'] .scene-art { box-shadow: 0 24px 60px #1c255040; filter: none; }
+:root[data-theme='light'] .scene h3 { text-shadow: none; }
 /* z-index without position: .scene-open::after must size to the whole scene. */
 .scene-text { z-index: 1; }
 .scene-meta { display: flex; gap: 12px; color: var(--color-portfolio-muted); font: 12px var(--font-mono); }
-.scene-meta span { color: #ffc870; }
-.scene h3 { margin-top: 14px; color: #fff; font-size: clamp(42px, 6vw, 92px); line-height: 1; font-weight: 800; letter-spacing: -.045em; text-shadow: 0 4px 30px #0b1030; }
-.scene h3 small { display: block; margin-top: 16px; color: #ffc870; font-size: clamp(17px, 1.5vw, 23px); line-height: 1.35; font-weight: 500; letter-spacing: -.02em; }
+.scene-meta span { color: var(--gold); }
+.scene h3 { margin-top: 14px; color: var(--color-portfolio-contrast); font-size: clamp(42px, 6vw, 92px); line-height: 1; font-weight: 800; letter-spacing: -.045em; text-shadow: 0 4px 30px var(--sky); }
+.scene h3 small { display: block; margin-top: 16px; color: var(--gold); font-size: clamp(17px, 1.5vw, 23px); line-height: 1.35; font-weight: 500; letter-spacing: -.02em; }
 .scene-summary { max-width: 440px; margin-top: 16px; color: var(--color-portfolio-muted); font-size: 16px; line-height: 1.65; }
 .scene-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 26px; font-size: 14px; font-weight: 600; }
 .scene-open, .scene-demo { display: flex; align-items: center; gap: 8px; padding: 11px 0; }
-.scene-open { color: #fff; border-bottom: 1px solid #ffc870; cursor: pointer; }
+.scene-open { color: var(--color-portfolio-contrast); border-bottom: 1px solid var(--gold); cursor: pointer; }
 .scene-open::after { content: ''; position: absolute; inset: 0; }
-.scene:hover .scene-open { color: #ffc870; }
+.scene:hover .scene-open { color: var(--gold); }
 .scene-demo { position: relative; z-index: 1; color: var(--color-portfolio-muted); }
-.scene-demo:hover { color: #ffc870; }
+.scene-demo:hover { color: var(--gold); }
 
 .trail { position: relative; height: 170px; }
 .trail-back { transform: scaleX(-1); }
-.trail svg { width: 100%; height: 100%; fill: none; stroke: #ffc87080; stroke-width: 1.5; overflow: visible; }
+.trail svg { width: 100%; height: 100%; fill: none; stroke: color-mix(in srgb, var(--gold) 50%, transparent); stroke-width: 1.5; overflow: visible; }
 .trail .lantern { left: calc(47% - 17px); top: 50%; width: 34px; }
 
 @media (min-width: 840px) {
@@ -179,6 +181,9 @@ const stepProject = (offset: 1 | -1) => {
   .scene-dekipdf .scene-art { --tilt: -4deg; aspect-ratio: 1176 / 1100; }
   .scene-dekipdf .scene-text { margin-left: -36px; }
   .scene-dekipdf .scene-text > :not(h3) { margin-left: 100px; }
+  /* Dark letters would vanish where they overlap the dark screenshot. */
+  :root[data-theme='light'] .scene-dekipdf .scene-text { margin-left: 40px; }
+  :root[data-theme='light'] .scene-dekipdf .scene-text > :not(h3) { margin-left: 24px; }
 
   /* Runs off the right edge of the page. */
   .scene-intern-calendar { grid-template-columns: 33% 1fr; margin-right: calc(50% - 50vw); }

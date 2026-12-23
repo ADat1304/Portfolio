@@ -9,6 +9,8 @@
   --color-portfolio-glow: #f04458;
   --color-portfolio-action: #c91f38;
   --color-portfolio-maroon: #35151d;
+  --color-portfolio-bar: #111113;
+  --color-portfolio-contrast: #fff;
 }
 
 @layer base {
@@ -47,6 +49,58 @@
   background: #3b4259;
 }
 
+/* The same landscape by night and in the early morning. */
+:root {
+  --room: #19171a;
+  --sky: #0b1030;
+  --sky-low: #1b2560;
+  --horizon: #3a3a78;
+  --swirl: #8e9be0;
+  --hill-far: #27346f;
+  --hill-mid: #1a2351;
+  --hill-near: #141b44;
+  --panel: #10173a;
+  --field: #0b1030;
+  --gold: #ffc870;
+  --gold-line: #ffc87066;
+  --gold-soft: #ffc8701a;
+  --on-gold: #0b1030;
+  --orb: radial-gradient(circle at 42% 38%, #fff6dd, #f8dfa8 62%, #eec27c);
+  --loader-wall: radial-gradient(circle at 50% 38%, #41437f, #2b2d5c 45%, #191a3a);
+  --loader-sky: linear-gradient(#141c52, #4668cf);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-portfolio-base: #eef7fb;
+  --color-portfolio-ink: #1c2550;
+  --color-portfolio-muted: #39426b;
+  --color-portfolio-subtle: #626b92;
+  --color-portfolio-accent: #a3162b;
+  --color-portfolio-glow: #d8324a;
+  --color-portfolio-maroon: #ffdcd8;
+  --color-portfolio-bar: #fff;
+  --color-portfolio-contrast: #141c45;
+  --room: #f0dcb6;
+  --sky: #a9dcf7;
+  --sky-low: #ffe6d2;
+  --horizon: #ffcfa8;
+  --swirl: #fff;
+  --hill-far: #bfe3ab;
+  --hill-mid: #a3d69a;
+  --hill-near: #8ccb93;
+  --panel: #fffdf7;
+  --field: #fff;
+  /* Lacquer red takes over from gold, which is unreadable on a bright sky. */
+  --gold: #8c1621;
+  --gold-line: #8c162166;
+  --gold-soft: #8c162114;
+  --on-gold: #fff;
+  --orb: radial-gradient(circle at 42% 38%, #fffdf0, #ffe58f 60%, #ffc24d);
+  --loader-wall: radial-gradient(circle at 50% 38%, #fff4dc, #f2dab0 50%, #dfbd8c);
+  --loader-sky: linear-gradient(#6cbdf0, #ffe6c4);
+}
+:root[data-theme='light'] body { background: var(--color-portfolio-base); }
+
 /* Deki: real WebGL stages share one fixed, scissored canvas. */
 html { scroll-padding-top: 90px; }
 html, body, #app { width: 100%; overflow-x: clip; }
@@ -54,15 +108,15 @@ html, body, #app { width: 100%; overflow-x: clip; }
 .scene-window { position: relative; cursor: pointer; }
 .scene-fallback { display: none; }
 .three-unavailable .scene-fallback { display: grid; place-items: center; height: 100%; color: #cbb492; font-size: 20px; }
-.deki-preloader { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; background: radial-gradient(circle at 50% 38%, #41437f, #2b2d5c 45%, #191a3a); color: #fff6dd; }
-.loader-window { position: relative; width: min(290px, 64vw, 42vh); aspect-ratio: 1; overflow: hidden; border: 15px solid #b3262c; border-radius: 50%; background: linear-gradient(#141c52, #4668cf); box-shadow: inset 0 0 0 3px #7a161c, 0 0 0 3px #7a161c, 0 26px 50px #0008, 0 0 110px #6f8cff45; }
+.deki-preloader { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; background: var(--loader-wall); color: var(--color-portfolio-contrast); }
+.loader-window { position: relative; width: min(290px, 64vw, 42vh); aspect-ratio: 1; overflow: hidden; border: 15px solid #b3262c; border-radius: 50%; background: var(--loader-sky); box-shadow: inset 0 0 0 3px #7a161c, 0 0 0 3px #7a161c, 0 26px 50px #0008, 0 0 110px #6f8cff45; }
 .loader-window::after { content: ''; position: absolute; inset: 0; --bars: transparent calc(33.3% - 3px), #b3262c 0 calc(33.3% + 3px), transparent 0 calc(66.6% - 3px), #b3262c 0 calc(66.6% + 3px), transparent 0; background: linear-gradient(90deg, var(--bars)), linear-gradient(var(--bars)); }
-.loader-moon { position: absolute; top: 27%; left: 27%; width: 46%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #fff6dd, #f8dfa8 62%, #eec27c); box-shadow: 0 0 40px 8px #f6cf8a80; transition: transform .6s ease-out; }
+.loader-moon { position: absolute; top: 27%; left: 27%; width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--orb); box-shadow: 0 0 40px 8px #f6cf8a80; transition: transform .6s ease-out; }
 .loader-percent { margin-top: 30px; font-size: 46px; line-height: 1; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.loader-percent > span { margin-left: 3px; color: #ffc870; font-size: 24px; }
-.loader-text { margin-top: 12px; color: #d5d8f3; font-size: 15px; }
-.loader-skip { margin-top: 26px; padding: 9px 20px; border: 1px solid #ffc87066; border-radius: 99px; color: #ffc870; font-size: 14px; font-weight: 600; cursor: pointer; }
-.loader-skip:hover { background: #ffc8701a; }
+.loader-percent > span { margin-left: 3px; color: var(--gold); font-size: 24px; }
+.loader-text { margin-top: 12px; color: var(--color-portfolio-muted); font-size: 15px; }
+.loader-skip { margin-top: 26px; padding: 9px 20px; border: 1px solid var(--gold-line); border-radius: 99px; color: var(--gold); font-size: 14px; font-weight: 600; cursor: pointer; }
+.loader-skip:hover { background: var(--gold-soft); }
 .preloader-enter-active, .preloader-leave-active { transition: opacity .45s ease; }
 .preloader-enter-from, .preloader-leave-to { opacity: 0; }
 .deki-status, .deki-toast { position: fixed; left: 50%; bottom: 25px; transform: translateX(-50%); z-index: 90; background: #1d2827; color: #d5e0d8; border: 1px solid #c7e2cd22; padding: 14px 22px; border-radius: 6px; font-size: 12px; max-width: 90vw; text-align: center; }
@@ -76,6 +130,9 @@ html, body, #app { width: 100%; overflow-x: clip; }
 .night-stars { position: absolute; inset: 0 0 160px; opacity: .6; background-image: radial-gradient(1.5px 1.5px at 22px 34px, #fff, transparent), radial-gradient(1px 1px at 128px 92px, #ffe6b8, transparent), radial-gradient(1.5px 1.5px at 206px 160px, #cfd8ff, transparent); background-size: 250px 220px; }
 .night-lanterns { position: absolute; inset: 0 0 auto; height: 200px; pointer-events: none; }
 .lantern { position: absolute; aspect-ratio: 4 / 5; border-radius: 46% 46% 30% 30% / 40% 40% 18% 18%; background: radial-gradient(ellipse at 50% 88%, #fff0b8, #ffab45 45%, #d9481f); box-shadow: 0 0 26px 6px #ff9a3c66; }
+/* By day the stars are clouds and the lanterns are kites. */
+[data-theme='light'] :is(.night-stars, .about-stars) { opacity: .85; background: url('./assets/cloud.svg') 6% 90px / 190px no-repeat, url('./assets/cloud.svg') 88% 60px / 260px no-repeat, url('./assets/cloud.svg') 62% 210px / 120px no-repeat, url('./assets/cloud.svg') 24% 260px / 150px no-repeat; }
+[data-theme='light'] .lantern { min-width: 34px; aspect-ratio: 6 / 11; border-radius: 0; background: url('./assets/kite.svg') center / contain no-repeat; box-shadow: none; }
 @media (prefers-reduced-motion: no-preference) {
   .lantern { animation: lantern-drift 10s ease-in-out infinite alternate; }
   @keyframes lantern-drift { from { transform: translate(-6px, 14px) rotate(-3deg); } to { transform: translate(8px, -18px) rotate(3deg); } }

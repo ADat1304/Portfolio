@@ -46,7 +46,7 @@ const onClose = () => {
       @click.self="dialog?.close()"
       @close="onClose"
     >
-      <div class="relative flex flex-col w-full max-w-5xl max-h-full overflow-hidden rounded-3xl bg-[#10173a] border border-[#8e9be0]/20 shadow-2xl">
+      <div class="relative flex flex-col w-full max-w-5xl max-h-full overflow-hidden rounded-3xl bg-(--panel) border border-[#8e9be0]/20 shadow-2xl">
         <button
           type="button"
           aria-label="Đóng"
@@ -83,7 +83,7 @@ const onClose = () => {
 
           <div class="p-6 sm:p-8 md:p-10">
             <p class="text-xs text-portfolio-muted font-mono md:pr-10">{{ project.category }} &bull; {{ project.year }}</p>
-            <h3 id="project-modal-title" class="mt-3 text-2xl sm:text-3xl font-extrabold text-white tracking-tight text-balance">{{ project.title }}</h3>
+            <h3 id="project-modal-title" class="mt-3 text-2xl sm:text-3xl font-extrabold text-portfolio-contrast tracking-tight text-balance">{{ project.title }}</h3>
             <dl class="project-facts">
               <div>
                 <dt>Giới thiệu</dt>
@@ -98,7 +98,7 @@ const onClose = () => {
                 <dd>
                   <ul class="space-y-2.5">
                     <li v-for="res in project.results" :key="res" class="flex items-start gap-2.5">
-                      <CheckCircle class="w-4 h-4 text-[#ffc870] shrink-0 mt-1" aria-hidden="true" />{{ res }}
+                      <CheckCircle class="w-4 h-4 text-(--gold) shrink-0 mt-1" aria-hidden="true" />{{ res }}
                     </li>
                   </ul>
                 </dd>
@@ -106,7 +106,7 @@ const onClose = () => {
               <div>
                 <dt>Công nghệ</dt>
                 <dd class="flex flex-wrap gap-2">
-                  <span v-for="tag in project.tags" :key="tag" class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-portfolio-muted border border-white/10">{{ tag }}</span>
+                  <span v-for="tag in project.tags" :key="tag" class="px-2.5 py-1 rounded-md text-xs font-mono bg-portfolio-contrast/5 text-portfolio-muted border border-portfolio-contrast/10">{{ tag }}</span>
                 </dd>
               </div>
             </dl>
@@ -124,11 +124,11 @@ const onClose = () => {
 
 <style scoped>
 /* Same gold labels and line as the journey and contact sections. */
-.project-facts { display: grid; gap: 22px; margin-top: 20px; padding-top: 22px; border-top: 1px solid #ffc87066; }
-.project-facts dt { color: #ffc870; font: 11px var(--font-mono); text-transform: uppercase; letter-spacing: .12em; }
+.project-facts { display: grid; gap: 22px; margin-top: 20px; padding-top: 22px; border-top: 1px solid var(--gold-line); }
+.project-facts dt { color: var(--gold); font: 11px var(--font-mono); text-transform: uppercase; letter-spacing: .12em; }
 .project-facts dd { margin-top: 8px; font-size: 15px; line-height: 1.6; }
 .project-step { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 99px; color: var(--color-portfolio-muted); font-weight: 600; cursor: pointer; }
-.project-step:hover { color: #ffc870; }
+.project-step:hover { color: var(--gold); }
 .project-step:focus-visible { outline-offset: -2px; }
 @media (prefers-reduced-motion: no-preference) {
   .project-body { animation: project-in .3s ease-out; }

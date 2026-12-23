@@ -10,6 +10,7 @@ import { WorkspaceScreens } from './workspace-screens';
 import { introScroll, introTransition, smooth } from './scroll-story';
 import { clay, createMatcap, reveal, woodFloor, grayWall } from './materials';
 import { precompile } from './compile';
+import { createDaylight } from './daylight';
 
 type Kind = 'workspace' | 'about';
 interface Stage {
@@ -43,6 +44,7 @@ export class Experience {
   private viewWidth = 0;
   private viewHeight = 0;
   private notify: (message: string) => void;
+  private daylight?: ReturnType<typeof createDaylight>;
 
   constructor(canvas: HTMLCanvasElement, notify: (message: string) => void) {
     this.notify = notify;
@@ -88,6 +90,7 @@ export class Experience {
           const next = resource === loaded.workspace
             ? isFloor || objName.includes('plinth') ? woodFloor(color) : isWall ? grayWall(color) : original.clone()
             : clay(color, this.matcap, (original as MeshMatcapMaterial).map);
+          next.name = original.name;
           materialCache.set(original, next);
           this.materials.add(next);
           original.dispose();
@@ -197,6 +200,7 @@ export class Experience {
         });
         scene.add(overhead, overhead.target);
         this.shadowLights.push(overhead);
+        this.daylight = createDaylight(scene);
       }
       const camera = new PerspectiveCamera(32, 1, 0.05, 100);
       const stage: Stage = { element, kind, model, scene, camera, width: size.x, height: size.y, distance: Math.max(size.x, size.y, size.z) * 1.65, origin: model.position.clone() };
@@ -258,6 +262,10 @@ export class Experience {
     progress(100);
     this.listen(window, 'resize', () => this.resize());
     this.tick();
+  }
+
+  setDaylight(day: boolean) {
+    this.daylight?.(day);
   }
 
   playWorkspace(clip: WorkspaceClip) {

@@ -97,13 +97,13 @@ onUnmounted(() => {
 
 <style scoped>
 .qr-tree { position: relative; display: block; width: 100%; height: 532px; border-radius: 24px; cursor: pointer; }
-.qr-moon { position: absolute; top: 5%; left: 50%; width: min(68%, 380px); aspect-ratio: 1; translate: -50%; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #fff6dd, #f8dfa8 62%, #eec27c); box-shadow: 0 0 70px 14px #f6cf8a4d, 0 0 180px 50px #f0b86626; }
+.qr-moon { position: absolute; top: 5%; left: 50%; width: min(68%, 380px); aspect-ratio: 1; translate: -50%; border-radius: 50%; background: var(--orb); box-shadow: 0 0 70px 14px #f6cf8a4d, 0 0 180px 50px #f0b86626; }
 .qr-codes { position: relative; display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
-.qr-codes button { padding: 8px 18px; border: 1px solid #ffc87066; border-radius: 99px; color: #ffc870; font-size: 14px; font-weight: 600; cursor: pointer; }
-.qr-codes button:hover { background: #ffc8701a; }
-.qr-codes button[aria-pressed="true"] { background: #ffc870; color: #0b1030; }
-.qr-hint { position: relative; margin-top: 12px; color: #c9d0ee; font-size: 13px; text-align: center; }
-.qr-hint a { color: #ffc870; text-decoration: underline; }
+.qr-codes button { padding: 8px 18px; border: 1px solid var(--gold-line); border-radius: 99px; color: var(--gold); font-size: 14px; font-weight: 600; cursor: pointer; }
+.qr-codes button:hover { background: var(--gold-soft); }
+.qr-codes button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+.qr-hint { position: relative; margin-top: 12px; color: var(--color-portfolio-muted); font-size: 13px; text-align: center; }
+.qr-hint a { color: var(--gold); text-decoration: underline; }
 @media (max-width: 800px) {
   .qr-tree { height: 432px; }
   /* A screen of its own, so a swipe out of the projects stops at the tree and not at the form below it. */

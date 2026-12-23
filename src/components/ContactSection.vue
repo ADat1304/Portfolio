@@ -44,8 +44,8 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
   <section id="contact" class="contact-night relative pt-20 md:pt-28 overflow-hidden">
     <div class="night-stars" aria-hidden="true" />
     <svg class="contact-hills" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="contact-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#141b44" /><stop offset="1" stop-color="#0b0b0d" /></linearGradient></defs>
-      <path fill="#27346f" d="M0 90C200 20 380 0 600 60S1040 130 1240 60 1500 20 1600 50V420H0Z" />
+      <defs><linearGradient id="contact-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--hill-near)" /><stop offset="1" stop-color="var(--color-portfolio-base)" /></linearGradient></defs>
+      <path fill="var(--hill-far)" d="M0 90C200 20 380 0 600 60S1040 130 1240 60 1500 20 1600 50V420H0Z" />
       <path fill="url(#contact-ground)" d="M0 190c180-50 340-40 520-14s380 20 560-10 360-34 520 14V420H0Z" />
     </svg>
     <div class="night-lanterns" aria-hidden="true">
@@ -57,7 +57,7 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
         <QrTree :email="email" />
 
         <form class="contact-form" @submit.prevent="submitForm">
-          <h2 class="text-xl font-bold text-white">Gửi lời nhắn</h2>
+          <h2 class="text-xl font-bold text-portfolio-contrast">Gửi lời nhắn</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <label>Họ và tên *<input v-model="form.name" type="text" required autocomplete="name" placeholder="Nguyễn Văn A" /></label>
             <label>Email của bạn *<input v-model="form.email" type="email" required autocomplete="email" placeholder="email@domain.com" /></label>
@@ -70,9 +70,9 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
             <Send class="w-4 h-4" aria-hidden="true" />{{ status === 'sending' ? 'Đang gửi...' : 'Gửi lời nhắn' }}
           </button>
           <p class="text-sm" role="status">
-            <span v-if="status === 'sent'" class="text-[#ffc870]">Đã gửi! Cảm ơn bạn, Đạt sẽ trả lời qua email.</span>
+            <span v-if="status === 'sent'" class="text-(--gold)">Đã gửi! Cảm ơn bạn, Đạt sẽ trả lời qua email.</span>
             <template v-else-if="status === 'error'">
-              Chưa gửi được lời nhắn. Bạn thử lại, hoặc <a :href="mailto" class="text-[#ffc870] underline">gửi bằng ứng dụng email</a>.
+              Chưa gửi được lời nhắn. Bạn thử lại, hoặc <a :href="mailto" class="text-(--gold) underline">gửi bằng ứng dụng email</a>.
             </template>
             <span v-else class="text-xs text-portfolio-muted">Lời nhắn được chuyển tới email của Đạt qua dịch vụ FormSubmit.</span>
           </p>
@@ -90,17 +90,17 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
 
 <style scoped>
 /* Starts on the colour the projects section ends with. The margin cancels html's scroll padding, so the menu lands with the whole tree in view. */
-.contact-night { scroll-margin-top: -90px; color: var(--color-portfolio-ink); background: linear-gradient(#101012, #0b1030 300px, #1b2560 calc(100% - 200px)); }
+.contact-night { scroll-margin-top: -90px; color: var(--color-portfolio-ink); background: linear-gradient(var(--color-portfolio-base), var(--sky) 300px, var(--sky-low) calc(100% - 200px)); }
 .contact-hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: 260px; }
 
-.contact-form { display: grid; gap: 20px; padding: clamp(24px, 2.5vw, 36px); border: 1px solid #8e9be033; border-radius: 24px; background: #10173a; box-shadow: 0 20px 50px #0006; }
-.contact-form label { display: grid; gap: 8px; color: #ffc870; font: 11px var(--font-mono); letter-spacing: .06em; }
-.contact-form input, .contact-form textarea { width: 100%; padding: 12px 16px; border: 1px solid #8e9be040; border-radius: 14px; background: #0b1030; color: #fff; font: 15px var(--font-sans, inherit); letter-spacing: 0; resize: none; }
-.contact-form ::placeholder { color: #8e9bc8; }
-.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid #ffc870; outline-offset: 1px; }
+.contact-form { display: grid; gap: 20px; padding: clamp(24px, 2.5vw, 36px); border: 1px solid #8e9be033; border-radius: 24px; background: var(--panel); box-shadow: 0 20px 50px #0b103055; }
+.contact-form label { display: grid; gap: 8px; color: var(--gold); font: 11px var(--font-mono); letter-spacing: .06em; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 12px 16px; border: 1px solid #8e9be040; border-radius: 14px; background: var(--field); color: var(--color-portfolio-contrast); font: 15px var(--font-sans, inherit); letter-spacing: 0; resize: none; }
+.contact-form ::placeholder { color: var(--color-portfolio-subtle); }
+.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 .contact-send { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; border-radius: 99px; background: var(--color-portfolio-action); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
 .contact-send:hover { opacity: .92; }
 .contact-send:disabled { opacity: .6; cursor: wait; }
 
-.contact-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 200px; padding: 20px 0 28px; border-top: 1px solid #ffffff14; color: var(--color-portfolio-muted); font: 12px var(--font-mono); }
+.contact-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 200px; padding: 20px 0 28px; border-top: 1px solid color-mix(in srgb, var(--color-portfolio-contrast) 8%, transparent); color: var(--color-portfolio-muted); font: 12px var(--font-mono); }
 </style>

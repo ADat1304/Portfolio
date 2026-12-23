@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
-import { Volume2, VolumeX, Menu, X, ArrowUpRight } from 'lucide-vue-next';
+import { Volume2, VolumeX, Menu, X, ArrowUpRight, Moon, Sun } from 'lucide-vue-next';
 import { sound } from '../utils/sound';
+import { light, toggleTheme } from '../theme';
 
 const isScrolled = ref(false);
 const mobileMenuOpen = ref(false);
@@ -75,7 +76,7 @@ onUnmounted(() => {
     <div class="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="relative flex items-center justify-end pointer-events-auto">
         <!-- Desktop Navigation with Pill Indicator -->
-        <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-max items-center gap-1 bg-[#111113]/80 p-1.5 rounded-full border border-white/10 backdrop-blur-xl shadow-xl shadow-black/30">
+        <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-max items-center gap-1 bg-portfolio-bar/80 p-1.5 rounded-full border border-portfolio-contrast/10 backdrop-blur-xl shadow-xl shadow-black/30">
           <a
             v-for="item in navItems"
             :key="item.name"
@@ -85,7 +86,7 @@ onUnmounted(() => {
             :class="
               activeSection === item.id
                 ? 'text-[#fff1f3] bg-[#c91f38] border border-[#f04458]/30 shadow-sm'
-                : 'text-portfolio-muted hover:text-slate-200 hover:bg-white/5 border border-transparent'
+                : 'text-portfolio-muted hover:text-portfolio-contrast hover:bg-portfolio-contrast/5 border border-transparent'
             "
           >
             <span class="relative z-10">{{ item.name }}</span>
@@ -98,10 +99,21 @@ onUnmounted(() => {
           <button
             @click="toggleSound"
             :title="soundEnabled ? 'Tắt âm thanh tương tác' : 'Bật âm thanh tương tác'"
-            class="w-9 h-9 rounded-full flex items-center justify-center bg-[#111113]/80 hover:bg-white/10 text-portfolio-muted hover:text-white border border-white/10 backdrop-blur-md transition-all text-xs"
+            class="w-9 h-9 rounded-full flex items-center justify-center bg-portfolio-bar/80 hover:bg-portfolio-contrast/10 text-portfolio-muted hover:text-portfolio-contrast border border-portfolio-contrast/10 backdrop-blur-md transition-all text-xs"
           >
             <Volume2 v-if="soundEnabled" class="w-4 h-4 text-[#f04458]" />
-            <VolumeX v-else class="w-4 h-4 text-slate-500" />
+            <VolumeX v-else class="w-4 h-4 text-portfolio-subtle" />
+          </button>
+
+          <button
+            type="button"
+            @click="sound.playPop(); toggleTheme()"
+            :title="light ? 'Chuyển sang ban đêm' : 'Chuyển sang ban ngày'"
+            :aria-label="light ? 'Chuyển sang ban đêm' : 'Chuyển sang ban ngày'"
+            class="w-9 h-9 rounded-full flex items-center justify-center bg-portfolio-bar/80 hover:bg-portfolio-contrast/10 text-portfolio-muted hover:text-portfolio-contrast border border-portfolio-contrast/10 backdrop-blur-md transition-all"
+          >
+            <Moon v-if="light" class="w-4 h-4" aria-hidden="true" />
+            <Sun v-else class="w-4 h-4" aria-hidden="true" />
           </button>
 
           <!-- Contact CTA Button -->
@@ -119,7 +131,7 @@ onUnmounted(() => {
             @click="mobileMenuOpen = !mobileMenuOpen"
             :aria-label="mobileMenuOpen ? 'Đóng menu' : 'Mở menu'"
             :aria-expanded="mobileMenuOpen"
-            class="md:hidden w-9 h-9 rounded-xl flex items-center justify-center bg-[#111113]/80 border border-white/10 text-portfolio-muted hover:text-white backdrop-blur-md"
+            class="md:hidden w-9 h-9 rounded-xl flex items-center justify-center bg-portfolio-bar/80 border border-portfolio-contrast/10 text-portfolio-muted hover:text-portfolio-contrast backdrop-blur-md"
           >
             <Menu v-if="!mobileMenuOpen" class="w-5 h-5" />
             <X v-else class="w-5 h-5" />
@@ -131,7 +143,7 @@ onUnmounted(() => {
       <!-- Mobile dropdown -->
       <div
         v-if="mobileMenuOpen"
-        class="md:hidden mt-3 p-4 rounded-2xl bg-[#111113]/95 border border-white/10 backdrop-blur-2xl shadow-2xl space-y-1.5 pointer-events-auto"
+        class="md:hidden mt-3 p-4 rounded-2xl bg-portfolio-bar/95 border border-portfolio-contrast/10 backdrop-blur-2xl shadow-2xl space-y-1.5 pointer-events-auto"
       >
         <a
           v-for="item in navItems"
@@ -142,7 +154,7 @@ onUnmounted(() => {
           :class="
             activeSection === item.id
               ? 'text-[#fff1f3] bg-[#c91f38] border border-[#f04458]/30'
-              : 'text-portfolio-muted hover:text-[#f04458] hover:bg-white/5'
+              : 'text-portfolio-muted hover:text-[#f04458] hover:bg-portfolio-contrast/5'
           "
         >
           {{ item.name }}

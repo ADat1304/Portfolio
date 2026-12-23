@@ -72,8 +72,8 @@ const lanterns = [[5, 16, 34], [17, 9, 22], [36, 13, 18], [66, 10, 20], [84, 8, 
     <div class="journey-page">
       <div class="night-stars journey-stars" aria-hidden="true" />
       <svg class="journey-hills" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id="journey-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#141b44" /><stop offset="1" stop-color="#0b0b0d" /></linearGradient></defs>
-        <path fill="#27346f" d="M0 60C160 10 300 10 460 40S760 90 940 50 1330 0 1600 50V420H0Z" />
+        <defs><linearGradient id="journey-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--hill-near)" /><stop offset="1" stop-color="var(--color-portfolio-base)" /></linearGradient></defs>
+        <path fill="var(--hill-far)" d="M0 60C160 10 300 10 460 40S760 90 940 50 1330 0 1600 50V420H0Z" />
         <path fill="url(#journey-ground)" d="M0 120c180-50 340-40 520-14s380 20 560-10 360-34 520 14V420H0Z" />
       </svg>
       <i
@@ -130,7 +130,7 @@ const lanterns = [[5, 16, 34], [17, 9, 22], [36, 13, 18], [66, 10, 20], [84, 8, 
 
 <style scoped>
 /* Same night scene as AboutDeki. The top is transparent because this section rises over the fading intro. */
-.journey { position: relative; padding-top: 12svh; scroll-margin-top: calc(-12svh - 90px); overflow: hidden; color: var(--color-portfolio-ink); background: linear-gradient(transparent, #0b1030 30svh, #1b2560 70svh); }
+.journey { position: relative; padding-top: 12svh; scroll-margin-top: calc(-12svh - 90px); overflow: hidden; color: var(--color-portfolio-ink); background: linear-gradient(transparent, var(--sky) 30svh, var(--sky-low) 70svh); }
 .journey-page { position: relative; height: 100svh; min-height: 620px; }
 .journey-stars { inset: 0 0 40%; }
 .journey-hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: 50%; }
@@ -139,12 +139,12 @@ const lanterns = [[5, 16, 34], [17, 9, 22], [36, 13, 18], [66, 10, 20], [84, 8, 
 .journey-stage { min-width: 0; height: 100%; }
 .journey-view { position: relative; height: min(53svh, 89svh - 290px); min-height: 250px; }
 .journey-model { position: absolute; inset: 0; display: grid; place-items: center; }
-.journey-pin { display: grid; place-items: center; width: 132px; height: 132px; border: 1px dashed #ffc87099; border-radius: 50%; background: #0b103099; color: #ffc870; }
+.journey-pin { display: grid; place-items: center; width: 132px; height: 132px; border: 1px dashed var(--gold-line); border-radius: 50%; background: var(--panel); color: var(--gold); }
 .journey-pin svg { width: 48px; height: 48px; stroke-width: 1.25; }
 .journey-toggle { position: absolute; inset: 0; z-index: 3; border-radius: 16px; cursor: pointer; }
 .journey-title { font-size: clamp(24px, 2.4vw, 36px); font-weight: 600; letter-spacing: -.035em; }
-.journey-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin-top: 14px; padding-top: 16px; border-top: 1px solid #ffc87066; }
-.journey-fact dt { color: #ffc870; font: 10px var(--font-mono); text-transform: uppercase; letter-spacing: .12em; }
+.journey-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--gold-line); }
+.journey-fact dt { color: var(--gold); font: 10px var(--font-mono); text-transform: uppercase; letter-spacing: .12em; }
 .journey-fact dd { margin-top: 6px; font-size: clamp(15px, 1.2vw, 19px); line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }
 .journey-fact small { display: block; font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--color-portfolio-muted); }
 
