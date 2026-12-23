@@ -89,8 +89,8 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
 </template>
 
 <style scoped>
-/* Starts on the colour the projects section ends with. */
-.contact-night { color: var(--color-portfolio-ink); background: linear-gradient(#101012, #0b1030 300px, #1b2560 calc(100% - 200px)); }
+/* Starts on the colour the projects section ends with. The margin cancels html's scroll padding, so the menu lands with the whole tree in view. */
+.contact-night { scroll-margin-top: -90px; color: var(--color-portfolio-ink); background: linear-gradient(#101012, #0b1030 300px, #1b2560 calc(100% - 200px)); }
 .contact-hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: 260px; }
 
 .contact-form { display: grid; gap: 20px; padding: clamp(24px, 2.5vw, 36px); border: 1px solid #8e9be033; border-radius: 24px; background: #10173a; box-shadow: 0 20px 50px #0006; }

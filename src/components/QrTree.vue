@@ -20,9 +20,9 @@ const revealed = ref(false);
 const selected = ref(0);
 const code = computed(() => codes[selected.value]!);
 let observer: IntersectionObserver | undefined;
+let loader: IntersectionObserver | undefined;
 let tree: Awaited<ReturnType<typeof createQrTree>> | undefined;
 let visible = false;
-let started = false;
 let disposed = false;
 
 async function start() {
@@ -43,30 +43,34 @@ const show = (value: boolean, index = selected.value) => {
 };
 
 onMounted(() => {
-  // Load only when the section is near, so the hero is not slowed down.
   observer = new IntersectionObserver(entries => {
     visible = entries[entries.length - 1]!.isIntersecting;
     tree?.setVisible(visible);
-    if (!visible || started) return;
-    started = true;
+  }, { rootMargin: '100px' });
+  observer.observe(canvas.value!);
+  // Built while the visitor is still in the projects: on a phone, one swipe is enough to pass an unfinished tree.
+  loader = new IntersectionObserver(entries => {
+    if (!entries[entries.length - 1]!.isIntersecting) return;
+    loader?.disconnect();
     start().catch(error => {
       console.error('QR tree failed:', error);
       status.value = 'failed';
       revealed.value = true;
     });
-  }, { rootMargin: '300px' });
-  observer.observe(canvas.value!);
+  }, { rootMargin: '2000px' });
+  loader.observe(canvas.value!);
 });
 
 onUnmounted(() => {
   disposed = true;
   observer?.disconnect();
+  loader?.disconnect();
   tree?.dispose();
 });
 </script>
 
 <template>
-  <div>
+  <div class="qr-garden">
     <!-- Without WebGL the flat code does the same job. -->
     <img v-if="status === 'failed'" :src="code.qr" :alt="`Mã QR để ${code.action}`" width="240" height="240" class="mx-auto rounded-2xl" />
     <button
@@ -100,5 +104,9 @@ onUnmounted(() => {
 .qr-codes button[aria-pressed="true"] { background: #ffc870; color: #0b1030; }
 .qr-hint { position: relative; margin-top: 12px; color: #c9d0ee; font-size: 13px; text-align: center; }
 .qr-hint a { color: #ffc870; text-decoration: underline; }
-@media (max-width: 800px) { .qr-tree { height: 432px; } }
+@media (max-width: 800px) {
+  .qr-tree { height: 432px; }
+  /* A screen of its own, so a swipe out of the projects stops at the tree and not at the form below it. */
+  .qr-garden { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 80px); }
+}
 </style>
