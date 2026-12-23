@@ -1,26 +1,19 @@
 <script setup lang="ts">
-import { shallowRef } from 'vue';
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { FolderGit2, ArrowRight, ExternalLink, Coffee } from 'lucide-vue-next';
-import ProjectModal, { type ProjectDetail } from './ProjectModal.vue';
+import ProjectModal from './ProjectModal.vue';
 import { sound } from '../utils/sound';
 import SlantedBanner from './SlantedBanner.vue';
 
-const selectedProject = shallowRef<ProjectDetail | null>(null);
+const selectedId = ref<string | null>(null);
+const { t, tm } = useI18n();
 
-const projects: ProjectDetail[] = [
+// The words live in src/locales, under the same id.
+const projects = [
   {
     id: 'dekipdf',
-    title: 'DekiPdf — Học tiếng Anh từ PDF',
-    category: 'Dự án cá nhân · Đang chạy',
-    role: 'Full-stack Developer',
     year: '2026',
-    summary: 'Đọc PDF tiếng Anh, đánh dấu từ mới và để AI biến chúng thành flashcard ôn tập mỗi ngày.',
-    results: [
-      'AI tạo flashcard từ những từ đã đánh dấu trên PDF.',
-      'Trang tổng quan hằng ngày có chuỗi ngày học và lịch ôn.',
-      'Lịch ôn SM-2 tự dời khi bỏ lỡ, có thông báo nhắc học.',
-      'Đọc được PDF scan, xuất thẻ ra Anki, Quizlet và Excel.'
-    ],
     tags: ['React', 'TypeScript', 'FastAPI', 'MySQL', 'Gemini / OpenAI', 'OneSignal', 'Docker'],
     demoUrl: 'https://deki-pdf.vercel.app',
     githubUrl: 'https://github.com/ADat1304/DekiPdf',
@@ -28,32 +21,14 @@ const projects: ProjectDetail[] = [
   },
   {
     id: 'intern-calendar',
-    title: 'Intern Calendar — Quản lý thực tập sinh',
-    category: 'Dự án thực tập · Nhóm',
-    role: 'Full-stack, thiên về Frontend',
     year: '2026',
-    summary: 'Hệ thống nội bộ giao việc, xếp lịch, chấm công và duyệt đơn cho thực tập sinh, trên web và Android.',
-    results: [
-      'Tôi phụ trách phần lớn giao diện, thông báo đẩy và bản Android.',
-      'Thông báo gửi qua hàng đợi, tự gửi lại khi lỗi.',
-      'Sao lưu và khôi phục dữ liệu ngay trên trang quản trị.'
-    ],
     tags: ['React', 'Node.js', 'SQL Server', 'Redis / BullMQ', 'Capacitor', 'OneSignal', 'Gemini', 'Docker', 'AWS S3', 'Jenkins'],
     githubUrl: 'https://github.com/tunak7up/Calendar',
     featuredImg: `#f4f6fa url(${import.meta.env.BASE_URL}images/intern-calendar.webp) top / cover no-repeat`
   },
   {
     id: 'cafe-manager',
-    title: 'Café Manager — Quản lý quán café',
-    category: 'Dự án nhóm',
-    role: 'Backend chính',
     year: '2025 – 2026',
-    summary: 'Quản lý bán hàng, sản phẩm, nhân viên và doanh thu của quán café.',
-    results: [
-      'Ba microservice Quarkus đứng sau một API Gateway.',
-      'Đăng nhập JWT, phân quyền quản lý và nhân viên.',
-      'Tự động cập nhật dữ liệu sản phẩm mẫu mỗi ngày.'
-    ],
     tags: ['Java', 'Quarkus', 'React', 'MySQL', 'JWT', 'Microservices'],
     githubUrl: 'https://github.com/ADat1304/Project_cafe',
     featuredImg: 'linear-gradient(135deg, #0d2a22 40%, #10b981 130%)',
@@ -61,17 +36,30 @@ const projects: ProjectDetail[] = [
   }
 ];
 
+const items = computed(() => projects.map(project => {
+  const key = `projects.items.${project.id}`;
+  return {
+    ...project,
+    title: t(`${key}.title`),
+    category: t(`${key}.category`),
+    role: t(`${key}.role`),
+    summary: t(`${key}.summary`),
+    results: tm(`${key}.results`) as string[],
+  };
+}));
+const selectedProject = computed(() => items.value.find(item => item.id === selectedId.value) ?? null);
+
 // x / y in %, size in px
 const lanterns = [[56, 34, 22], [68, 62, 30], [80, 22, 18], [93, 48, 36]] as const;
 
-const openProject = (proj: ProjectDetail) => {
+const openProject = (id: string) => {
   sound.playPop();
-  selectedProject.value = proj;
+  selectedId.value = id;
 };
 
 const stepProject = (offset: 1 | -1) => {
-  const index = projects.indexOf(selectedProject.value!) + offset;
-  openProject(projects[(index + projects.length) % projects.length]!);
+  const index = projects.findIndex(project => project.id === selectedId.value) + offset;
+  openProject(projects[(index + projects.length) % projects.length]!.id);
 };
 </script>
 
@@ -94,15 +82,15 @@ const stepProject = (offset: 1 | -1) => {
         <div class="space-y-3 max-w-2xl text-left">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-portfolio-glow/10 border border-portfolio-glow/20 text-portfolio-accent text-xs font-mono">
             <FolderGit2 class="w-3.5 h-3.5" />
-            <span>Sản phẩm thực tế & Đồ án học phần</span>
+            <span>{{ $t('projects.badge') }}</span>
           </div>
 
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-portfolio-contrast tracking-tight">
-            Dự Án <span class="text-portfolio-accent">Tiêu Biểu</span>
-          </h2>
+          <i18n-t keypath="projects.title" tag="h2" scope="global" class="text-3xl sm:text-4xl md:text-5xl font-black text-portfolio-contrast tracking-tight">
+            <template #accent><span class="text-portfolio-accent">{{ $t('projects.accent') }}</span></template>
+          </i18n-t>
 
           <p class="text-portfolio-muted text-sm sm:text-base leading-relaxed">
-            Các sản phẩm tôi đã tâm huyết nghiên cứu, thiết kế và lập trình trong quá trình học tập tại trường Đại học.
+            {{ $t('projects.intro') }}
           </p>
         </div>
 
@@ -110,7 +98,7 @@ const stepProject = (offset: 1 | -1) => {
       </div>
 
       <!-- A trail of scenes of different sizes, joined by a string of lanterns -->
-      <template v-for="(item, index) in projects" :key="item.id">
+      <template v-for="(item, index) in items" :key="item.id">
         <div v-if="index" class="trail" :class="{ 'trail-back': index % 2 === 0 }" aria-hidden="true">
           <svg viewBox="0 0 1000 160" preserveAspectRatio="none"><path d="M200 0C200 130 740 30 740 160" vector-effect="non-scaling-stroke" /></svg>
           <i class="lantern" />
@@ -127,10 +115,10 @@ const stepProject = (offset: 1 | -1) => {
             <p class="scene-summary">{{ item.summary }}</p>
             <div class="scene-actions">
               <!-- Its ::after covers the scene, so a click anywhere opens the details. -->
-              <button type="button" class="scene-open" :aria-label="`Xem chi tiết: ${item.title}`" @click="openProject(item)">
-                Xem chi tiết<ArrowRight class="w-4 h-4" aria-hidden="true" />
+              <button type="button" class="scene-open" :aria-label="$t('projects.openLabel', { title: item.title })" @click="openProject(item.id)">
+                {{ $t('projects.open') }}<ArrowRight class="w-4 h-4" aria-hidden="true" />
               </button>
-              <a v-if="item.demoUrl" :href="item.demoUrl" target="_blank" class="scene-demo">Dùng thử<ExternalLink class="w-4 h-4" aria-hidden="true" /></a>
+              <a v-if="item.demoUrl" :href="item.demoUrl" target="_blank" class="scene-demo">{{ $t('projects.tryIt') }}<ExternalLink class="w-4 h-4" aria-hidden="true" /></a>
             </div>
           </div>
         </article>
@@ -141,7 +129,7 @@ const stepProject = (offset: 1 | -1) => {
     <ProjectModal
       :project="selectedProject"
       @step="stepProject"
-      @close="selectedProject = null"
+      @close="selectedId = null"
     />
   </section>
 </template>

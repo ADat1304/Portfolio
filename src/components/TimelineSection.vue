@@ -1,48 +1,20 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { Image, MapPin } from 'lucide-vue-next';
 import TimelineModel from './TimelineModel.vue';
 
-interface Stage {
-  id: string;
-  title: string;
-  model?: { file: string; label: string; yaw?: number };
-  facts: { label: string; value: string; detail?: string }[];
-}
+interface Fact { label: string; value: string; detail?: string }
 
-const stages: Stage[] = [
-  {
-    id: 'highschool',
-    title: 'Cấp 3',
-    model: { file: 'ha-huy-tap-gate.glb', label: 'Cổng trường THPT Hà Huy Tập' },
-    facts: [
-      { label: 'Trường', value: 'THPT Hà Huy Tập', detail: 'Cẩm Xuyên, Hà Tĩnh' },
-      { label: 'Thời gian', value: '2019 - 2022' },
-      { label: 'Hoạt động', value: 'Đội tuyển Tin học' },
-      { label: 'Ngôn ngữ', value: 'C/C++, Pascal' },
-    ],
-  },
-  {
-    id: 'university',
-    title: 'Đại học',
-    model: { file: 'haui-a1.glb', label: 'Tòa A1 - Đại học Công nghiệp Hà Nội' },
-    facts: [
-      { label: 'Trường', value: 'Đại học Công nghiệp Hà Nội' },
-      { label: 'Thời gian', value: '2022 - Nay' },
-      { label: 'Câu lạc bộ', value: 'HIT' },
-      { label: 'Thành tích', value: 'Giải Khuyến khích', detail: 'Cuộc thi Nghiên cứu khoa học' },
-    ],
-  },
-  {
-    id: 'internship',
-    title: 'Thực tập',
-    // Turned the other way to show the dark stair slab on its left side.
-    model: { file: 'technosoft.glb', label: 'Tòa nhà Technosoft, Duy Tân, Hà Nội', yaw: 0.4 },
-    facts: [
-      { label: 'Nơi thực tập', value: 'Tòa nhà Technosoft', detail: 'Duy Tân, Cầu Giấy, Hà Nội' },
-    ],
-  },
+// The words live in src/locales, under the same id.
+const stages: { id: string; file?: string; yaw?: number }[] = [
+  { id: 'highschool', file: 'ha-huy-tap-gate.glb' },
+  { id: 'university', file: 'haui-a1.glb' },
+  // Turned the other way to show the dark stair slab on its left side.
+  { id: 'internship', file: 'technosoft.glb', yaw: 0.4 },
 ];
+const { t, tm } = useI18n();
+const titleOf = (id: string) => t(`timeline.stages.${id}.title`);
 
 // Drop photos into src/assets/memories/<stage id>/ and they show up here, sorted by file name.
 const files = import.meta.glob<string>('../assets/memories/*/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG}', { eager: true, query: '?url', import: 'default' });
@@ -68,7 +40,7 @@ const lanterns = [[5, 16, 34], [17, 9, 22], [36, 13, 18], [66, 10, 20], [84, 8, 
 
 <template>
   <section id="timeline" class="journey" aria-labelledby="journey-title" @keydown.esc="active = null">
-    <h2 id="journey-title" class="sr-only">Hành trình</h2>
+    <h2 id="journey-title" class="sr-only">{{ $t('nav.timeline') }}</h2>
     <div class="journey-page">
       <div class="night-stars journey-stars" aria-hidden="true" />
       <svg class="journey-hills" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
@@ -96,13 +68,13 @@ const lanterns = [[5, 16, 34], [17, 9, 22], [36, 13, 18], [66, 10, 20], [84, 8, 
         >
           <div class="journey-view">
             <div class="journey-model">
-              <TimelineModel v-if="stage.model" :file="stage.model.file" :label="stage.model.label" :yaw="stage.model.yaw" />
+              <TimelineModel v-if="stage.file" :file="stage.file" :label="$t(`timeline.stages.${stage.id}.model`)" :yaw="stage.yaw" />
               <span v-else class="journey-pin" aria-hidden="true"><MapPin /></span>
             </div>
-            <ul :id="`memories-${stage.id}`" class="journey-photos" :aria-label="`Ảnh kỷ niệm: ${stage.title}`">
+            <ul :id="`memories-${stage.id}`" class="journey-photos" :aria-label="$t('timeline.photos', { stage: titleOf(stage.id) })">
               <li v-for="(photo, index) in memories[stage.id]" :key="index">
-                <img v-if="photo" :src="photo" :alt="`Kỷ niệm ${stage.title}, ảnh ${index + 1}`" loading="lazy" decoding="async" />
-                <span v-else class="journey-photo-empty"><Image aria-hidden="true" />Ảnh sắp có</span>
+                <img v-if="photo" :src="photo" :alt="$t('timeline.photo', { stage: titleOf(stage.id), number: index + 1 })" loading="lazy" decoding="async" />
+                <span v-else class="journey-photo-empty"><Image aria-hidden="true" />{{ $t('timeline.photoSoon') }}</span>
               </li>
             </ul>
             <button
@@ -110,14 +82,14 @@ const lanterns = [[5, 16, 34], [17, 9, 22], [36, 13, 18], [66, 10, 20], [84, 8, 
               class="journey-toggle"
               :aria-expanded="active === stage.id"
               :aria-controls="`memories-${stage.id}`"
-              :aria-label="`Xem ảnh kỷ niệm: ${stage.title}`"
+              :aria-label="$t('timeline.showPhotos', { stage: titleOf(stage.id) })"
               @click="toggle($event, stage.id)"
             />
           </div>
 
-          <h3 :id="`journey-${stage.id}`" class="journey-title">{{ stage.title }}</h3>
+          <h3 :id="`journey-${stage.id}`" class="journey-title">{{ titleOf(stage.id) }}</h3>
           <dl class="journey-facts">
-            <div v-for="fact in stage.facts" :key="fact.label" class="journey-fact">
+            <div v-for="fact in (tm(`timeline.stages.${stage.id}.facts`) as Fact[])" :key="fact.label" class="journey-fact">
               <dt>{{ fact.label }}</dt>
               <dd>{{ fact.value }}<small v-if="fact.detail">{{ fact.detail }}</small></dd>
             </div>

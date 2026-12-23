@@ -11,6 +11,9 @@ import { introScroll, introTransition, smooth } from './scroll-story';
 import { clay, createMatcap, reveal, woodFloor, grayWall } from './materials';
 import { precompile } from './compile';
 import { createDaylight } from './daylight';
+import { i18n } from '../i18n';
+
+const { t, locale } = i18n.global;
 
 type Kind = 'workspace' | 'about';
 interface Stage {
@@ -29,7 +32,7 @@ export class Experience {
   private revealMaterials: ShaderMaterial[] = [];
   private screenCanvas?: HTMLCanvasElement;
   private screenTexture?: CanvasTexture;
-  private lastScreenPercent = -1;
+  private lastScreen = '';
   private target = new WebGLRenderTarget(512, 512);
   private composite = new Scene();
   private compositeCamera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -61,7 +64,7 @@ export class Experience {
     this.listen(document, 'visibilitychange', () => { this.hidden = document.hidden; });
     this.listen(canvas, 'webglcontextlost', (event) => {
       event.preventDefault();
-      this.notify('Kết nối đồ họa bị gián đoạn. Hãy tải lại trang để mở lại cảnh 3D.');
+      this.notify(t('scene.contextLost'));
     });
   }
 
@@ -230,10 +233,10 @@ export class Experience {
         }
         if (isMonitor) {
           document.getElementById('projects')?.scrollIntoView({ behavior: this.reduced.matches ? 'instant' : 'smooth' });
-          this.notify('Mở những dự án của Đạt.');
+          this.notify(t('scene.openProjects'));
         } else {
           stage.animation?.play('wave');
-          this.notify('Xin chào! Mình là Deki.');
+          this.notify(t('scene.hello'));
         }
       });
     }
@@ -287,8 +290,9 @@ export class Experience {
   }
 
   private drawPedestalScreen(percent: number) {
-    if (!this.screenCanvas || !this.screenTexture || this.lastScreenPercent === percent) return;
-    this.lastScreenPercent = percent;
+    const screen = `${percent} ${locale.value}`;
+    if (!this.screenCanvas || !this.screenTexture || this.lastScreen === screen) return;
+    this.lastScreen = screen;
     const ctx = this.screenCanvas.getContext('2d')!;
     const w = this.screenCanvas.width;
     const h = this.screenCanvas.height;
@@ -311,7 +315,7 @@ export class Experience {
     ctx.textAlign = 'center';
     ctx.fillStyle = percent > 0 ? '#ffd27a' : '#c98f63';
     ctx.fillText(
-      percent >= 100 ? '● ĐÈN ĐÃ SÁNG [4/4]' : percent > 0 ? `● ĐANG THẮP ĐÈN [${unlocked}/4]` : '● CHỜ THẮP ĐÈN [0/4]',
+      `● ${t(percent >= 100 ? 'scene.lampsOn' : percent > 0 ? 'scene.lampsLighting' : 'scene.lampsOff')} [${unlocked}/4]`,
       w / 2,
       44
     );

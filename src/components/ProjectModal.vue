@@ -49,7 +49,7 @@ const onClose = () => {
       <div class="relative flex flex-col w-full max-w-5xl max-h-full overflow-hidden rounded-3xl bg-(--panel) border border-[#8e9be0]/20 shadow-2xl">
         <button
           type="button"
-          aria-label="Đóng"
+          :aria-label="$t('projects.close')"
           class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#0b1030]/80 hover:bg-[#1b2560] text-white flex items-center justify-center border border-white/15 transition-colors cursor-pointer"
           @click="dialog?.close()"
         >
@@ -68,7 +68,7 @@ const onClose = () => {
                 target="_blank"
                 class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-portfolio-action text-white font-semibold text-sm hover:opacity-90 transition-opacity"
               >
-                Xem demo<ExternalLink class="w-4 h-4" aria-hidden="true" />
+                {{ $t('projects.demo') }}<ExternalLink class="w-4 h-4" aria-hidden="true" />
               </a>
               <a
                 v-if="project.githubUrl"
@@ -86,15 +86,15 @@ const onClose = () => {
             <h3 id="project-modal-title" class="mt-3 text-2xl sm:text-3xl font-extrabold text-portfolio-contrast tracking-tight text-balance">{{ project.title }}</h3>
             <dl class="project-facts">
               <div>
-                <dt>Giới thiệu</dt>
+                <dt>{{ $t('projects.summary') }}</dt>
                 <dd>{{ project.summary }}</dd>
               </div>
               <div>
-                <dt>Vai trò của tôi</dt>
+                <dt>{{ $t('projects.role') }}</dt>
                 <dd>{{ project.role }}</dd>
               </div>
               <div>
-                <dt>Điểm đáng chú ý</dt>
+                <dt>{{ $t('projects.results') }}</dt>
                 <dd>
                   <ul class="space-y-2.5">
                     <li v-for="res in project.results" :key="res" class="flex items-start gap-2.5">
@@ -104,7 +104,7 @@ const onClose = () => {
                 </dd>
               </div>
               <div>
-                <dt>Công nghệ</dt>
+                <dt>{{ $t('projects.tags') }}</dt>
                 <dd class="flex flex-wrap gap-2">
                   <span v-for="tag in project.tags" :key="tag" class="px-2.5 py-1 rounded-md text-xs font-mono bg-portfolio-contrast/5 text-portfolio-muted border border-portfolio-contrast/10">{{ tag }}</span>
                 </dd>
@@ -113,9 +113,9 @@ const onClose = () => {
           </div>
         </div>
 
-        <nav class="flex justify-between border-t border-[#8e9be0]/20 px-3 sm:px-5 py-2 text-sm" aria-label="Chuyển dự án">
-          <button type="button" class="project-step" @click="emit('step', -1)"><ArrowLeft class="w-4 h-4" aria-hidden="true" />Dự án trước</button>
-          <button type="button" class="project-step" @click="emit('step', 1)">Dự án sau<ArrowRight class="w-4 h-4" aria-hidden="true" /></button>
+        <nav class="flex justify-between border-t border-[#8e9be0]/20 px-3 sm:px-5 py-2 text-sm" :aria-label="$t('projects.steps')">
+          <button type="button" class="project-step" @click="emit('step', -1)"><ArrowLeft class="w-4 h-4" aria-hidden="true" />{{ $t('projects.previous') }}</button>
+          <button type="button" class="project-step" @click="emit('step', 1)">{{ $t('projects.next') }}<ArrowRight class="w-4 h-4" aria-hidden="true" /></button>
         </nav>
       </div>
     </dialog>

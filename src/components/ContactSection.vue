@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { Send } from 'lucide-vue-next';
 import { sound } from '../utils/sound';
 import QrTree from './QrTree.vue';
@@ -10,7 +11,8 @@ const emptyForm = () => ({ name: '', email: '', subject: '', message: '', _honey
 const form = ref(emptyForm());
 const status = ref<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
-const mailSubject = computed(() => form.value.subject || `Liên hệ từ ${form.value.name}`);
+const { t } = useI18n();
+const mailSubject = computed(() => form.value.subject || t('contact.from', { name: form.value.name }));
 const mailto = computed(() => `mailto:${email}?subject=${encodeURIComponent(mailSubject.value)}&body=${encodeURIComponent(`${form.value.message}\n\n${form.value.name}`)}`);
 
 // FormSubmit forwards the message to the inbox above. Its first message only triggers an activation email.
@@ -57,24 +59,24 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
         <QrTree :email="email" />
 
         <form class="contact-form" @submit.prevent="submitForm">
-          <h2 class="text-xl font-bold text-portfolio-contrast">Gửi lời nhắn</h2>
+          <h2 class="text-xl font-bold text-portfolio-contrast">{{ $t('contact.title') }}</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <label>Họ và tên *<input v-model="form.name" type="text" required autocomplete="name" placeholder="Nguyễn Văn A" /></label>
-            <label>Email của bạn *<input v-model="form.email" type="email" required autocomplete="email" placeholder="email@domain.com" /></label>
+            <label>{{ $t('contact.name') }} *<input v-model="form.name" type="text" required autocomplete="name" :placeholder="$t('contact.namePlaceholder')" /></label>
+            <label>{{ $t('contact.email') }} *<input v-model="form.email" type="email" required autocomplete="email" placeholder="email@domain.com" /></label>
           </div>
-          <label>Chủ đề<input v-model="form.subject" type="text" placeholder="Cơ hội việc làm, hợp tác..." /></label>
+          <label>{{ $t('contact.subject') }}<input v-model="form.subject" type="text" :placeholder="$t('contact.subjectPlaceholder')" /></label>
           <!-- Spam trap: people never see it, bots fill it in. -->
           <input v-model="form._honey" type="text" name="_honey" class="hidden!" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <label>Nội dung *<textarea v-model="form.message" required rows="5" placeholder="Điều bạn muốn trao đổi cùng Đạt..." /></label>
+          <label>{{ $t('contact.message') }} *<textarea v-model="form.message" required rows="5" :placeholder="$t('contact.messagePlaceholder')" /></label>
           <button type="submit" class="contact-send" :disabled="status === 'sending'">
-            <Send class="w-4 h-4" aria-hidden="true" />{{ status === 'sending' ? 'Đang gửi...' : 'Gửi lời nhắn' }}
+            <Send class="w-4 h-4" aria-hidden="true" />{{ $t(status === 'sending' ? 'contact.sending' : 'contact.send') }}
           </button>
           <p class="text-sm" role="status">
-            <span v-if="status === 'sent'" class="text-(--gold)">Đã gửi! Cảm ơn bạn, Đạt sẽ trả lời qua email.</span>
-            <template v-else-if="status === 'error'">
-              Chưa gửi được lời nhắn. Bạn thử lại, hoặc <a :href="mailto" class="text-(--gold) underline">gửi bằng ứng dụng email</a>.
-            </template>
-            <span v-else class="text-xs text-portfolio-muted">Lời nhắn được chuyển tới email của Đạt qua dịch vụ FormSubmit.</span>
+            <span v-if="status === 'sent'" class="text-(--gold)">{{ $t('contact.sent') }}</span>
+            <i18n-t v-else-if="status === 'error'" keypath="contact.failed" scope="global">
+              <template #link><a :href="mailto" class="text-(--gold) underline">{{ $t('contact.failedLink') }}</a></template>
+            </i18n-t>
+            <span v-else class="text-xs text-portfolio-muted">{{ $t('contact.note') }}</span>
           </p>
         </form>
       </div>
@@ -82,7 +84,7 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
 
       <footer class="contact-footer">
         <span>&copy; 2026 Nguyễn Anh Đạt</span>
-        <span>Xây dựng với Vue 3, Three.js & Blender</span>
+        <span>{{ $t('contact.builtWith') }}</span>
       </footer>
     </div>
   </section>

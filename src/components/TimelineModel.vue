@@ -120,7 +120,7 @@ onUnmounted(() => {
   <canvas
     ref="canvas"
     role="img"
-    :aria-label="`Mô hình 3D: ${label}`"
+    :aria-label="$t('timeline.model', { name: label })"
     class="absolute inset-0 w-full h-full transition-opacity duration-500"
     :class="status === 'ready' ? 'opacity-100' : 'opacity-0'"
   />

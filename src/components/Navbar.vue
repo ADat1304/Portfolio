@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { Volume2, VolumeX, Menu, X, ArrowUpRight, Moon, Sun } from 'lucide-vue-next';
 import { sound } from '../utils/sound';
 import { light, toggleTheme } from '../theme';
+import { languages } from '../i18n';
 
 const isScrolled = ref(false);
 const mobileMenuOpen = ref(false);
@@ -10,11 +11,11 @@ const soundEnabled = ref(true);
 const activeSection = ref<string>('hero');
 
 const navItems = [
-  { id: 'hero', name: 'Khởi đầu', href: '#hero' },
-  { id: 'about', name: 'Gặp Deki', href: '#about' },
-  { id: 'timeline', name: 'Hành trình', href: '#timeline' },
-  { id: 'projects', name: 'Dự án', href: '#projects' },
-  { id: 'contact', name: 'Liên hệ', href: '#contact' },
+  { id: 'hero', href: '#hero' },
+  { id: 'about', href: '#about' },
+  { id: 'timeline', href: '#timeline' },
+  { id: 'projects', href: '#projects' },
+  { id: 'contact', href: '#contact' },
 ];
 
 const toggleSound = () => {
@@ -79,7 +80,7 @@ onUnmounted(() => {
         <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-max items-center gap-1 bg-portfolio-bar/80 p-1.5 rounded-full border border-portfolio-contrast/10 backdrop-blur-xl shadow-xl shadow-black/30">
           <a
             v-for="item in navItems"
-            :key="item.name"
+            :key="item.id"
             :href="item.href"
             @click="(e) => scrollToSection(e, item.href)"
             class="relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-all duration-200 select-none"
@@ -89,7 +90,7 @@ onUnmounted(() => {
                 : 'text-portfolio-muted hover:text-portfolio-contrast hover:bg-portfolio-contrast/5 border border-transparent'
             "
           >
-            <span class="relative z-10">{{ item.name }}</span>
+            <span class="relative z-10">{{ $t(`nav.${item.id}`) }}</span>
           </a>
         </nav>
 
@@ -98,7 +99,7 @@ onUnmounted(() => {
           <!-- Audio toggle -->
           <button
             @click="toggleSound"
-            :title="soundEnabled ? 'Tắt âm thanh tương tác' : 'Bật âm thanh tương tác'"
+            :title="$t(soundEnabled ? 'nav.soundOff' : 'nav.soundOn')"
             class="w-9 h-9 rounded-full flex items-center justify-center bg-portfolio-bar/80 hover:bg-portfolio-contrast/10 text-portfolio-muted hover:text-portfolio-contrast border border-portfolio-contrast/10 backdrop-blur-md transition-all text-xs"
           >
             <Volume2 v-if="soundEnabled" class="w-4 h-4 text-[#f04458]" />
@@ -108,28 +109,41 @@ onUnmounted(() => {
           <button
             type="button"
             @click="sound.playPop(); toggleTheme()"
-            :title="light ? 'Chuyển sang ban đêm' : 'Chuyển sang ban ngày'"
-            :aria-label="light ? 'Chuyển sang ban đêm' : 'Chuyển sang ban ngày'"
+            :title="$t(light ? 'nav.toNight' : 'nav.toDay')"
+            :aria-label="$t(light ? 'nav.toNight' : 'nav.toDay')"
             class="w-9 h-9 rounded-full flex items-center justify-center bg-portfolio-bar/80 hover:bg-portfolio-contrast/10 text-portfolio-muted hover:text-portfolio-contrast border border-portfolio-contrast/10 backdrop-blur-md transition-all"
           >
             <Moon v-if="light" class="w-4 h-4" aria-hidden="true" />
             <Sun v-else class="w-4 h-4" aria-hidden="true" />
           </button>
 
+          <!-- The native list lies invisibly over the short code, so phones open their own picker. -->
+          <div class="relative w-9 h-9 rounded-full flex items-center justify-center bg-portfolio-bar/80 hover:bg-portfolio-contrast/10 text-portfolio-muted hover:text-portfolio-contrast border border-portfolio-contrast/10 backdrop-blur-md transition-all has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-[#e8b17d]">
+            <span class="text-xs font-semibold uppercase" aria-hidden="true">{{ $i18n.locale }}</span>
+            <select
+              v-model="$i18n.locale"
+              :title="$t('nav.language')"
+              :aria-label="$t('nav.language')"
+              class="absolute inset-0 w-full h-full rounded-full opacity-0 cursor-pointer text-sm bg-portfolio-bar text-portfolio-ink"
+            >
+              <option v-for="(name, id) in languages" :key="id" :value="id" :lang="id">{{ name }}</option>
+            </select>
+          </div>
+
           <!-- Contact CTA Button -->
           <a
             href="#contact"
             @click="(e) => scrollToSection(e, '#contact')"
-            class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#c91f38] text-[#fff1f3] border border-[#f04458]/40 hover:bg-[#d12340] hover:border-[#f04458]/70 shadow-lg shadow-[#f04458]/10 transition-all hover:scale-[1.02]"
+            class="hidden sm:max-md:inline-flex lg:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#c91f38] text-[#fff1f3] border border-[#f04458]/40 hover:bg-[#d12340] hover:border-[#f04458]/70 shadow-lg shadow-[#f04458]/10 transition-all hover:scale-[1.02]"
           >
-            <span>Kết nối</span>
+            <span>{{ $t('nav.connect') }}</span>
             <ArrowUpRight class="w-3.5 h-3.5 text-[#f04458]" />
           </a>
 
           <!-- Mobile Hamburger -->
           <button
             @click="mobileMenuOpen = !mobileMenuOpen"
-            :aria-label="mobileMenuOpen ? 'Đóng menu' : 'Mở menu'"
+            :aria-label="$t(mobileMenuOpen ? 'nav.closeMenu' : 'nav.openMenu')"
             :aria-expanded="mobileMenuOpen"
             class="md:hidden w-9 h-9 rounded-xl flex items-center justify-center bg-portfolio-bar/80 border border-portfolio-contrast/10 text-portfolio-muted hover:text-portfolio-contrast backdrop-blur-md"
           >
@@ -147,7 +161,7 @@ onUnmounted(() => {
       >
         <a
           v-for="item in navItems"
-          :key="item.name"
+          :key="item.id"
           :href="item.href"
           @click="(e) => scrollToSection(e, item.href)"
           class="block px-3.5 py-2.5 text-sm rounded-xl transition-all font-medium"
@@ -157,7 +171,7 @@ onUnmounted(() => {
               : 'text-portfolio-muted hover:text-[#f04458] hover:bg-portfolio-contrast/5'
           "
         >
-          {{ item.name }}
+          {{ $t(`nav.${item.id}`) }}
         </a>
       </div>
 

@@ -51,15 +51,15 @@ onUnmounted(() => {
   <Transition name="preloader">
     <div v-if="!ready" class="deki-preloader">
       <!-- The round window of Deki's room: the moon, or the sun by day, rises in it as the models load. -->
-      <div class="loader-window" role="progressbar" aria-label="Đang tải cảnh 3D" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="progress">
+      <div class="loader-window" role="progressbar" :aria-label="$t('loader.label')" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="progress">
         <div class="night-stars inset-0!" />
         <div class="loader-moon" :style="{ transform: `translateY(${(100 - progress) * 1.8}%)` }" />
       </div>
       <p class="loader-percent" aria-hidden="true">{{ progress }}<span>%</span></p>
-      <p class="loader-text" role="status">{{ progress < 80 ? `${light ? 'Mặt trời' : 'Trăng'} đang lên, Deki đang dọn phòng đón bạn...` : light ? 'Sắp xong rồi, đang mở cửa sổ...' : 'Sắp xong rồi, đang thắp đèn lồng...' }}</p>
-      <button type="button" class="loader-skip" @click="ready = true">Xem nội dung trước</button>
+      <p class="loader-text" role="status">{{ $t(progress < 80 ? (light ? 'loader.day' : 'loader.night') : light ? 'loader.daySoon' : 'loader.nightSoon') }}</p>
+      <button type="button" class="loader-skip" @click="ready = true">{{ $t('loader.skip') }}</button>
     </div>
   </Transition>
-  <div v-if="failed" class="deki-status" role="status">Chưa mở được 3D. Bạn vẫn có thể xem nội dung; tải lại trang để thử lại.</div>
+  <div v-if="failed" class="deki-status" role="status">{{ $t('loader.failed') }}</div>
   <Transition name="preloader"><div v-if="message" class="deki-toast" role="status">{{ message }}</div></Transition>
 </template>

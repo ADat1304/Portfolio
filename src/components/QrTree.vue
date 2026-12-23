@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import type { createQrTree } from '../three/qr-tree';
 import emailQr from '../assets/email-qr.svg';
 import githubQr from '../assets/github-qr.svg';
@@ -9,9 +10,9 @@ import { sound } from '../utils/sound';
 const props = defineProps<{ email: string }>();
 // Each picture encodes its href; regenerate it (25 modules, level M) when the address changes.
 const codes = [
-  { name: 'Email', action: 'gửi email', href: `mailto:${props.email}`, qr: emailQr, tree: 'green' },
-  { name: 'GitHub', action: 'mở GitHub', href: 'https://github.com/ADat1304', qr: githubQr, tree: 'peach' },
-  { name: 'Facebook', action: 'mở Facebook', href: 'https://www.facebook.com/datvit2k5', qr: facebookQr, tree: 'mai' },
+  { name: 'Email', href: `mailto:${props.email}`, qr: emailQr, tree: 'green' },
+  { name: 'GitHub', href: 'https://github.com/ADat1304', qr: githubQr, tree: 'peach' },
+  { name: 'Facebook', href: 'https://www.facebook.com/datvit2k5', qr: facebookQr, tree: 'mai' },
 ] as const;
 
 const canvas = ref<HTMLCanvasElement>();
@@ -19,6 +20,8 @@ const status = ref<'loading' | 'ready' | 'failed'>('loading');
 const revealed = ref(false);
 const selected = ref(0);
 const code = computed(() => codes[selected.value]!);
+const { t } = useI18n();
+const action = computed(() => t(`qr.actions.${code.value.name}`));
 let observer: IntersectionObserver | undefined;
 let loader: IntersectionObserver | undefined;
 let tree: Awaited<ReturnType<typeof createQrTree>> | undefined;
@@ -72,25 +75,28 @@ onUnmounted(() => {
 <template>
   <div class="qr-garden">
     <!-- Without WebGL the flat code does the same job. -->
-    <img v-if="status === 'failed'" :src="code.qr" :alt="`Mã QR để ${code.action}`" width="240" height="240" class="mx-auto rounded-2xl" />
+    <img v-if="status === 'failed'" :src="code.qr" :alt="$t('qr.image', { action })" width="240" height="240" class="mx-auto rounded-2xl" />
     <button
       v-else
       type="button"
       class="qr-tree"
       :disabled="status !== 'ready'"
       :aria-pressed="revealed"
-      :aria-label="`Cây 3D giấu mã QR để ${code.action}`"
+      :aria-label="$t('qr.tree', { action })"
       @click="show(!revealed)"
     >
       <span class="qr-moon" aria-hidden="true" />
       <canvas ref="canvas" class="relative block w-full h-full transition-opacity duration-700" :class="status === 'ready' ? 'opacity-100' : 'opacity-0'" />
     </button>
-    <div class="qr-codes" role="group" aria-label="Chọn cây và mã QR">
+    <div class="qr-codes" role="group" :aria-label="$t('qr.choose')">
       <button v-for="({ name }, index) in codes" :key="name" type="button" :disabled="status === 'loading'" :aria-pressed="selected === index" @click="show(false, index)">{{ name }}</button>
     </div>
     <p class="qr-hint">
-      <template v-if="revealed">Quét mã, hoặc <a :href="code.href" :target="code.href.startsWith('http') ? '_blank' : undefined" rel="noopener">bấm vào đây</a> để {{ code.action }}</template>
-      <template v-else>Chạm vào cây để hiện mã QR {{ code.name }}</template>
+      <i18n-t v-if="revealed" keypath="qr.scan" scope="global">
+        <template #link><a :href="code.href" :target="code.href.startsWith('http') ? '_blank' : undefined" rel="noopener">{{ $t('qr.link') }}</a></template>
+        <template #action>{{ action }}</template>
+      </i18n-t>
+      <template v-else>{{ $t('qr.hint', { name: code.name }) }}</template>
     </p>
   </div>
 </template>

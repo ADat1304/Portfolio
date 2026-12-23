@@ -1,12 +1,7 @@
 <script setup lang="ts">
 defineProps<{ revealProgress: number }>();
 
-const profile = [
-  { key: 'name', label: 'Họ và tên', value: 'Nguyễn Anh Đạt' },
-  { key: 'age', label: 'Tuổi', value: '22 Tuổi' },
-  { key: 'education', label: 'Hiện tại', value: 'Sinh viên', detail: 'Đại học Công nghiệp Hà Nội' },
-  { key: 'skills', label: 'Kỹ năng', value: 'React, Node.js, Spring\u00a0Boot', detail: 'Java, SQL, Docker, Three.js' },
-];
+const profile = ['name', 'age', 'education', 'skills'];
 
 // x / y in %, size in px, seconds per drift
 const lanterns = [
@@ -15,7 +10,7 @@ const lanterns = [
 </script>
 
 <template>
-  <section class="deki-about" aria-label="Gặp Deki">
+  <section class="deki-about" :aria-label="$t('nav.about')">
     <div class="about-sky" aria-hidden="true">
       <div class="about-stars" />
       <div class="about-moon" />
@@ -49,20 +44,20 @@ const lanterns = [
       data-scene="about"
       class="scene-window about-model"
       role="img"
-      aria-label="Deki đứng trên bệ ở giữa màn hình, sáng dần từ bóng trăng sang màu thật khi cuộn."
+      :aria-label="$t('about.model')"
     >
-      <span class="scene-fallback">Deki · Người bạn đồng hành của Đạt</span>
+      <span class="scene-fallback">{{ $t('about.fallback') }}</span>
     </div>
 
-    <dl class="about-facts" aria-label="Thông tin về Nguyễn Anh Đạt">
+    <dl class="about-facts" :aria-label="$t('about.facts')">
       <div
-        v-for="(item, index) in profile"
-        :key="item.key"
+        v-for="(key, index) in profile"
+        :key="key"
         class="about-fact"
-        :class="['about-fact-' + item.key, { 'about-fact-hidden': revealProgress < 0.8 * (index + 1) / profile.length }]"
+        :class="['about-fact-' + key, { 'about-fact-hidden': revealProgress < 0.8 * (index + 1) / profile.length }]"
       >
-        <dt><span class="about-fact-number">0{{ index + 1 }}</span>{{ item.label }}</dt>
-        <dd>{{ item.value }}<span v-if="item.detail" class="about-fact-detail">{{ item.detail }}</span></dd>
+        <dt><span class="about-fact-number">0{{ index + 1 }}</span>{{ $t(`about.profile.${key}.label`) }}</dt>
+        <dd>{{ $t(`about.profile.${key}.value`) }}<span v-if="$t(`about.profile.${key}.detail`)" class="about-fact-detail">{{ $t(`about.profile.${key}.detail`) }}</span></dd>
       </div>
     </dl>
 
