@@ -4,6 +4,7 @@ import {
   PlaneGeometry, Quaternion, Scene, TubeGeometry, Vector3, WebGLRenderer, type BufferGeometry, type Material,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { precompile } from './compile';
 import { clay, createMatcap } from './materials';
 import { smooth } from './scroll-story';
 
@@ -140,7 +141,7 @@ export async function createQrTree(canvas: HTMLCanvasElement, codes: readonly { 
   const deepGrass = new Color('#2f7a58'), tipGrass = new Color('#9bdc92');
   const moss = ['#3f7d6a', '#4f9476', '#5fa67f'].map(hex => new Color(hex));
 
-  const gardens = codes.map(({ tree }, index) => {
+  const grow = (tree: keyof typeof TREES, index: number) => {
     const species: Species = TREES[tree];
     const dark = modules[index]!;
     // The middle of the code takes the colour of the tree. 8.3 modules keeps clear of the three corner squares.
@@ -225,7 +226,14 @@ export async function createQrTree(canvas: HTMLCanvasElement, codes: readonly { 
     group.visible = index === 0;
     scene.add(group);
     return { group, plant, bed, wood, blossoms, crown, carpet, drift, falling, stones, tiles, innerGrass, outerGrass };
-  });
+  };
+  // One step per frame: all of it at once would freeze a phone in the middle of a swipe.
+  const nextFrame = () => new Promise(requestAnimationFrame);
+  const gardens: ReturnType<typeof grow>[] = [];
+  for (const [index, { tree }] of codes.entries()) {
+    await nextFrame();
+    gardens.push(grow(tree, index));
+  }
 
   const ground = clay(new Color(), matcap);
   const slab = new Mesh(new RoundedBoxGeometry(HALF * 2, 0.5, HALF * 2, 5, 0.24), ground);
@@ -346,6 +354,8 @@ export async function createQrTree(canvas: HTMLCanvasElement, codes: readonly { 
     renderer.render(scene, camera);
   };
 
+  await nextFrame();
+  await precompile(renderer, [scene], camera);
   const resize = new ResizeObserver(() => {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height) return;

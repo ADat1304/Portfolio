@@ -99,12 +99,12 @@ const lanterns = [
 .about-fact-age dd { color: var(--color-portfolio-muted); font-size: clamp(18px, 1.7vw, 24px); }
 .about-fact-detail { display: block; max-width: 290px; margin-top: 7px; font-size: clamp(15px, 1.5vw, 21px); line-height: 1.5; font-weight: 400; letter-spacing: -.02em; color: var(--color-portfolio-muted); }
 @media (max-width: 800px) {
-  .about-model { top: 4%; height: 60%; }
-  .about-orbit { top: 54%; width: 90vw; height: 80px; }
+  .about-model { top: 4svh; height: 60svh; }
+  .about-orbit { top: 54svh; width: 90vw; height: 80px; }
   .about-moon { top: 9%; }
   .about-lanterns .lantern { scale: .7; }
   .about-hills { height: 52%; }
-  .about-facts { inset: auto 24px 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+  .about-facts { inset: auto 24px calc(72px + 100lvh - 100svh); display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
   .about-fact { position: relative; top: auto; left: auto; right: auto; width: auto; min-width: 0; padding-top: 12px; }
   .about-fact-name { order: 0; }
   .about-fact-age { order: 1; }

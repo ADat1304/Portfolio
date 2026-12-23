@@ -8,15 +8,17 @@ const status = ref<'loading' | 'ready' | 'failed'>('loading');
 let observer: IntersectionObserver | undefined;
 let cleanup: (() => void) | undefined;
 let setVisible: ((visible: boolean) => void) | undefined;
+let visible = false;
 let started = false;
 let disposed = false;
 
 async function start(element: HTMLCanvasElement) {
-  const [THREE, { GLTFLoader }, { DRACOLoader }, { clay, createMatcap }] = await Promise.all([
+  const [THREE, { GLTFLoader }, { DRACOLoader }, { clay, createMatcap }, { precompile }] = await Promise.all([
     import('three'),
     import('three/addons/loaders/GLTFLoader.js'),
     import('three/addons/loaders/DRACOLoader.js'),
     import('../three/materials'),
+    import('../three/compile'),
   ]);
   if (disposed) return;
 
@@ -66,10 +68,6 @@ async function start(element: HTMLCanvasElement) {
   // Sway instead of a full turn, so the school name stays readable.
   const pose = (time: number) => { pivot.rotation.y = props.yaw + Math.sin(time / 2600) * 0.3; };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  setVisible = visible => renderer.setAnimationLoop(visible && !reduced.matches
-    ? time => { pose(time); render(); }
-    : null);
-
   cleanup = () => {
     resizeObserver.disconnect();
     renderer.setAnimationLoop(null);
@@ -83,16 +81,22 @@ async function start(element: HTMLCanvasElement) {
     renderer.dispose();
   };
 
+  // Shaders compile in the background; drawing first would freeze the page in the middle of a swipe.
+  await precompile(renderer, [scene], camera);
+  if (disposed) return;
   pose(0);
   resizeObserver.observe(element);
-  setVisible(true);
+  setVisible = value => renderer.setAnimationLoop(value && !reduced.matches
+    ? time => { pose(time); render(); }
+    : null);
+  setVisible(visible);
   status.value = 'ready';
 }
 
 onMounted(() => {
   // Load only when the section is near, so the hero is not slowed down.
   observer = new IntersectionObserver(entries => {
-    const visible = entries[entries.length - 1]!.isIntersecting;
+    visible = entries[entries.length - 1]!.isIntersecting;
     setVisible?.(visible);
     if (!visible || started) return;
     started = true;

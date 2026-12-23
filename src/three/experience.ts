@@ -40,6 +40,8 @@ export class Experience {
   private ray = new Raycaster();
   private listeners: (() => void)[] = [];
   private lastTick = 0;
+  private viewWidth = 0;
+  private viewHeight = 0;
   private notify: (message: string) => void;
 
   constructor(canvas: HTMLCanvasElement, notify: (message: string) => void) {
@@ -239,15 +241,20 @@ export class Experience {
     if (this.disposed) return;
     progress(82);
     this.resize();
-    const camera = this.stages[0]?.camera;
-    if (camera) await precompile(this.renderer, [...this.stages.map(stage => stage.scene), this.composite], camera);
-    if (this.disposed) return;
-    // Warm the actual offscreen pass before dismissing the loader.
-    this.renderer.setRenderTarget(this.target);
-    this.renderer.clear();
-    const about = this.stages.find(stage => stage.kind === 'about');
-    if (about) this.renderer.render(about.scene, about.camera);
-    this.renderer.setRenderTarget(null);
+    const [workspace, about] = (['workspace', 'about'] as const).map(kind => this.stages.find(stage => stage.kind === kind));
+    if (workspace && about) {
+      await precompile(this.renderer, [workspace.scene, about.scene, this.composite], workspace.camera);
+      if (this.disposed) return;
+      // The fading room is drawn into a target, and that needs its own shader variants.
+      this.renderer.setRenderTarget(this.target);
+      await precompile(this.renderer, [workspace.scene], workspace.camera);
+      if (this.disposed) return;
+      // Run every pass of the intro once behind the loader, so the first swipe has nothing left to prepare.
+      this.renderer.render(workspace.scene, workspace.camera);
+      this.renderer.setRenderTarget(null);
+      this.renderer.render(this.composite, this.compositeCamera);
+      this.renderer.render(about.scene, about.camera);
+    }
     progress(100);
     this.listen(window, 'resize', () => this.resize());
     this.tick();
@@ -332,7 +339,12 @@ export class Experience {
   }
 
   private resize() {
-    this.renderer.setSize(document.documentElement.clientWidth, window.innerHeight, false);
+    // The canvas is as tall as the largest viewport, so a phone's address bar coming and going changes nothing here.
+    const { clientWidth, clientHeight } = this.renderer.domElement;
+    if (clientWidth === this.viewWidth && clientHeight === this.viewHeight) return;
+    this.viewWidth = clientWidth;
+    this.viewHeight = clientHeight;
+    this.renderer.setSize(clientWidth, clientHeight, false);
   }
 
   private tick = () => {
@@ -353,17 +365,24 @@ export class Experience {
       // The light sinks back to the feet on the way out; the board keeps its 100%.
       material.uniforms.uProgress!.value = story ? revealRatio - transition.dusk : revealRatio;
     }
+    const height = this.viewHeight;
+    const visible = this.stages.filter(({ element, kind }) => {
+      const rect = element.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= height || rect.width === 0 || rect.height === 0) return false;
+      if (!story) return true;
+      return kind === 'workspace' ? transition.room < 1 : transition.portrait > 0 && transition.exit < 1;
+    });
+    // Past the intro there is nothing to draw: a full-screen layer would only slow the rest of the page down.
+    this.renderer.domElement.style.visibility = visible.length ? '' : 'hidden';
+    if (!visible.length) return;
     this.renderer.setScissorTest(false);
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.clear();
-    for (const stage of this.stages) {
+    for (const stage of visible) {
       const rect = stage.element.getBoundingClientRect();
-      if (rect.bottom <= 0 || rect.top >= innerHeight || rect.width === 0 || rect.height === 0) continue;
       stage.animation?.update(delta, this.reduced.matches);
       if (!this.reduced.matches) stage.mixer?.update(delta);
       const { camera, model, kind } = stage;
-      if (story && kind === 'workspace' && transition.room >= 1) continue;
-      if (story && kind === 'about' && (transition.portrait <= 0 || transition.exit >= 1)) continue;
       // Only the portrait is on screen while it fades, so the whole canvas can fade at full resolution.
       this.renderer.domElement.style.opacity = String(story && kind === 'about' ? 1 - transition.exit : 1);
       model.position.copy(stage.origin);
@@ -398,25 +417,25 @@ export class Experience {
       }
       const fadingRoom = story && kind === 'workspace' && transition.room > 0;
       if (fadingRoom) {
-        const width = Math.min(1024, Math.round(rect.width * this.renderer.getPixelRatio()));
-        const height = Math.min(1024, Math.round(rect.height * this.renderer.getPixelRatio()));
-        if (this.target.width !== width || this.target.height !== height) this.target.setSize(width, height);
+        const targetWidth = Math.min(1024, Math.round(rect.width * this.renderer.getPixelRatio()));
+        const targetHeight = Math.min(1024, Math.round(rect.height * this.renderer.getPixelRatio()));
+        if (this.target.width !== targetWidth || this.target.height !== targetHeight) this.target.setSize(targetWidth, targetHeight);
         this.renderer.setRenderTarget(this.target);
         this.renderer.setScissorTest(false);
         this.renderer.setClearColor(0x000000, 0);
         this.renderer.clear();
         this.renderer.render(stage.scene, camera);
         this.renderer.setRenderTarget(null);
-        this.renderer.setViewport(rect.left, innerHeight - rect.bottom, rect.width, rect.height);
-        this.renderer.setScissor(rect.left, Math.max(0, innerHeight - rect.bottom), rect.width, Math.min(innerHeight, rect.bottom) - Math.max(0, rect.top));
+        this.renderer.setViewport(rect.left, height - rect.bottom, rect.width, rect.height);
+        this.renderer.setScissor(rect.left, Math.max(0, height - rect.bottom), rect.width, Math.min(height, rect.bottom) - Math.max(0, rect.top));
         this.renderer.setScissorTest(true);
         // Fade the workspace into the centered portrait's backdrop.
         const overlay = (this.composite.children[0] as Mesh).material as MeshBasicMaterial;
         overlay.opacity = 1 - smooth((transition.room - 0.15) / 0.85);
         this.renderer.render(this.composite, this.compositeCamera);
       } else {
-        this.renderer.setViewport(rect.left, innerHeight - rect.bottom, rect.width, rect.height);
-        this.renderer.setScissor(rect.left, Math.max(0, innerHeight - rect.bottom), rect.width, Math.min(innerHeight, rect.bottom) - Math.max(0, rect.top));
+        this.renderer.setViewport(rect.left, height - rect.bottom, rect.width, rect.height);
+        this.renderer.setScissor(rect.left, Math.max(0, height - rect.bottom), rect.width, Math.min(height, rect.bottom) - Math.max(0, rect.top));
         this.renderer.setScissorTest(true);
         this.renderer.render(stage.scene, camera);
       }

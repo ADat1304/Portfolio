@@ -62,7 +62,7 @@ const toggle = (event: MouseEvent, id: string) => {
   active.value = active.value === id ? null : id;
 };
 
-// x / y in %, size in px
+// x in %, y in svh, size in px
 const lanterns = [[5, 16, 34], [17, 9, 22], [36, 13, 18], [66, 10, 20], [84, 8, 26], [95, 20, 38]] as const;
 </script>
 
@@ -81,7 +81,7 @@ const lanterns = [[5, 16, 34], [17, 9, 22], [36, 13, 18], [66, 10, 20], [84, 8, 
         :key="index"
         class="lantern"
         aria-hidden="true"
-        :style="{ left: `${x}%`, top: `${y}%`, width: `${size}px`, animationDelay: `${-index * 2.3}s` }"
+        :style="{ left: `${x}%`, top: `${y}svh`, width: `${size}px`, animationDelay: `${-index * 2.3}s` }"
       />
 
       <div class="journey-stages">
@@ -167,12 +167,18 @@ const lanterns = [[5, 16, 34], [17, 9, 22], [36, 13, 18], [66, 10, 20], [84, 8, 
 }
 .is-dimmed { opacity: .35; }
 
-/* Still one screen on phones: swipe sideways between stages. */
+/* Phones: no hover and no sideways swipe to discover, so every stage and its photos sit in the page. */
 @media (max-width: 800px) {
   .lantern { scale: .7; }
-  .journey-stages { display: flex; gap: 20px; padding-inline: 24px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; }
-  .journey-stages::-webkit-scrollbar { display: none; }
-  .journey-stage { flex: 0 0 84%; scroll-snap-align: start; }
-  .journey-view { height: 46svh; min-height: 270px; }
+  .journey-page { height: auto; }
+  .journey-hills { height: 50svh; }
+  .journey-stages { position: relative; grid-template-columns: minmax(0, 1fr); gap: 72px; padding: 11svh 24px 72px; }
+  .journey-stage { display: flex; flex-direction: column; height: auto; }
+  .journey-view { display: contents; }
+  .journey-model { position: relative; height: 38svh; }
+  .journey-toggle, .journey-photos li:has(.journey-photo-empty) { display: none; }
+  .journey-photos { position: static; order: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; margin-top: 28px; }
+  .journey-photos li { position: static; width: auto; visibility: visible; opacity: 1; transform: rotate(calc(var(--tilt) / 5)); }
+  .journey-photos li:first-child { grid-column: 1 / -1; }
 }
 </style>

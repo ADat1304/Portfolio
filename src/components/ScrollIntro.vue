@@ -67,7 +67,8 @@ onUnmounted(() => media?.revert());
 <style>
 /* The next section rises over the pinned scene while it fades. */
 .scroll-intro { position: relative; height: 480svh; margin-bottom: -40svh; }
-.intro-sticky-frame { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #19171a; }
+/* lvh: no strip of the page shows below the scene when a phone hides its address bar. */
+.intro-sticky-frame { position: sticky; top: 0; height: 100lvh; overflow: hidden; background: #19171a; }
 .intro-sticky-frame .intro-workspace { position: absolute; inset: 0; height: 100%; }
 .intro-sticky-frame .story-about { position: absolute; inset: 0; width: auto; visibility: hidden; }
 .intro-progress { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: #ffffff14; }
