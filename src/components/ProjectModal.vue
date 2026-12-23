@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch, type Component } from 'vue';
-import { X, ExternalLink, Github, CheckCircle } from 'lucide-vue-next';
+import { X, ExternalLink, Github, CheckCircle, ArrowLeft, ArrowRight } from 'lucide-vue-next';
 import { sound } from '../utils/sound';
 
 export interface ProjectDetail {
@@ -18,13 +18,11 @@ export interface ProjectDetail {
   icon?: Component;
 }
 
-const props = defineProps<{
-  project: ProjectDetail | null;
-  isOpen: boolean;
-}>();
+defineProps<{ project: ProjectDetail | null }>();
 
 const emit = defineEmits<{
   (e: 'close'): void;
+  (e: 'step', offset: 1 | -1): void;
 }>();
 
 const dialog = ref<HTMLDialogElement>();
@@ -40,89 +38,100 @@ const onClose = () => {
 <template>
   <Teleport to="body">
     <dialog
-      v-if="isOpen && project"
+      v-if="project"
       ref="dialog"
       aria-labelledby="project-modal-title"
       data-lenis-prevent
-      class="fixed inset-0 w-full h-full max-w-none max-h-none text-portfolio-ink flex items-center justify-center p-4 sm:p-6 md:p-10 bg-[#070a1f]/80 backdrop-blur-md transition-all animate-in fade-in"
+      class="fixed inset-0 w-full h-full max-w-none max-h-none text-portfolio-ink flex items-center justify-center p-4 sm:p-6 md:p-10 bg-[#070a1f]/80 backdrop-blur-md"
       @click.self="dialog?.close()"
       @close="onClose"
     >
-      <div 
-        class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-3xl bg-[#10173a] border border-[#8e9be0]/20 shadow-2xl p-6 sm:p-8 space-y-6"
-      >
-        <!-- Close button -->
+      <div class="relative flex flex-col w-full max-w-5xl max-h-full overflow-hidden rounded-3xl bg-[#10173a] border border-[#8e9be0]/20 shadow-2xl">
         <button
           type="button"
           aria-label="Đóng"
+          class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#0b1030]/80 hover:bg-[#1b2560] text-white flex items-center justify-center border border-white/15 transition-colors cursor-pointer"
           @click="dialog?.close()"
-          class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 text-portfolio-muted hover:text-white flex items-center justify-center border border-white/5 transition-all cursor-pointer"
         >
-          <X class="w-5 h-5" />
+          <X class="w-5 h-5" aria-hidden="true" />
         </button>
 
-        <!-- Header -->
-        <div class="space-y-2">
-          <div class="flex flex-wrap items-center gap-2 pr-10">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-portfolio-glow/15 border border-portfolio-glow/30 text-portfolio-accent">
-              {{ project.category }}
-            </span>
-            <span class="text-xs text-portfolio-muted font-mono">{{ project.year }} &bull; Vai trò: {{ project.role }}</span>
+        <!-- Keyed so another project starts at the top. -->
+        <div :key="project.id" class="project-body min-h-0 flex-1 overflow-y-auto overscroll-contain md:grid md:grid-cols-[5fr_6fr]">
+          <div class="relative flex flex-col justify-end min-h-60 md:min-h-[480px] p-6 sm:p-8" :style="{ background: project.featuredImg }">
+            <div class="absolute inset-0 bg-linear-to-t from-[#0b1030]/90 to-transparent to-60%" />
+            <component :is="project.icon" v-if="project.icon" class="absolute left-1/2 top-[42%] w-24 h-24 md:w-40 md:h-40 -translate-1/2 text-white/30" :stroke-width="1" aria-hidden="true" />
+            <div class="relative flex flex-wrap gap-3">
+              <a
+                v-if="project.demoUrl"
+                :href="project.demoUrl"
+                target="_blank"
+                class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-portfolio-action text-white font-semibold text-sm hover:opacity-90 transition-opacity"
+              >
+                Xem demo<ExternalLink class="w-4 h-4" aria-hidden="true" />
+              </a>
+              <a
+                v-if="project.githubUrl"
+                :href="project.githubUrl"
+                target="_blank"
+                class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0b1030]/80 hover:bg-[#1b2560] text-white font-semibold text-sm border border-white/20 transition-colors"
+              >
+                <Github class="w-4 h-4" aria-hidden="true" />GitHub
+              </a>
+            </div>
           </div>
-          <h3 id="project-modal-title" class="text-2xl sm:text-3xl font-extrabold text-white">
-            {{ project.title }}
-          </h3>
-          <p class="text-portfolio-muted text-sm leading-relaxed">
-            {{ project.summary }}
-          </p>
+
+          <div class="p-6 sm:p-8 md:p-10">
+            <p class="text-xs text-portfolio-muted font-mono md:pr-10">{{ project.category }} &bull; {{ project.year }}</p>
+            <h3 id="project-modal-title" class="mt-3 text-2xl sm:text-3xl font-extrabold text-white tracking-tight text-balance">{{ project.title }}</h3>
+            <dl class="project-facts">
+              <div>
+                <dt>Giới thiệu</dt>
+                <dd>{{ project.summary }}</dd>
+              </div>
+              <div>
+                <dt>Vai trò của tôi</dt>
+                <dd>{{ project.role }}</dd>
+              </div>
+              <div>
+                <dt>Điểm đáng chú ý</dt>
+                <dd>
+                  <ul class="space-y-2.5">
+                    <li v-for="res in project.results" :key="res" class="flex items-start gap-2.5">
+                      <CheckCircle class="w-4 h-4 text-[#ffc870] shrink-0 mt-1" aria-hidden="true" />{{ res }}
+                    </li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Công nghệ</dt>
+                <dd class="flex flex-wrap gap-2">
+                  <span v-for="tag in project.tags" :key="tag" class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-portfolio-muted border border-white/10">{{ tag }}</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
 
-        <!-- Key Results -->
-        <ul class="space-y-2.5">
-          <li
-            v-for="res in project.results"
-            :key="res"
-            class="flex items-start gap-2.5 text-sm text-portfolio-ink"
-          >
-            <CheckCircle class="w-4 h-4 text-portfolio-accent shrink-0 mt-0.5" />
-            <span>{{ res }}</span>
-          </li>
-        </ul>
-
-        <!-- Tech Tags -->
-        <div class="flex flex-wrap gap-2">
-          <span
-            v-for="tag in project.tags"
-            :key="tag"
-            class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 text-portfolio-muted border border-white/5"
-          >
-            {{ tag }}
-          </span>
-        </div>
-
-        <!-- Links -->
-        <div v-if="project.demoUrl || project.githubUrl" class="flex items-center gap-3 pt-3 border-t border-white/5">
-          <a
-            v-if="project.demoUrl"
-            :href="project.demoUrl"
-            target="_blank"
-            class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-portfolio-action text-white font-semibold text-xs shadow-lg shadow-portfolio-glow/20 hover:opacity-95 transition-all"
-          >
-            <span>Trải nghiệm Demo</span>
-            <ExternalLink class="w-3.5 h-3.5" />
-          </a>
-          <a
-            v-if="project.githubUrl"
-            :href="project.githubUrl"
-            target="_blank"
-            class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-portfolio-muted hover:text-white font-medium text-xs border border-white/10 transition-all"
-          >
-            <Github class="w-3.5 h-3.5" />
-            <span>Mã nguồn GitHub</span>
-          </a>
-        </div>
-
+        <nav class="flex justify-between border-t border-[#8e9be0]/20 px-3 sm:px-5 py-2 text-sm" aria-label="Chuyển dự án">
+          <button type="button" class="project-step" @click="emit('step', -1)"><ArrowLeft class="w-4 h-4" aria-hidden="true" />Dự án trước</button>
+          <button type="button" class="project-step" @click="emit('step', 1)">Dự án sau<ArrowRight class="w-4 h-4" aria-hidden="true" /></button>
+        </nav>
       </div>
     </dialog>
   </Teleport>
 </template>
+
+<style scoped>
+/* Same gold labels and line as the journey and contact sections. */
+.project-facts { display: grid; gap: 22px; margin-top: 20px; padding-top: 22px; border-top: 1px solid #ffc87066; }
+.project-facts dt { color: #ffc870; font: 11px var(--font-mono); text-transform: uppercase; letter-spacing: .12em; }
+.project-facts dd { margin-top: 8px; font-size: 15px; line-height: 1.6; }
+.project-step { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 99px; color: var(--color-portfolio-muted); font-weight: 600; cursor: pointer; }
+.project-step:hover { color: #ffc870; }
+.project-step:focus-visible { outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-body { animation: project-in .3s ease-out; }
+  @keyframes project-in { from { opacity: 0; } }
+}
+</style>

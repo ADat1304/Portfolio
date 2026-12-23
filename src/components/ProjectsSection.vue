@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { FolderGit2, ArrowUpRight, Sparkles, BookOpenText, CalendarDays, Coffee } from 'lucide-vue-next';
+import { shallowRef } from 'vue';
+import { FolderGit2, ArrowRight, ExternalLink, Coffee } from 'lucide-vue-next';
 import ProjectModal, { type ProjectDetail } from './ProjectModal.vue';
 import { sound } from '../utils/sound';
-import Notch from './Notch.vue';
 import SlantedBanner from './SlantedBanner.vue';
 
-const selectedProject = ref<ProjectDetail | null>(null);
-const isModalOpen = ref(false);
+const selectedProject = shallowRef<ProjectDetail | null>(null);
 
 const projects: ProjectDetail[] = [
   {
@@ -19,14 +17,14 @@ const projects: ProjectDetail[] = [
     summary: 'Đọc PDF tiếng Anh, đánh dấu từ mới và để AI biến chúng thành flashcard ôn tập mỗi ngày.',
     results: [
       'AI tạo flashcard từ những từ đã đánh dấu trên PDF.',
-      'Lịch ôn lặp lại ngắt quãng theo SM-2, có thông báo nhắc học.',
+      'Trang tổng quan hằng ngày có chuỗi ngày học và lịch ôn.',
+      'Lịch ôn SM-2 tự dời khi bỏ lỡ, có thông báo nhắc học.',
       'Đọc được PDF scan, xuất thẻ ra Anki, Quizlet và Excel.'
     ],
-    tags: ['React', 'TypeScript', 'FastAPI', 'MySQL', 'Gemini / OpenAI', 'Docker'],
+    tags: ['React', 'TypeScript', 'FastAPI', 'MySQL', 'Gemini / OpenAI', 'OneSignal', 'Docker'],
     demoUrl: 'https://deki-pdf.vercel.app',
     githubUrl: 'https://github.com/ADat1304/DekiPdf',
-    featuredImg: 'linear-gradient(135deg, #232428 45%, #8a6a12 80%, #ffc93c 120%)',
-    icon: BookOpenText
+    featuredImg: `#242529 url(${import.meta.env.BASE_URL}images/dekipdf.webp) top / 100% no-repeat`
   },
   {
     id: 'intern-calendar',
@@ -42,8 +40,7 @@ const projects: ProjectDetail[] = [
     ],
     tags: ['React', 'Node.js', 'SQL Server', 'Redis / BullMQ', 'Capacitor', 'OneSignal', 'Gemini', 'Docker', 'AWS S3', 'Jenkins'],
     githubUrl: 'https://github.com/tunak7up/Calendar',
-    featuredImg: 'linear-gradient(135deg, #101b3d 40%, #3b82f6 130%)',
-    icon: CalendarDays
+    featuredImg: `#f4f6fa url(${import.meta.env.BASE_URL}images/intern-calendar.webp) top / cover no-repeat`
   },
   {
     id: 'cafe-manager',
@@ -61,22 +58,6 @@ const projects: ProjectDetail[] = [
     githubUrl: 'https://github.com/ADat1304/Project_cafe',
     featuredImg: 'linear-gradient(135deg, #0d2a22 40%, #10b981 130%)',
     icon: Coffee
-  },
-  {
-    id: 'portfolio',
-    title: 'Portfolio 3D — Deki',
-    category: 'Dự án cá nhân · Web 3D',
-    role: 'Thiết kế & Lập trình',
-    year: '2026',
-    summary: 'Trang web bạn đang xem, với nhân vật Deki trong căn phòng 3D chuyển cảnh theo nhịp cuộn.',
-    results: [
-      'Tự dựng cảnh và hoạt hình trong Blender.',
-      'Hiệu ứng thắp đèn viết bằng GLSL, chạy theo vị trí cuộn.',
-      'Căn phòng 3D và hai hoạt hình chỉ nặng khoảng 2 MB.'
-    ],
-    tags: ['Vue 3', 'Three.js', 'Blender', 'GLSL', 'GSAP'],
-    githubUrl: 'https://github.com/ADat1304/Portfolio',
-    featuredImg: `url(${import.meta.env.BASE_URL}images/portfolio.webp) center / cover`
   }
 ];
 
@@ -86,12 +67,11 @@ const lanterns = [[56, 34, 22], [68, 62, 30], [80, 22, 18], [93, 48, 36]] as con
 const openProject = (proj: ProjectDetail) => {
   sound.playPop();
   selectedProject.value = proj;
-  isModalOpen.value = true;
 };
 
-const closeModal = () => {
-  isModalOpen.value = false;
-  selectedProject.value = null;
+const stepProject = (offset: 1 | -1) => {
+  const index = projects.indexOf(selectedProject.value!) + offset;
+  openProject(projects[(index + projects.length) % projects.length]!);
 };
 </script>
 
@@ -129,111 +109,39 @@ const closeModal = () => {
         <SlantedBanner copy="Selected Works" class="self-start sm:self-auto" />
       </div>
 
-      <!-- Projects Grid (Preview Cards with Signature Pocket Notch Button) -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-        
-        <div
-          v-for="item in projects"
-          :key="item.id"
-          @click="openProject(item)"
-          class="project-card group rounded-3xl p-6 sm:p-7 bg-[#10173a] hover:bg-[#161f4c] border border-[#8e9be0]/20 hover:border-[#ffc870]/50 transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-[#ff9a3c]/10 flex flex-col justify-between cursor-pointer relative"
-        >
-          <div class="space-y-5">
-            
-            <!-- Graphic Preview Banner with Notch Pocket -->
-            <div 
-              class="project-image-box w-full h-48 sm:h-56 rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden transition-transform duration-500 group-hover:scale-[1.01]"
-              :style="{ background: item.featuredImg }"
-            >
-              <div class="absolute inset-0 bg-black/25"></div>
-              <component :is="item.icon" v-if="item.icon" class="hidden sm:block absolute right-[12%] top-1/2 h-28 w-28 -translate-y-1/2 text-white/25" :stroke-width="1" aria-hidden="true" />
-              
-              <!-- Badges -->
-              <div class="relative z-10 flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-black/60 text-white backdrop-blur-md border border-white/10">
-                  {{ item.category }}
-                </span>
-                <span class="text-xs font-mono text-white/90 bg-black/40 px-2.5 py-0.5 rounded backdrop-blur-sm">
-                  {{ item.year }}
-                </span>
-              </div>
-
-              <!-- Title inside image -->
-              <div class="relative z-10 text-white text-lg sm:text-xl font-bold tracking-tight max-w-[80%] drop-shadow-md">
-                {{ item.title }}
-              </div>
-
-              <!-- Corner Pocket with Notch & Circular Arrow Button -->
-              <div class="pocket-container absolute bottom-0 right-0 z-20">
-                <!-- Notch curves surrounding pocket -->
-                <div class="pocket-notch-left absolute bottom-0 right-[46px] text-[#10173a] group-hover:text-[#161f4c] transition-colors">
-                  <Notch size="14px" />
-                </div>
-                <div class="pocket-notch-top absolute bottom-[46px] right-0 text-[#10173a] group-hover:text-[#161f4c] transition-colors">
-                  <Notch size="14px" />
-                </div>
-
-                <!-- Pocket corner base -->
-                <div class="pocket-base bg-[#10173a] group-hover:bg-[#161f4c] pl-2.5 pt-2.5 rounded-tl-2xl transition-colors">
-                  <div class="w-10 h-10 rounded-full bg-portfolio-glow text-portfolio-base flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
-                    <ArrowUpRight :size="18" class="group-hover:rotate-45 transition-transform duration-200" />
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- Description -->
-            <div class="space-y-2 text-left pt-1">
-              <h3 class="text-xl font-bold text-white group-hover:text-portfolio-accent transition-colors">
-                {{ item.title }}
-              </h3>
-              <p class="text-xs sm:text-sm text-portfolio-muted leading-relaxed line-clamp-2">
-                {{ item.summary }}
-              </p>
-            </div>
-
-            <!-- Key Metric snippet -->
-            <div class="p-3 rounded-xl bg-white/[0.02] border border-white/5 flex items-center gap-2.5 text-xs text-portfolio-muted">
-              <Sparkles class="w-4 h-4 text-portfolio-accent shrink-0" />
-              <span class="line-clamp-1">{{ item.results[0] }}</span>
-            </div>
-
-          </div>
-
-          <!-- Bottom Footer: Tags & Action -->
-          <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-1.5">
-              <span
-                v-for="tag in item.tags.slice(0, 3)"
-                :key="tag"
-                class="px-2.5 py-1 rounded-md text-[10px] font-mono bg-white/5 text-portfolio-muted border border-white/5"
-              >
-                {{ tag }}
-              </span>
-              <span v-if="item.tags.length > 3" class="text-[10px] text-portfolio-subtle font-mono self-center">
-                +{{ item.tags.length - 3 }}
-              </span>
-            </div>
-
-            <!-- Keyboard entry point; its click bubbles to the card. -->
-            <button type="button" :aria-label="`Xem Case Study: ${item.title}`" class="text-xs font-semibold text-portfolio-accent group-hover:underline flex items-center gap-1 cursor-pointer">
-              Xem Case Study &rarr;
-            </button>
-          </div>
-
+      <!-- A trail of scenes of different sizes, joined by a string of lanterns -->
+      <template v-for="(item, index) in projects" :key="item.id">
+        <div v-if="index" class="trail" :class="{ 'trail-back': index % 2 === 0 }" aria-hidden="true">
+          <svg viewBox="0 0 1000 160" preserveAspectRatio="none"><path d="M200 0C200 130 740 30 740 160" vector-effect="non-scaling-stroke" /></svg>
+          <i class="lantern" />
         </div>
 
-      </div>
+        <article class="scene" :class="`scene-${item.id}`">
+          <div class="scene-art" :style="{ background: item.featuredImg }" aria-hidden="true">
+            <component :is="item.icon" v-if="item.icon" :stroke-width="1" />
+          </div>
 
+          <div class="scene-text">
+            <p class="scene-meta"><span>0{{ index + 1 }}</span>{{ item.category }} · {{ item.year }}</p>
+            <h3>{{ item.title.split(' — ')[0] }}<small>{{ item.title.split(' — ')[1] }}</small></h3>
+            <p class="scene-summary">{{ item.summary }}</p>
+            <div class="scene-actions">
+              <!-- Its ::after covers the scene, so a click anywhere opens the details. -->
+              <button type="button" class="scene-open" :aria-label="`Xem chi tiết: ${item.title}`" @click="openProject(item)">
+                Xem chi tiết<ArrowRight class="w-4 h-4" aria-hidden="true" />
+              </button>
+              <a v-if="item.demoUrl" :href="item.demoUrl" target="_blank" class="scene-demo">Dùng thử<ExternalLink class="w-4 h-4" aria-hidden="true" /></a>
+            </div>
+          </div>
+        </article>
+      </template>
     </div>
-
 
     <!-- Case study detail modal -->
     <ProjectModal
       :project="selectedProject"
-      :is-open="isModalOpen"
-      @close="closeModal"
+      @step="stepProject"
+      @close="selectedProject = null"
     />
   </section>
 </template>
@@ -242,10 +150,53 @@ const closeModal = () => {
 /* Continues the night scene of TimelineSection; ends on the contact section's colour. */
 .projects-night { background: linear-gradient(#0b0b0d, #0b1030 320px, #1b2560 calc(100% - 160px)); }
 .projects-hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: 200px; }
-.pocket-notch-left {
-  transform: rotate(90deg) scaleY(-1);
+
+.scene { position: relative; display: grid; align-items: center; }
+.scene-art { border-radius: 20px; box-shadow: 0 30px 80px #0009, 0 0 0 1px #8e9be033; rotate: var(--tilt, 0deg); filter: brightness(.82); }
+.scene:is(:hover, :focus-within) .scene-art { rotate: 0deg; scale: 1.015; filter: none; }
+/* z-index without position: .scene-open::after must size to the whole scene. */
+.scene-text { z-index: 1; }
+.scene-meta { display: flex; gap: 12px; color: var(--color-portfolio-muted); font: 12px var(--font-mono); }
+.scene-meta span { color: #ffc870; }
+.scene h3 { margin-top: 14px; color: #fff; font-size: clamp(42px, 6vw, 92px); line-height: 1; font-weight: 800; letter-spacing: -.045em; text-shadow: 0 4px 30px #0b1030; }
+.scene h3 small { display: block; margin-top: 16px; color: #ffc870; font-size: clamp(17px, 1.5vw, 23px); line-height: 1.35; font-weight: 500; letter-spacing: -.02em; }
+.scene-summary { max-width: 440px; margin-top: 16px; color: var(--color-portfolio-muted); font-size: 16px; line-height: 1.65; }
+.scene-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 26px; font-size: 14px; font-weight: 600; }
+.scene-open, .scene-demo { display: flex; align-items: center; gap: 8px; padding: 11px 0; }
+.scene-open { color: #fff; border-bottom: 1px solid #ffc870; cursor: pointer; }
+.scene-open::after { content: ''; position: absolute; inset: 0; }
+.scene:hover .scene-open { color: #ffc870; }
+.scene-demo { position: relative; z-index: 1; color: var(--color-portfolio-muted); }
+.scene-demo:hover { color: #ffc870; }
+
+.trail { position: relative; height: 170px; }
+.trail-back { transform: scaleX(-1); }
+.trail svg { width: 100%; height: 100%; fill: none; stroke: #ffc87080; stroke-width: 1.5; overflow: visible; }
+.trail .lantern { left: calc(47% - 17px); top: 50%; width: 34px; }
+
+@media (min-width: 840px) {
+  .scene-dekipdf { grid-template-columns: 40% 1fr; padding-left: 3%; }
+  .scene-dekipdf .scene-art { --tilt: -4deg; aspect-ratio: 1176 / 1100; }
+  .scene-dekipdf .scene-text { margin-left: -36px; }
+  .scene-dekipdf .scene-text > :not(h3) { margin-left: 100px; }
+
+  /* Runs off the right edge of the page. */
+  .scene-intern-calendar { grid-template-columns: 33% 1fr; margin-right: calc(50% - 50vw); }
+  .scene-intern-calendar .scene-art { order: 2; aspect-ratio: 1440 / 701; margin-right: -4%; border-radius: 20px 0 0 20px; }
+
+  .scene-cafe-manager { grid-template-columns: auto 1fr; gap: 6%; padding-left: 11%; }
 }
-.pocket-notch-top {
-  transform: rotate(90deg) scaleX(-1);
+.scene-cafe-manager .scene-art { display: grid; place-items: center; width: clamp(200px, 25vw, 380px); aspect-ratio: 1; border-radius: 50%; color: #ffffffb3; box-shadow: 0 0 110px #10b98155; }
+.scene-cafe-manager .scene-art svg { width: 42%; height: 42%; }
+
+@media (max-width: 839px) {
+  .scene { gap: 28px; }
+  .scene-dekipdf .scene-art { --tilt: -3deg; width: 82%; aspect-ratio: 1; }
+  .scene-intern-calendar .scene-art { aspect-ratio: 1440 / 900; margin-right: calc(50% - 50vw); border-radius: 16px 0 0 16px; }
+  .scene-cafe-manager .scene-art { justify-self: center; }
+  .trail { height: 110px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-art { transition: rotate .5s cubic-bezier(.2, 1.3, .4, 1), scale .5s ease, filter .3s ease; }
 }
 </style>

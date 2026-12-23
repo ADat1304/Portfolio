@@ -73,31 +73,9 @@ onUnmounted(() => {
     :class="isScrolled ? 'py-3' : 'py-5'"
   >
     <div class="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between pointer-events-auto">
-        
-        <!-- Logo -->
-        <a
-          href="#hero"
-          @click="(e) => scrollToSection(e, '#hero')"
-          class="group flex items-center gap-3 text-white font-bold tracking-tight select-none"
-        >
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#f04458] via-[#721625] to-[#ce1739] p-[1.5px] shadow-lg shadow-[#f04458]/15 group-hover:scale-105 transition-transform">
-            <div class="w-full h-full bg-[#0a0c12] rounded-[9.5px] flex items-center justify-center text-[#f04458] font-mono text-sm font-bold">
-              Đ
-            </div>
-          </div>
-          <div class="flex flex-col">
-            <span class="text-sm font-semibold tracking-wider text-slate-100 group-hover:text-[#f04458] transition-colors">
-              ANH ĐẠT
-            </span>
-            <span class="text-[9px] font-mono text-[#c4c0c4] uppercase tracking-widest">
-              Creative Dev / 2026
-            </span>
-          </div>
-        </a>
-
+      <div class="relative flex items-center justify-end pointer-events-auto">
         <!-- Desktop Navigation with Pill Indicator -->
-        <nav class="hidden md:flex items-center gap-1 bg-[#111113]/80 p-1.5 rounded-full border border-white/10 backdrop-blur-xl shadow-xl shadow-black/30">
+        <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-max items-center gap-1 bg-[#111113]/80 p-1.5 rounded-full border border-white/10 backdrop-blur-xl shadow-xl shadow-black/30">
           <a
             v-for="item in navItems"
             :key="item.name"

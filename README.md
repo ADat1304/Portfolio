@@ -40,12 +40,9 @@ Mình đang học ở Đại học Công nghiệp Hà Nội và thích làm ra n
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="https://deki-pdf.vercel.app"><img src="docs/images/du-an-dekipdf.webp" alt="DekiPdf" width="100%"></a><br>Đọc PDF tiếng Anh, đánh dấu từ mới và ôn lại mỗi ngày bằng flashcard. <a href="https://deki-pdf.vercel.app">Dùng thử</a> · <a href="https://github.com/ADat1304/DekiPdf">Mã nguồn</a></td>
-    <td width="50%" valign="top"><a href="https://github.com/tunak7up/Calendar"><img src="docs/images/du-an-intern-calendar.webp" alt="Intern Calendar" width="100%"></a><br>Giao việc, xếp lịch và chấm công cho thực tập sinh. Mình phụ trách phần lớn giao diện và bản Android. <a href="https://github.com/tunak7up/Calendar">Mã nguồn</a></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="https://github.com/ADat1304/Project_cafe"><img src="docs/images/du-an-cafe-manager.webp" alt="Café Manager" width="100%"></a><br>Quản lý bán hàng, nhân viên và doanh thu của quán café. Mình phụ trách chính phần backend. <a href="https://github.com/ADat1304/Project_cafe">Mã nguồn</a></td>
-    <td width="50%" valign="top"><a href="https://adat1304.github.io/Portfolio/"><img src="docs/images/du-an-portfolio.webp" alt="Portfolio 3D Deki" width="100%"></a><br>Chính trang này: căn phòng, Deki và từng tòa nhà đều ở dạng 3D. <a href="https://adat1304.github.io/Portfolio/">Ghé thăm</a></td>
+    <td width="33%" valign="top"><a href="https://deki-pdf.vercel.app"><img src="docs/images/du-an-dekipdf.webp" alt="DekiPdf" width="100%"></a><br>Đọc PDF tiếng Anh, đánh dấu từ mới và ôn lại mỗi ngày bằng flashcard. <a href="https://deki-pdf.vercel.app">Dùng thử</a> · <a href="https://github.com/ADat1304/DekiPdf">Mã nguồn</a></td>
+    <td width="33%" valign="top"><a href="https://github.com/tunak7up/Calendar"><img src="docs/images/du-an-intern-calendar.webp" alt="Intern Calendar" width="100%"></a><br>Giao việc, xếp lịch và chấm công cho thực tập sinh. Mình phụ trách phần lớn giao diện và bản Android. <a href="https://github.com/tunak7up/Calendar">Mã nguồn</a></td>
+    <td width="33%" valign="top"><a href="https://github.com/ADat1304/Project_cafe"><img src="docs/images/du-an-cafe-manager.webp" alt="Café Manager" width="100%"></a><br>Quản lý bán hàng, nhân viên và doanh thu của quán café. Mình phụ trách chính phần backend. <a href="https://github.com/ADat1304/Project_cafe">Mã nguồn</a></td>
   </tr>
 </table>
 
