@@ -3,8 +3,10 @@ import { computed, ref } from 'vue';
 import { Mail, Send, Check, Copy, Github } from 'lucide-vue-next';
 import { sound } from '../utils/sound';
 import SlantedBanner from './SlantedBanner.vue';
+import PeachTree from './PeachTree.vue';
 
 const email = 'datvit2k5@gmail.com';
+// email-qr.svg encodes mailto:<email>; regenerate it when the email changes.
 const copyState = ref<'idle' | 'copied' | 'failed'>('idle');
 const emptyForm = () => ({ name: '', email: '', subject: '', message: '', _honey: '' });
 const form = ref(emptyForm());
@@ -54,7 +56,6 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
 <template>
   <section id="contact" class="contact-night relative pt-20 md:pt-28 overflow-hidden">
     <div class="night-stars" aria-hidden="true" />
-    <div class="contact-moon" aria-hidden="true" />
     <svg class="contact-hills" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
       <defs><linearGradient id="contact-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#141b44" /><stop offset="1" stop-color="#0b0b0d" /></linearGradient></defs>
       <path fill="#27346f" d="M0 90C200 20 380 0 600 60S1040 130 1240 60 1500 20 1600 50V420H0Z" />
@@ -82,9 +83,9 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
         <SlantedBanner copy="Let's Connect" class="self-start sm:self-auto" />
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[7fr_11fr_12fr] gap-10 xl:gap-12 items-start">
         <!-- Contact facts, same label and gold-line format as the journey section -->
-        <div>
+        <div class="lg:max-xl:col-span-2">
           <h3 class="contact-name">Nguyễn Anh Đạt</h3>
           <dl class="contact-facts">
             <div class="contact-wide">
@@ -116,6 +117,8 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
           </dl>
         </div>
 
+        <PeachTree />
+
         <form class="contact-form" @submit.prevent="submitForm">
           <h3 class="text-xl font-bold text-white">Gửi lời nhắn</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -139,6 +142,7 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
         </form>
       </div>
 
+
       <footer class="contact-footer">
         <span>&copy; 2026 Nguyễn Anh Đạt</span>
         <span>Xây dựng với Vue 3, Three.js & Blender</span>
@@ -150,7 +154,6 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
 <style scoped>
 /* Starts on the colour the projects section ends with. */
 .contact-night { color: var(--color-portfolio-ink); background: linear-gradient(#101012, #0b1030 300px, #1b2560 calc(100% - 200px)); }
-.contact-moon { position: absolute; bottom: 90px; left: 50%; width: 340px; aspect-ratio: 1; margin-left: -170px; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #fff6dd, #f8dfa8 62%, #eec27c); box-shadow: 0 0 90px 20px #f6cf8a55, 0 0 240px 80px #f0b8662e; }
 .contact-hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: 260px; }
 
 .contact-name { font-size: clamp(24px, 2.4vw, 36px); font-weight: 600; letter-spacing: -.035em; }
@@ -170,5 +173,5 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
 .contact-send:hover { opacity: .92; }
 .contact-send:disabled { opacity: .6; cursor: wait; }
 
-.contact-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 380px; padding: 20px 0 28px; border-top: 1px solid #ffffff14; color: var(--color-portfolio-muted); font: 12px var(--font-mono); }
+.contact-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 200px; padding: 20px 0 28px; border-top: 1px solid #ffffff14; color: var(--color-portfolio-muted); font: 12px var(--font-mono); }
 </style>
