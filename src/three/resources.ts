@@ -9,13 +9,13 @@ export class Resources {
 
   constructor() { this.loader.setDRACOLoader(this.draco); }
 
-  load(progress: (value: number, items?: Record<string, number>) => void) {
+  load(progress: (value: number) => void) {
     if (this.pending) return this.pending;
     const entries = Object.entries(sources);
     const itemProgress: Record<string, number> = Object.fromEntries(entries.map(([name]) => [name, 0]));
     const report = () => {
       const avg = Object.values(itemProgress).reduce((sum, v) => sum + v, 0) / entries.length;
-      progress(avg * 0.75, { ...itemProgress });
+      progress(avg * 0.75);
     };
     report();
     this.pending = Promise.all(entries.map(async ([name, url]) => {

@@ -66,7 +66,7 @@ export class Experience {
     this.listeners.push(() => target.removeEventListener(event, callback));
   }
 
-  async init(progress: (value: number, items?: Record<string, number>) => void) {
+  async init(progress: (value: number) => void) {
     const loaded = await this.resources.load(progress);
     if (this.disposed) {
       for (const resource of Object.values(loaded)) this.disposeTree(resource.scene);
