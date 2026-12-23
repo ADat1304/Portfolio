@@ -1,27 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { Mail, Send, Check, Copy, Github } from 'lucide-vue-next';
+import { Send } from 'lucide-vue-next';
 import { sound } from '../utils/sound';
-import SlantedBanner from './SlantedBanner.vue';
-import PeachTree from './PeachTree.vue';
+import QrTree from './QrTree.vue';
 
 const email = 'datvit2k5@gmail.com';
 // email-qr.svg encodes mailto:<email>; regenerate it when the email changes.
-const copyState = ref<'idle' | 'copied' | 'failed'>('idle');
 const emptyForm = () => ({ name: '', email: '', subject: '', message: '', _honey: '' });
 const form = ref(emptyForm());
 const status = ref<'idle' | 'sending' | 'sent' | 'error'>('idle');
-
-const copyEmail = async () => {
-  try {
-    await navigator.clipboard.writeText(email);
-    sound.playPop();
-    copyState.value = 'copied';
-  } catch {
-    copyState.value = 'failed';
-  }
-  setTimeout(() => { copyState.value = 'idle'; }, 2500);
-};
 
 const mailSubject = computed(() => form.value.subject || `Liên hệ từ ${form.value.name}`);
 const mailto = computed(() => `mailto:${email}?subject=${encodeURIComponent(mailSubject.value)}&body=${encodeURIComponent(`${form.value.message}\n\n${form.value.name}`)}`);
@@ -66,61 +53,11 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
     </div>
 
     <div class="relative max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Header -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-16 pb-6 border-b border-white/5">
-        <div class="space-y-3 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-portfolio-glow/10 border border-portfolio-glow/20 text-portfolio-accent text-xs font-mono">
-            <Mail class="w-3.5 h-3.5" />
-            <span>Sẵn sàng kết nối & hợp tác</span>
-          </div>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
-            Liên Hệ & <span class="text-portfolio-accent">Kết Nối</span>
-          </h2>
-          <p class="text-portfolio-muted text-sm sm:text-base leading-relaxed">
-            Bạn có cơ hội việc làm, dự án muốn hợp tác hay chỉ muốn trò chuyện? Cứ nhắn cho tôi nhé.
-          </p>
-        </div>
-        <SlantedBanner copy="Let's Connect" class="self-start sm:self-auto" />
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[7fr_11fr_12fr] gap-10 xl:gap-12 items-start">
-        <!-- Contact facts, same label and gold-line format as the journey section -->
-        <div class="lg:max-xl:col-span-2">
-          <h3 class="contact-name">Nguyễn Anh Đạt</h3>
-          <dl class="contact-facts">
-            <div class="contact-wide">
-              <dt>Email</dt>
-              <dd class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <a :href="`mailto:${email}`" class="break-all hover:text-[#ffc870]">{{ email }}</a>
-                <button type="button" class="contact-copy" @click="copyEmail">
-                  <component :is="copyState === 'copied' ? Check : Copy" class="w-3.5 h-3.5" aria-hidden="true" />
-                  <span aria-live="polite">{{ { idle: 'Sao chép', copied: 'Đã chép', failed: 'Không chép được' }[copyState] }}</span>
-                </button>
-              </dd>
-            </div>
-            <div>
-              <dt>Quê quán</dt>
-              <dd>Hà Tĩnh</dd>
-            </div>
-            <div>
-              <dt>Hiện tại</dt>
-              <dd>Hà Nội, Việt Nam</dd>
-            </div>
-            <div class="contact-wide">
-              <dt>GitHub</dt>
-              <dd>
-                <a href="https://github.com/ADat1304" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-[#ffc870]">
-                  <Github class="w-4 h-4" aria-hidden="true" />ADat1304
-                </a>
-              </dd>
-            </div>
-          </dl>
-        </div>
-
-        <PeachTree />
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 xl:gap-16 items-center max-w-[1240px] mx-auto">
+        <QrTree :email="email" />
 
         <form class="contact-form" @submit.prevent="submitForm">
-          <h3 class="text-xl font-bold text-white">Gửi lời nhắn</h3>
+          <h2 class="text-xl font-bold text-white">Gửi lời nhắn</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <label>Họ và tên *<input v-model="form.name" type="text" required autocomplete="name" placeholder="Nguyễn Văn A" /></label>
             <label>Email của bạn *<input v-model="form.email" type="email" required autocomplete="email" placeholder="email@domain.com" /></label>
@@ -155,14 +92,6 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
 /* Starts on the colour the projects section ends with. */
 .contact-night { color: var(--color-portfolio-ink); background: linear-gradient(#101012, #0b1030 300px, #1b2560 calc(100% - 200px)); }
 .contact-hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: 260px; }
-
-.contact-name { font-size: clamp(24px, 2.4vw, 36px); font-weight: 600; letter-spacing: -.035em; }
-.contact-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 14px; padding-top: 20px; border-top: 1px solid #ffc87066; }
-.contact-wide { grid-column: 1 / -1; }
-.contact-facts dt { color: #ffc870; font: 10px var(--font-mono); text-transform: uppercase; letter-spacing: .12em; }
-.contact-facts dd { margin-top: 6px; font-size: clamp(15px, 1.2vw, 19px); line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }
-.contact-copy { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid #ffc87066; border-radius: 99px; color: #ffc870; font-size: 12px; letter-spacing: 0; cursor: pointer; }
-.contact-copy:hover { background: #ffc8701a; }
 
 .contact-form { display: grid; gap: 20px; padding: clamp(24px, 2.5vw, 36px); border: 1px solid #8e9be033; border-radius: 24px; background: #10173a; box-shadow: 0 20px 50px #0006; }
 .contact-form label { display: grid; gap: 8px; color: #ffc870; font: 11px var(--font-mono); letter-spacing: .06em; }
