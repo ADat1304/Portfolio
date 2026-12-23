@@ -1,8 +1,8 @@
 import { Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader, Vector3, type Object3D } from 'three';
 
 const screenImages = [
-  `${import.meta.env.BASE_URL}textures/workspace/editor-v1.png`,
-  `${import.meta.env.BASE_URL}textures/workspace/portfolio-v1.png`,
+  `${import.meta.env.BASE_URL}textures/workspace/editor-v1.webp`,
+  `${import.meta.env.BASE_URL}textures/workspace/portfolio-v1.webp`,
 ] as const;
 
 /** Independent screen planes avoid stretching the box UVs of the exported glass. */

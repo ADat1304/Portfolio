@@ -1,8 +1,6 @@
 import { CanvasTexture, Color, MeshStandardMaterial, MeshMatcapMaterial, SRGBColorSpace, ShaderMaterial, DoubleSide, type Texture } from 'three';
 import revealVertex from './shaders/reveal.vert.glsl?raw';
 import revealFragment from './shaders/reveal.frag.glsl?raw';
-import gridVertex from './shaders/grid.vert.glsl?raw';
-import gridFragment from './shaders/grid.frag.glsl?raw';
 
 // A shared studio matcap. No runtime lights or shadow maps are required.
 export function createMatcap(softFill = false) {
@@ -44,13 +42,6 @@ export function reveal(color: Color, matcap: CanvasTexture, height: number, map:
       uBaseColor: { value: color.clone() }, uMatcap: { value: matcap },
     },
     side: DoubleSide,
-  });
-}
-
-export function grid() {
-  return new ShaderMaterial({
-    vertexShader: gridVertex, fragmentShader: gridFragment,
-    uniforms: { uTime: { value: 0 } }, transparent: true, depthWrite: false,
   });
 }
 

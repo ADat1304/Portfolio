@@ -7,14 +7,14 @@ import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import { WorkspaceAnimation, type WorkspaceClip } from './workspace-animation';
 import { Resources } from './resources';
 import { WorkspaceScreens } from './workspace-screens';
-import { introScroll, introTransition, scanProgress, smooth } from './scroll-story';
-import { clay, createMatcap, grid, reveal, woodFloor, grayWall } from './materials';
+import { introScroll, introTransition, smooth } from './scroll-story';
+import { clay, createMatcap, reveal, woodFloor, grayWall } from './materials';
 import { precompile } from './compile';
 
-type Kind = 'workspace' | 'about' | 'contact';
+type Kind = 'workspace' | 'about';
 interface Stage {
   element: HTMLElement; kind: Kind; scene: Scene; camera: PerspectiveCamera; width: number;
-  animation?: WorkspaceAnimation; mixer?: AnimationMixer; model: Group; height: number; distance: number; pointer: Vector2;
+  animation?: WorkspaceAnimation; mixer?: AnimationMixer; model: Group; height: number; distance: number;
   screens?: WorkspaceScreens;
   origin: Vector3;
 }
@@ -26,7 +26,6 @@ export class Experience {
   private matcap = createMatcap();
   private shadowLights: DirectionalLight[] = [];
   private revealMaterials: ShaderMaterial[] = [];
-  private grids: ShaderMaterial[] = [];
   private screenCanvas?: HTMLCanvasElement;
   private screenTexture?: CanvasTexture;
   private lastScreenPercent = -1;
@@ -40,7 +39,6 @@ export class Experience {
   private reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   private ray = new Raycaster();
   private listeners: (() => void)[] = [];
-  private pulse = 0;
   private lastTick = 0;
   private notify: (message: string) => void;
 
@@ -96,7 +94,7 @@ export class Experience {
       };
       object.material = Array.isArray(object.material) ? object.material.map(convert) : convert(object.material);
     });
-    for (const kind of ['workspace', 'about', 'contact'] as Kind[]) {
+    for (const kind of ['workspace', 'about'] as Kind[]) {
       const element = document.querySelector<HTMLElement>(`[data-scene="${kind}"]`);
       if (!element) continue;
       const source = kind === 'workspace' ? loaded.workspace : loaded.bom;
@@ -169,13 +167,6 @@ export class Experience {
           };
           object.material = Array.isArray(object.material) ? object.material.map(convert) : convert(object.material);
         });
-      } else if (kind === 'contact') {
-        const screenMaterial = this.getPedestalScreenMaterial();
-        model.traverse(object => {
-          if (object instanceof Mesh && object.name.includes('SM_Pedestal_Screen')) {
-            object.material = screenMaterial;
-          }
-        });
       }
       const scene = new Scene();
       scene.add(model);
@@ -205,15 +196,8 @@ export class Experience {
         scene.add(overhead, overhead.target);
         this.shadowLights.push(overhead);
       }
-      const floorMaterial = grid();
-      this.grids.push(floorMaterial);
-      const floor = new Mesh(new PlaneGeometry(size.x * 2.5 + 3, size.z * 2.5 + 3), floorMaterial);
-      floor.rotation.x = -Math.PI / 2;
-      floor.position.y = -size.y / 2 - 0.015;
-      if (kind === 'contact') scene.add(floor);
       const camera = new PerspectiveCamera(32, 1, 0.05, 100);
-      const stageDistance = kind === 'workspace' ? Math.max(size.x, size.y, size.z) * 1.65 : Math.max(size.x, size.y, size.z) * 2.35;
-      const stage: Stage = { element, kind, model, scene, camera, width: size.x, height: size.y, distance: stageDistance, pointer: new Vector2(), origin: model.position.clone() };
+      const stage: Stage = { element, kind, model, scene, camera, width: size.x, height: size.y, distance: Math.max(size.x, size.y, size.z) * 1.65, origin: model.position.clone() };
       if (kind === 'workspace') {
         stage.screens = new WorkspaceScreens(model, Math.min(8, this.renderer.capabilities.getMaxAnisotropy()));
         stage.animation = new WorkspaceAnimation(model, loaded.workspace.animations, this.reduced.matches);
@@ -223,12 +207,6 @@ export class Experience {
         model.traverse(object => { if (object instanceof Mesh) object.frustumCulled = false; });
       }
       this.stages.push(stage);
-      this.listen(element, 'pointermove', event => {
-        const e = event as PointerEvent;
-        const rect = element.getBoundingClientRect();
-        stage.pointer.set((e.clientX - rect.left) / rect.width * 2 - 1, -(e.clientY - rect.top) / rect.height * 2 + 1);
-      });
-      this.listen(element, 'pointerleave', () => stage.pointer.set(0, 0));
       this.listen(element, 'click', event => {
         if (kind === 'about') return;
         const rect = element.getBoundingClientRect();
@@ -248,9 +226,8 @@ export class Experience {
           document.getElementById('projects')?.scrollIntoView({ behavior: this.reduced.matches ? 'instant' : 'smooth' });
           this.notify('Mở những dự án của Đạt.');
         } else {
-          if (kind === 'workspace') stage.animation?.play('wave');
-          else this.pulse = performance.now();
-          this.notify(kind === 'contact' ? 'Deki thức rồi! Cùng trò chuyện nhé.' : 'Xin chào! Mình là Deki.');
+          stage.animation?.play('wave');
+          this.notify('Xin chào! Mình là Deki.');
         }
       });
     }
@@ -370,14 +347,12 @@ export class Experience {
     const transition = introTransition(introScroll.progress);
     const revealRatio = story ? transition.reveal : 1;
     const nextPercent = Math.round(revealRatio * 100);
-    if (scanProgress.percent !== nextPercent) scanProgress.percent = nextPercent;
     this.drawPedestalScreen(nextPercent);
     for (const material of this.revealMaterials) {
       material.uniforms.uTime!.value = time;
       // The light sinks back to the feet on the way out; the board keeps its 100%.
       material.uniforms.uProgress!.value = story ? revealRatio - transition.dusk : revealRatio;
     }
-    for (const material of this.grids) material.uniforms.uTime!.value = time;
     this.renderer.setScissorTest(false);
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.clear();
@@ -401,16 +376,13 @@ export class Experience {
       const halfFov = Math.tan(camera.fov * Math.PI / 360);
       const distance = kind === 'about'
         ? Math.max(stage.height / (2 * halfFov), stage.width / (2 * halfFov * camera.aspect)) * 1.24
-        : stage.distance * (kind === 'workspace' ? Math.sqrt(fit) : fit);
-      const sectionProgress = Math.max(-1, Math.min(1, (innerHeight * 0.5 - rect.top - rect.height * 0.5) / innerHeight));
-      const parallax = this.reduced.matches ? 0 : stage.pointer.x * 0.045 + sectionProgress * 0.12;
+        : stage.distance * Math.sqrt(fit);
       // The greeting faces -X/+Z in glTF (confirmed from the shoulder bones).
-      const angle = kind === 'about' ? Math.PI : kind === 'workspace' ? -Math.PI / 4 + (story ? transition.room * 0.32 : 0) : 2.92 + parallax;
-      const heightRatio = kind === 'about' ? 0.17 : kind === 'workspace' ? 0.16 : 0.15;
-      camera.position.set(Math.sin(angle) * distance, distance * heightRatio + (this.reduced.matches || kind !== 'contact' ? 0 : stage.pointer.y * 0.08), Math.cos(angle) * distance);
-      camera.lookAt(0, kind === 'workspace' ? -stage.height * 0.04 : kind === 'about' ? -stage.height * 0.02 : 0, 0);
-      const bounce = this.pulse ? Math.max(0, 1 - (performance.now() - this.pulse) / 1100) : 0;
-      model.rotation.y = this.reduced.matches || kind === 'about' ? 0 : Math.sin(time * 1.1) * (kind === 'contact' ? 0.04 : 0) + Math.sin(bounce * Math.PI * 4) * bounce * 0.10;
+      const angle = kind === 'about' ? Math.PI : -Math.PI / 4 + (story ? transition.room * 0.32 : 0);
+      const heightRatio = kind === 'about' ? 0.17 : 0.16;
+      camera.position.set(Math.sin(angle) * distance, distance * heightRatio, Math.cos(angle) * distance);
+      camera.lookAt(0, kind === 'workspace' ? -stage.height * 0.04 : -stage.height * 0.02, 0);
+      model.rotation.y = 0;
       if (story && kind === 'workspace') {
         model.scale.setScalar(1 - transition.room * 0.32);
         model.position.copy(stage.origin).multiplyScalar(model.scale.x);
@@ -423,11 +395,6 @@ export class Experience {
         model.position.copy(stage.origin).multiplyScalar(model.scale.x);
         model.position.y -= (1 - transition.portrait) * stage.height * 0.08;
         model.rotation.y = (transition.reveal - 1) * 0.7 + transition.turn * 1.6;
-      }
-      if (!this.reduced.matches && kind === 'contact') {
-        const entrance = smooth((innerHeight - rect.top) / (innerHeight * 0.7));
-        model.position.y -= (1 - entrance) * stage.height * 0.3;
-        model.rotation.y += (1 - entrance) * 0.4;
       }
       const fadingRoom = story && kind === 'workspace' && transition.room > 0;
       if (fadingRoom) {
@@ -478,7 +445,6 @@ export class Experience {
     }
     this.disposeTree(this.composite);
     for (const material of this.materials) material.dispose();
-    for (const material of this.grids) material.dispose();
     this.screenTexture?.dispose();
     this.matcap.dispose();
     for (const light of this.shadowLights) light.shadow.dispose();

@@ -5,16 +5,20 @@ import { sound } from '../utils/sound';
 import SlantedBanner from './SlantedBanner.vue';
 
 const email = 'datvit2k5@gmail.com';
-const copied = ref(false);
+const copyState = ref<'idle' | 'copied' | 'failed'>('idle');
 const emptyForm = () => ({ name: '', email: '', subject: '', message: '', _honey: '' });
 const form = ref(emptyForm());
 const status = ref<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
 const copyEmail = async () => {
-  await navigator.clipboard.writeText(email);
-  sound.playPop();
-  copied.value = true;
-  setTimeout(() => { copied.value = false; }, 2500);
+  try {
+    await navigator.clipboard.writeText(email);
+    sound.playPop();
+    copyState.value = 'copied';
+  } catch {
+    copyState.value = 'failed';
+  }
+  setTimeout(() => { copyState.value = 'idle'; }, 2500);
 };
 
 const mailSubject = computed(() => form.value.subject || `Liên hệ từ ${form.value.name}`);
@@ -57,7 +61,7 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
       <path fill="url(#contact-ground)" d="M0 190c180-50 340-40 520-14s380 20 560-10 360-34 520 14V420H0Z" />
     </svg>
     <div class="night-lanterns" aria-hidden="true">
-      <i v-for="([x, y, size], index) in lanterns" :key="index" :style="{ left: `${x}%`, top: `${y}%`, width: `${size}px`, animationDelay: `${-index * 2.3}s` }" />
+      <i class="lantern" v-for="([x, y, size], index) in lanterns" :key="index" :style="{ left: `${x}%`, top: `${y}%`, width: `${size}px`, animationDelay: `${-index * 2.3}s` }" />
     </div>
 
     <div class="relative max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -75,7 +79,7 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
             Bạn có cơ hội việc làm, dự án muốn hợp tác hay chỉ muốn trò chuyện? Cứ nhắn cho tôi nhé.
           </p>
         </div>
-        <SlantedBanner copy="Let's Connect" variant="red" rotation="-5deg" size="md" class="self-start sm:self-auto" />
+        <SlantedBanner copy="Let's Connect" class="self-start sm:self-auto" />
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
@@ -88,8 +92,8 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
               <dd class="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <a :href="`mailto:${email}`" class="break-all hover:text-[#ffc870]">{{ email }}</a>
                 <button type="button" class="contact-copy" @click="copyEmail">
-                  <component :is="copied ? Check : Copy" class="w-3.5 h-3.5" aria-hidden="true" />
-                  <span aria-live="polite">{{ copied ? 'Đã chép' : 'Sao chép' }}</span>
+                  <component :is="copyState === 'copied' ? Check : Copy" class="w-3.5 h-3.5" aria-hidden="true" />
+                  <span aria-live="polite">{{ { idle: 'Sao chép', copied: 'Đã chép', failed: 'Không chép được' }[copyState] }}</span>
                 </button>
               </dd>
             </div>

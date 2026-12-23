@@ -1,7 +1,3 @@
-<script setup lang="ts">
-// Typography and HUD elements removed as requested, providing a full-screen immersive 3D workspace.
-</script>
-
 <template>
   <section aria-label="Không gian làm việc của Deki" class="relative w-full h-[92vh] sm:h-[95vh] md:h-screen flex items-center justify-center overflow-hidden">
     <!-- Ambient backlight harmonizing with the wall atmosphere -->

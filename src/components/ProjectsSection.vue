@@ -104,7 +104,7 @@ const closeModal = () => {
       <path fill="url(#projects-ground)" d="M0 150c160-34 340-60 520-14s380 20 560-10 360-34 520 14V420H0Z" />
     </svg>
     <div class="night-lanterns" aria-hidden="true">
-      <i v-for="([x, y, size], index) in lanterns" :key="index" :style="{ left: `${x}%`, top: `${y}%`, width: `${size}px`, animationDelay: `${-index * 2.3}s` }" />
+      <i class="lantern" v-for="([x, y, size], index) in lanterns" :key="index" :style="{ left: `${x}%`, top: `${y}%`, width: `${size}px`, animationDelay: `${-index * 2.3}s` }" />
     </div>
 
     <div class="relative max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -126,7 +126,7 @@ const closeModal = () => {
           </p>
         </div>
 
-        <SlantedBanner copy="Selected Works" variant="red" rotation="-5deg" size="md" class="self-start sm:self-auto" />
+        <SlantedBanner copy="Selected Works" class="self-start sm:self-auto" />
       </div>
 
       <!-- Projects Grid (Preview Cards with Signature Pocket Notch Button) -->
@@ -216,9 +216,10 @@ const closeModal = () => {
               </span>
             </div>
 
-            <span class="text-xs font-semibold text-portfolio-accent group-hover:underline flex items-center gap-1">
+            <!-- Keyboard entry point; its click bubbles to the card. -->
+            <button type="button" :aria-label="`Xem Case Study: ${item.title}`" class="text-xs font-semibold text-portfolio-accent group-hover:underline flex items-center gap-1 cursor-pointer">
               Xem Case Study &rarr;
-            </span>
+            </button>
           </div>
 
         </div>

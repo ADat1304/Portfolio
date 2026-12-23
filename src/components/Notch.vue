@@ -5,7 +5,7 @@ withDefaults(
     color?: string;
   }>(),
   {
-    size: 'var(--radius-xxl, 36px)',
+    size: '36px',
     color: 'currentColor',
   }
 );

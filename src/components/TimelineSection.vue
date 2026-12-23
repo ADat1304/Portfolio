@@ -70,7 +70,7 @@ const lanterns = [[5, 16, 34], [17, 9, 22], [36, 13, 18], [66, 10, 20], [84, 8, 
   <section id="timeline" class="journey" aria-labelledby="journey-title" @keydown.esc="active = null">
     <h2 id="journey-title" class="sr-only">Hành trình</h2>
     <div class="journey-page">
-      <div class="journey-stars" aria-hidden="true" />
+      <div class="night-stars journey-stars" aria-hidden="true" />
       <svg class="journey-hills" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="journey-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#141b44" /><stop offset="1" stop-color="#0b0b0d" /></linearGradient></defs>
         <path fill="#27346f" d="M0 60C160 10 300 10 460 40S760 90 940 50 1330 0 1600 50V420H0Z" />
@@ -79,7 +79,7 @@ const lanterns = [[5, 16, 34], [17, 9, 22], [36, 13, 18], [66, 10, 20], [84, 8, 
       <i
         v-for="([x, y, size], index) in lanterns"
         :key="index"
-        class="journey-lantern"
+        class="lantern"
         aria-hidden="true"
         :style="{ left: `${x}%`, top: `${y}%`, width: `${size}px`, animationDelay: `${-index * 2.3}s` }"
       />
@@ -132,9 +132,8 @@ const lanterns = [[5, 16, 34], [17, 9, 22], [36, 13, 18], [66, 10, 20], [84, 8, 
 /* Same night scene as AboutDeki. The top is transparent because this section rises over the fading intro. */
 .journey { position: relative; padding-top: 12svh; scroll-margin-top: calc(-12svh - 90px); overflow: hidden; color: var(--color-portfolio-ink); background: linear-gradient(transparent, #0b1030 30svh, #1b2560 70svh); }
 .journey-page { position: relative; height: 100svh; min-height: 620px; }
-.journey-stars { position: absolute; inset: 0 0 40%; opacity: .6; background-image: radial-gradient(1.5px 1.5px at 22px 34px, #fff, transparent), radial-gradient(1px 1px at 128px 92px, #ffe6b8, transparent), radial-gradient(1.5px 1.5px at 206px 160px, #cfd8ff, transparent); background-size: 250px 220px; }
+.journey-stars { inset: 0 0 40%; }
 .journey-hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: 50%; }
-.journey-lantern { position: absolute; aspect-ratio: 4 / 5; border-radius: 46% 46% 30% 30% / 40% 40% 18% 18%; background: radial-gradient(ellipse at 50% 88%, #fff0b8, #ffab45 45%, #d9481f); box-shadow: 0 0 26px 6px #ff9a3c66; }
 
 .journey-stages { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 56px); padding: 11svh clamp(24px, 5vw, 90px) 0; }
 .journey-stage { min-width: 0; height: 100%; }
@@ -165,14 +164,12 @@ const lanterns = [[5, 16, 34], [17, 9, 22], [36, 13, 18], [66, 10, 20], [84, 8, 
   .is-active .journey-photos li:nth-child(2) { transition-delay: .06s; }
   .is-active .journey-photos li:nth-child(3) { transition-delay: .12s; }
   .is-active .journey-photos li:nth-child(4) { transition-delay: .18s; }
-  .journey-lantern { animation: journey-drift 10s ease-in-out infinite alternate; }
-  @keyframes journey-drift { from { transform: translate(-6px, 14px) rotate(-3deg); } to { transform: translate(8px, -18px) rotate(3deg); } }
 }
 .is-dimmed { opacity: .35; }
 
 /* Still one screen on phones: swipe sideways between stages. */
 @media (max-width: 800px) {
-  .journey-lantern { scale: .7; }
+  .lantern { scale: .7; }
   .journey-stages { display: flex; gap: 20px; padding-inline: 24px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; }
   .journey-stages::-webkit-scrollbar { display: none; }
   .journey-stage { flex: 0 0 84%; scroll-snap-align: start; }

@@ -40,7 +40,7 @@ const lanterns = [
         <path fill="url(#about-ground)" d="M0 320c180-50 340-40 520-14s380 20 560-10 360-34 520 14V420H0Z" />
       </svg>
       <div class="about-lanterns">
-        <i v-for="([x, y, size, seconds], index) in lanterns" :key="index" :style="{ left: `${x}%`, top: `${y}%`, width: `${size}px`, animationDuration: `${seconds}s`, animationDelay: `${-index * 1.7}s` }" />
+        <i class="lantern" v-for="([x, y, size, seconds], index) in lanterns" :key="index" :style="{ left: `${x}%`, top: `${y}%`, width: `${size}px`, animationDuration: `${seconds}s`, animationDelay: `${-index * 1.7}s` }" />
       </div>
     </div>
 
@@ -78,11 +78,6 @@ const lanterns = [
 .about-clouds { inset: 0; width: 100%; height: 100%; color: #8e9be0; opacity: .5; }
 .about-hills { left: 0; bottom: -1px; width: 100%; height: 44%; overflow: visible; }
 .about-lanterns { inset: 0; }
-.about-lanterns i { position: absolute; aspect-ratio: 4 / 5; border-radius: 46% 46% 30% 30% / 40% 40% 18% 18%; background: radial-gradient(ellipse at 50% 88%, #fff0b8, #ffab45 45%, #d9481f); box-shadow: 0 0 26px 6px #ff9a3c66; }
-@media (prefers-reduced-motion: no-preference) {
-  .about-lanterns i { animation: about-drift 10s ease-in-out infinite alternate; }
-  @keyframes about-drift { from { transform: translate(-6px, 14px) rotate(-3deg); } to { transform: translate(8px, -18px) rotate(3deg); } }
-}
 .about-model { position: absolute; top: 3%; left: 0; width: 100%; height: 91%; cursor: default; }
 .about-orbit { position: absolute; top: 80%; left: 50%; width: min(60vw, 760px); height: 130px; transform: translateX(-50%); background: radial-gradient(closest-side, #ffb0525e, transparent); pointer-events: none; }
 .about-facts { position: absolute; z-index: 13; inset: 0; pointer-events: none; }
@@ -107,7 +102,7 @@ const lanterns = [
   .about-model { top: 4%; height: 60%; }
   .about-orbit { top: 54%; width: 90vw; height: 80px; }
   .about-moon { top: 9%; }
-  .about-lanterns i { scale: .7; }
+  .about-lanterns .lantern { scale: .7; }
   .about-hills { height: 52%; }
   .about-facts { inset: auto 24px 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
   .about-fact { position: relative; top: auto; left: auto; right: auto; width: auto; min-width: 0; padding-top: 12px; }

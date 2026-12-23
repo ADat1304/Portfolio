@@ -139,6 +139,8 @@ onUnmounted(() => {
           <!-- Mobile Hamburger -->
           <button
             @click="mobileMenuOpen = !mobileMenuOpen"
+            :aria-label="mobileMenuOpen ? 'Đóng menu' : 'Mở menu'"
+            :aria-expanded="mobileMenuOpen"
             class="md:hidden w-9 h-9 rounded-xl flex items-center justify-center bg-[#111113]/80 border border-white/10 text-portfolio-muted hover:text-white backdrop-blur-md"
           >
             <Menu v-if="!mobileMenuOpen" class="w-5 h-5" />
