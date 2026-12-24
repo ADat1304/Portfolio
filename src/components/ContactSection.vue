@@ -9,7 +9,7 @@ const email = 'datvit2k5@gmail.com';
 // email-qr.svg encodes mailto:<email>; regenerate it when the email changes.
 const emptyForm = () => ({ name: '', email: '', subject: '', message: '', _honey: '' });
 const form = ref(emptyForm());
-const status = ref<'idle' | 'sending' | 'sent' | 'error'>('idle');
+const status = ref<'idle' | 'sending' | 'sent' | 'unsure' | 'error'>('idle');
 
 const { t } = useI18n();
 const mailSubject = computed(() => form.value.subject || t('contact.from', { name: form.value.name }));
@@ -24,7 +24,8 @@ const submitForm = async () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ ...form.value, _subject: `[Portfolio] ${mailSubject.value}`, _template: 'table' }),
-      signal: AbortSignal.timeout(20000),
+      // FormSubmit can deliver the message and still take over 20 s to answer.
+      signal: AbortSignal.timeout(60000),
     });
     // A refused message can still answer 200, with success: "false".
     const result = await response.json();
@@ -34,7 +35,7 @@ const submitForm = async () => {
     status.value = 'sent';
   } catch (error) {
     console.warn('Contact form was not sent:', error);
-    status.value = 'error';
+    status.value = error instanceof DOMException && error.name === 'TimeoutError' ? 'unsure' : 'error';
   }
 };
 
@@ -68,12 +69,15 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
           <!-- Spam trap: people never see it, bots fill it in. -->
           <input v-model="form._honey" type="text" name="_honey" class="hidden!" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <label>{{ $t('contact.message') }} *<textarea v-model="form.message" required rows="5" :placeholder="$t('contact.messagePlaceholder')" /></label>
-          <button type="submit" class="contact-send" :disabled="status === 'sending'">
-            <Send class="w-4 h-4" aria-hidden="true" />{{ $t(status === 'sending' ? 'contact.sending' : 'contact.send') }}
-          </button>
+          <div class="relative">
+            <i v-if="status === 'sending'" class="deki-runner" aria-hidden="true" />
+            <button type="submit" class="contact-send w-full" :disabled="status === 'sending'">
+              <Send class="w-4 h-4" aria-hidden="true" />{{ $t(status === 'sending' ? 'contact.sending' : 'contact.send') }}
+            </button>
+          </div>
           <p class="text-sm" role="status">
             <span v-if="status === 'sent'" class="text-(--gold)">{{ $t('contact.sent') }}</span>
-            <i18n-t v-else-if="status === 'error'" keypath="contact.failed" scope="global">
+            <i18n-t v-else-if="status === 'error' || status === 'unsure'" :keypath="status === 'error' ? 'contact.failed' : 'contact.unsure'" scope="global">
               <template #link><a :href="mailto" class="text-(--gold) underline">{{ $t('contact.failedLink') }}</a></template>
             </i18n-t>
             <span v-else class="text-xs text-portfolio-muted">{{ $t('contact.note') }}</span>
@@ -103,6 +107,14 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
 .contact-send { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; border-radius: 99px; background: var(--color-portfolio-action); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
 .contact-send:hover { opacity: .92; }
 .contact-send:disabled { opacity: .6; cursor: wait; }
+
+/* While a message is on its way, Deki carries it around the edge of the button, feet on the edge. The picture comes from scripts/deki-runner.html. */
+.deki-runner { position: absolute; z-index: 1; left: calc(50% - 38px); bottom: calc(100% - 6px); width: 76px; height: 84px; background: url('../assets/deki-runner.webp') 0 0 / 1200% 100%; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .deki-runner { offset-path: inset(0 round 99px); offset-anchor: 50% 93%; animation: deki-lap 5s linear infinite, deki-step .6s steps(12, jump-none) infinite; }
+  @keyframes deki-lap { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  @keyframes deki-step { to { background-position-x: 100%; } }
+}
 
 .contact-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 200px; padding: 20px 0 28px; border-top: 1px solid color-mix(in srgb, var(--color-portfolio-contrast) 8%, transparent); color: var(--color-portfolio-muted); font: 12px var(--font-mono); }
 </style>

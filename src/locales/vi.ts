@@ -157,6 +157,7 @@ export default {
     sending: 'Đang gửi...',
     sent: 'Đã gửi! Cảm ơn bạn, Đạt sẽ trả lời qua email.',
     failed: 'Chưa gửi được lời nhắn. Bạn thử lại, hoặc {link}.',
+    unsure: 'Dịch vụ gửi thư phản hồi quá chậm. Lời nhắn có thể đã tới Đạt; để chắc chắn, bạn có thể {link}.',
     failedLink: 'gửi bằng ứng dụng email',
     note: 'Lời nhắn được chuyển tới email của Đạt qua dịch vụ FormSubmit.',
     from: 'Liên hệ từ {name}',

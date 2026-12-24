@@ -158,6 +158,7 @@ const en: typeof vi = {
     sending: 'Sending...',
     sent: 'Sent! Thank you, Đạt will reply by email.',
     failed: 'The message was not sent. Please try again, or {link}.',
+    unsure: 'The mail service is taking too long to answer. Your message may have arrived; to be sure, you can {link}.',
     failedLink: 'use your email app',
     note: "Your message goes to Đạt's inbox through FormSubmit.",
     from: 'Message from {name}',
