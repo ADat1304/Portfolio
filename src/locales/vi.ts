@@ -159,7 +159,7 @@ export default {
     failed: 'Chưa gửi được lời nhắn. Bạn thử lại, hoặc {link}.',
     unsure: 'Dịch vụ gửi thư phản hồi quá chậm. Lời nhắn có thể đã tới Đạt; để chắc chắn, bạn có thể {link}.',
     failedLink: 'gửi bằng ứng dụng email',
-    note: 'Lời nhắn được chuyển tới email của Đạt qua dịch vụ FormSubmit.',
+    note: 'Lời nhắn được chuyển tới email của Đạt qua dịch vụ Web3Forms.',
     from: 'Liên hệ từ {name}',
     builtWith: 'Xây dựng với Vue 3, Three.js & Blender',
   },

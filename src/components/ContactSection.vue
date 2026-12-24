@@ -7,7 +7,7 @@ import QrTree from './QrTree.vue';
 
 const email = 'datvit2k5@gmail.com';
 // email-qr.svg encodes mailto:<email>; regenerate it when the email changes.
-const emptyForm = () => ({ name: '', email: '', subject: '', message: '', _honey: '' });
+const emptyForm = () => ({ name: '', email: '', subject: '', message: '', botcheck: false });
 const form = ref(emptyForm());
 const status = ref<'idle' | 'sending' | 'sent' | 'unsure' | 'error'>('idle');
 
@@ -15,21 +15,20 @@ const { t } = useI18n();
 const mailSubject = computed(() => form.value.subject || t('contact.from', { name: form.value.name }));
 const mailto = computed(() => `mailto:${email}?subject=${encodeURIComponent(mailSubject.value)}&body=${encodeURIComponent(`${form.value.message}\n\n${form.value.name}`)}`);
 
-// FormSubmit forwards the message to the inbox above. Its first message only triggers an activation email.
+// Web3Forms forwards the message to the inbox this key was made for. The key is meant to be public.
+const accessKey = '2e1e6813-8806-4af8-852b-e532a0242a57';
 const submitForm = async () => {
   if (status.value === 'sending') return;
   status.value = 'sending';
   try {
-    const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
+    const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...form.value, _subject: `[Portfolio] ${mailSubject.value}`, _template: 'table' }),
-      // FormSubmit can deliver the message and still take over 20 s to answer.
+      body: JSON.stringify({ ...form.value, access_key: accessKey, subject: `[Portfolio] ${mailSubject.value}` }),
       signal: AbortSignal.timeout(60000),
     });
-    // A refused message can still answer 200, with success: "false".
     const result = await response.json();
-    if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
+    if (!response.ok || !result.success) throw new Error(result.message);
     sound.playWhoosh();
     form.value = emptyForm();
     status.value = 'sent';
@@ -62,13 +61,13 @@ const lanterns = [[52, 40, 26], [66, 18, 18], [79, 58, 32], [94, 30, 22]] as con
         <form class="contact-form" @submit.prevent="submitForm">
           <h2 class="text-xl font-bold text-portfolio-contrast">{{ $t('contact.title') }}</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <label>{{ $t('contact.name') }} *<input v-model="form.name" type="text" required autocomplete="name" :placeholder="$t('contact.namePlaceholder')" /></label>
-            <label>{{ $t('contact.email') }} *<input v-model="form.email" type="email" required autocomplete="email" placeholder="email@domain.com" /></label>
+            <label>{{ $t('contact.name') }} *<input v-model="form.name" name="name" type="text" required autocomplete="name" :placeholder="$t('contact.namePlaceholder')" /></label>
+            <label>{{ $t('contact.email') }} *<input v-model="form.email" name="email" type="email" required autocomplete="email" placeholder="email@domain.com" /></label>
           </div>
-          <label>{{ $t('contact.subject') }}<input v-model="form.subject" type="text" :placeholder="$t('contact.subjectPlaceholder')" /></label>
-          <!-- Spam trap: people never see it, bots fill it in. -->
-          <input v-model="form._honey" type="text" name="_honey" class="hidden!" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <label>{{ $t('contact.message') }} *<textarea v-model="form.message" required rows="5" :placeholder="$t('contact.messagePlaceholder')" /></label>
+          <label>{{ $t('contact.subject') }}<input v-model="form.subject" name="subject" type="text" :placeholder="$t('contact.subjectPlaceholder')" /></label>
+          <!-- Spam trap: people never see it, bots tick it. -->
+          <input v-model="form.botcheck" type="checkbox" name="botcheck" class="hidden!" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label>{{ $t('contact.message') }} *<textarea v-model="form.message" name="message" required rows="5" :placeholder="$t('contact.messagePlaceholder')" /></label>
           <div class="relative">
             <i v-if="status === 'sending'" class="deki-runner" aria-hidden="true" />
             <button type="submit" class="contact-send w-full" :disabled="status === 'sending'">

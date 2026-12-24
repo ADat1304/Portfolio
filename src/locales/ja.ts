@@ -160,7 +160,7 @@ const ja: typeof vi = {
     failed: '送信できませんでした。もう一度お試しいただくか、{link}。',
     unsure: '送信サービスの応答に時間がかかっています。メッセージは届いている可能性があります。念のため、{link}。',
     failedLink: 'メールアプリで送信してください',
-    note: 'メッセージはFormSubmitを通じてĐạtのメールに届きます。',
+    note: 'メッセージはWeb3Formsを通じてĐạtのメールに届きます。',
     from: '{name}様からのお問い合わせ',
     builtWith: 'Vue 3、Three.js、Blenderで制作',
   },

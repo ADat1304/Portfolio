@@ -160,7 +160,7 @@ const en: typeof vi = {
     failed: 'The message was not sent. Please try again, or {link}.',
     unsure: 'The mail service is taking too long to answer. Your message may have arrived; to be sure, you can {link}.',
     failedLink: 'use your email app',
-    note: "Your message goes to Đạt's inbox through FormSubmit.",
+    note: "Your message goes to Đạt's inbox through Web3Forms.",
     from: 'Message from {name}',
     builtWith: 'Built with Vue 3, Three.js & Blender',
   },

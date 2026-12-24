@@ -120,7 +120,7 @@ onUnmounted(() => {
           <!-- The native list lies invisibly over the short code, so phones open their own picker. -->
           <div class="relative w-9 h-9 rounded-full flex items-center justify-center bg-portfolio-bar/80 hover:bg-portfolio-contrast/10 text-portfolio-muted hover:text-portfolio-contrast border border-portfolio-contrast/10 backdrop-blur-md transition-all has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-[#e8b17d]">
             <span class="text-xs font-semibold uppercase" aria-hidden="true">{{ $i18n.locale }}</span>
-            <select
+            <select name="language"
               v-model="$i18n.locale"
               :title="$t('nav.language')"
               :aria-label="$t('nav.language')"

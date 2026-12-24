@@ -45,7 +45,7 @@ scripts/               script dựng và xuất model
 
 **Thêm ảnh kỷ niệm:** bỏ ảnh vào `src/assets/memories/highschool`, `university` hoặc `internship`. Mỗi chặng hiện tối đa 4 ảnh, xếp theo tên file.
 
-**Đổi email nhận tin:** form gửi qua [FormSubmit](https://formsubmit.co). Tin đầu tiên gửi tới email mới chỉ tạo ra một thư kích hoạt; bấm xác nhận trong thư đó thì các tin sau mới tới.
+**Đổi email nhận tin:** form gửi qua [Web3Forms](https://web3forms.com) (miễn phí 250 tin/tháng). Tạo access key mới bằng email mới, rồi thay `accessKey` trong `src/components/ContactSection.vue`.
 
 ## Sửa model 3D
 
